@@ -1,0 +1,10 @@
+---
+interface Props { subline?: string }
+const { subline } = Astro.props;
+---
+<figure class="reveal bleed my-24 px-4 text-center">
+  <blockquote class="text-3xl font-bold leading-snug md:text-5xl">
+    <slot />
+  </blockquote>
+  {subline && <figcaption class="mx-auto mt-6 max-w-3xl text-lg text-text-secondary md:text-2xl">{subline}</figcaption>}
+</figure>

@@ -1,0 +1,22 @@
+---
+interface Props { attribution?: string; align?: "left" | "right" }
+const { attribution, align = "left" } = Astro.props;
+const right = align === "right";
+---
+<figure class:list={["reveal my-12 flex", right ? "justify-end" : "justify-start"]}>
+  <div
+    class:list={[
+      "flex w-full max-w-prose items-start gap-4 border-accent text-text-secondary md:w-2/3",
+      right ? "flex-row-reverse border-r-4 pr-4 text-right" : "border-l-4 pl-4",
+    ]}
+  >
+    <svg class="mt-1 h-5 w-5 shrink-0 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+      <path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z" />
+      <path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z" />
+    </svg>
+    <div>
+      <blockquote class="text-xl leading-relaxed">“<slot />”</blockquote>
+      {attribution && <figcaption class="mt-2 text-sm">~ {attribution}</figcaption>}
+    </div>
+  </div>
+</figure>

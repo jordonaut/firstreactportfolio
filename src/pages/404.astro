@@ -1,0 +1,15 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+<BaseLayout title="Page not found">
+  <section class="mx-auto flex min-h-[70vh] max-w-2xl flex-col items-center justify-center gap-6 px-4 text-center">
+    <!-- Illustration slot: hand-drawn mark goes here -->
+    <p class="text-7xl font-black text-accent">404</p>
+    <h1 class="text-3xl font-bold">This page doesn’t exist.</h1>
+    <p class="text-text-secondary">The link may be old, or the page may have moved.</p>
+    <div class="flex flex-wrap justify-center gap-4">
+      <a href="/" class="rounded-full bg-accent px-6 py-3 font-semibold text-bg hover:bg-primary-bright">Go home</a>
+      <a href="/#work" class="rounded-full border border-accent px-6 py-3 text-accent hover:bg-accent hover:text-bg">See the work</a>
+    </div>
+  </section>
+</BaseLayout>

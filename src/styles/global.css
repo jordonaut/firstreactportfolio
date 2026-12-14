@@ -1,0 +1,117 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------
+   Fonts: Kit Sans, served from /public/fonts
+------------------------------------------------------------ */
+@font-face { font-family: "Kit Sans"; src: url("/fonts/KitSans/KitSans-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Kit Sans"; src: url("/fonts/KitSans/KitSans-Italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Kit Sans"; src: url("/fonts/KitSans/KitSans-Medium.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Kit Sans"; src: url("/fonts/KitSans/KitSans-SemiBold.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Kit Sans"; src: url("/fonts/KitSans/KitSans-Bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Kit Sans"; src: url("/fonts/KitSans/KitSans-BoldItalic.woff2") format("woff2"); font-weight: 700; font-style: italic; font-display: swap; }
+@font-face { font-family: "Kit Sans"; src: url("/fonts/KitSans/KitSans-Black.woff2") format("woff2"); font-weight: 900; font-style: normal; font-display: swap; }
+
+/* ------------------------------------------------------------
+   Palettes. Same eight palettes as the current site.
+   The PaletteSwitcher island sets data-palette on <html>.
+------------------------------------------------------------ */
+:root,
+[data-palette="green"] {
+  --p-bg: #0C0F0D; --p-surface: #18211E; --p-accent: #21F3A4; --p-primary: #A5F3CE;
+  --p-primary-bright: #55FFC1; --p-ring: rgba(165, 243, 206, 0.3);
+  --p-text: #F0FDF4; --p-text-secondary: #89CBB3;
+}
+[data-palette="hot-pink"] {
+  --p-bg: #1A0E15; --p-surface: #2D0F1E; --p-accent: #FF69B4; --p-primary: #FFA6D1;
+  --p-primary-bright: #FFB7DC; --p-ring: rgba(255, 150, 200, 0.3);
+  --p-text: #FFE6F1; --p-text-secondary: #FFB8D9;
+}
+[data-palette="red"] {
+  --p-bg: #1B0D0A; --p-surface: #2D1411; --p-accent: #B33F3F; --p-primary: #E68080;
+  --p-primary-bright: #FF9999; --p-ring: rgba(178, 90, 90, 0.3);
+  --p-text: #FFEDEA; --p-text-secondary: #FFB3A3;
+}
+[data-palette="orange"] {
+  --p-bg: #1E1000; --p-surface: #2A1500; --p-accent: #FF7133; --p-primary: #FFC899;
+  --p-primary-bright: #FFAA66; --p-ring: rgba(255, 184, 111, 0.3);
+  --p-text: #FFF4E6; --p-text-secondary: #FFD1A3;
+}
+[data-palette="yellow"] {
+  --p-bg: #1A1905; --p-surface: #292800; --p-accent: #FBEA67; --p-primary: #FFFACD;
+  --p-primary-bright: #FFFF99; --p-ring: rgba(255, 249, 140, 0.3);
+  --p-text: #FFFCE1; --p-text-secondary: #F9F1B0;
+}
+[data-palette="turquoise"] {
+  --p-bg: #081818; --p-surface: #102020; --p-accent: #40E0D0; --p-primary: #99F6E4;
+  --p-primary-bright: #66F6E2; --p-ring: rgba(102, 246, 226, 0.3);
+  --p-text: #E0FFFA; --p-text-secondary: #B0E7DC;
+}
+[data-palette="indigo"] {
+  --p-bg: #0E0E1B; --p-surface: #151526; --p-accent: #6B6BFF; --p-primary: #A0A0FF;
+  --p-primary-bright: #8585FF; --p-ring: rgba(107, 107, 255, 0.3);
+  --p-text: #E6E6FF; --p-text-secondary: #B8B8F0;
+}
+[data-palette="violet"] {
+  --p-bg: #1B1026; --p-surface: #2C1A3C; --p-accent: #B388FF; --p-primary: #D2B4FF;
+  --p-primary-bright: #C5A3FF; --p-ring: rgba(179, 136, 255, 0.3);
+  --p-text: #F5EDFF; --p-text-secondary: #D8C8F0;
+}
+
+/* Tailwind tokens. "inline" keeps them pointed at the palette variables,
+   so utilities like bg-bg and text-accent follow the active palette. */
+@theme inline {
+  --color-bg: var(--p-bg);
+  --color-surface: var(--p-surface);
+  --color-accent: var(--p-accent);
+  --color-primary: var(--p-primary);
+  --color-primary-bright: var(--p-primary-bright);
+  --color-ring: var(--p-ring);
+  --color-text: var(--p-text);
+  --color-text-secondary: var(--p-text-secondary);
+  --font-sans: "Kit Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html { background: var(--p-bg); color: var(--p-text); scroll-padding-top: 5rem; overflow-x: clip; }
+  body { @apply font-sans antialiased; }
+  ::selection { background: var(--p-accent); color: var(--p-bg); }
+  :focus-visible { outline: 2px solid var(--p-accent); outline-offset: 3px; border-radius: 4px; }
+}
+
+/* ------------------------------------------------------------
+   Long-form text from Markdown and MDX
+------------------------------------------------------------ */
+@layer components {
+  .prose-body { @apply text-lg leading-relaxed; }
+  .prose-body > * + * { margin-top: 1.25rem; }
+  .prose-body h2 { @apply mt-20 mb-6 text-3xl font-bold tracking-tight; }
+  .prose-body h3 { @apply mt-12 mb-4 text-2xl font-semibold; }
+  .prose-body a { @apply text-accent underline underline-offset-4 hover:text-primary-bright; }
+  .prose-body strong { @apply font-bold; }
+  .prose-body ul { @apply list-disc pl-6 space-y-2; }
+  .prose-body ol { @apply list-decimal pl-6 space-y-2; }
+  .prose-body li::marker { color: var(--p-accent); }
+  .prose-body code { @apply rounded bg-surface px-1.5 py-0.5 text-base; }
+  .prose-body pre { @apply overflow-x-auto rounded-lg bg-surface p-4 text-sm; }
+  .prose-body pre code { @apply bg-transparent p-0; }
+
+  /* Wider than the text column, for galleries and feature quotes */
+  .bleed {
+    --bleed-w: min(56rem, calc(100vw - 2rem));
+    width: var(--bleed-w);
+    margin-left: calc(50% - var(--bleed-w) / 2);
+  }
+}
+
+/* ------------------------------------------------------------
+   Reveal on scroll. Only hides content when JS has run,
+   and never for people who ask for reduced motion.
+------------------------------------------------------------ */
+.js .reveal { opacity: 0; transform: translateY(2rem); transition: opacity 0.7s ease-out, transform 0.7s ease-out; }
+.js .reveal.is-visible { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .js .reveal { opacity: 1; transform: none; transition: none; }
+}
+
+/* Lightbox dialog */
+dialog.lightbox::backdrop { background: rgb(0 0 0 / 0.92); }
