@@ -1,0 +1,29 @@
+---
+import { getCollection, render } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import TagList from "../../components/TagList.astro";
+
+export async function getStaticPaths() {
+  const posts = await getCollection("blog", ({ data }) => !data.draft);
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const fmt = (d: Date) => d.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
+---
+<BaseLayout title={post.data.title} description={post.data.description}>
+  <article class="mx-auto max-w-3xl px-4 py-20">
+    <header class="mb-12 space-y-4">
+      <time class="text-sm text-text-secondary" datetime={post.data.pubDate.toISOString()}>{fmt(post.data.pubDate)}</time>
+      <h1 class="text-4xl font-black tracking-tight md:text-5xl">{post.data.title}</h1>
+      <p class="text-xl text-text-secondary">{post.data.description}</p>
+      <TagList tags={post.data.tags} />
+    </header>
+    <div class="prose-body">
+      <Content />
+    </div>
+    {post.data.updatedDate && <p class="mt-12 text-sm text-text-secondary">Updated {fmt(post.data.updatedDate)}</p>}
+    <p class="mt-16"><a href="/blog/" class="text-accent underline underline-offset-4">← All posts</a></p>
+  </article>
+</BaseLayout>

@@ -1,0 +1,191 @@
+---
+title: "Rebuilding Gay City’s Website"
+subtitle: "Coding Through Collapse to Restore a Queer Org’s Digital Lifeline"
+hero: ../../assets/projects/gay-city/gay-city-hero.png
+heroAlt: "Screenshot of redesigned Gay City homepage"
+heroCaption: "Homepage of the redesigned Gay City site, coded and launched solo."
+role: "Communications Designer → Front-End Dev"
+tools: "Sketch, WordPress, HTML, CSS"
+tags: ["Web Design", "Non-Profit", "LGBTQ", "Gay City", "WordPress", "User Research", "Sketch"]
+order: 3
+---
+import Section from "../../components/Section.astro";
+import Gallery from "../../components/Gallery.astro";
+import PullQuote from "../../components/PullQuote.astro";
+import FeatureQuote from "../../components/FeatureQuote.astro";
+import Stat from "../../components/Stat.astro";
+
+import q1 from "../../assets/projects/gay-city/survey-data-q1.png";
+import q3 from "../../assets/projects/gay-city/survey-data-q3.png";
+import notes from "../../assets/projects/gay-city/facilitation-notes.jpg";
+import iaSketch from "../../assets/projects/gay-city/ia-sketch.jpg";
+import sitemap from "../../assets/projects/gay-city/sitemap.png";
+import staging1 from "../../assets/projects/gay-city/staging-1.png";
+import staging2 from "../../assets/projects/gay-city/staging-2.png";
+import staging3 from "../../assets/projects/gay-city/staging-3.png";
+import staging4 from "../../assets/projects/gay-city/staging-4.png";
+import splash from "../../assets/projects/gay-city/testing-splash.png";
+import tech from "../../assets/projects/gay-city/testing-tech.png";
+
+<Section id="background">
+
+## Welcome to Nonprofits
+
+I joined Gay City as a Communications Designer—initially brought on to make flyers, event banners, and newsletters. But the loudest communication problem wasn’t on paper. It was online.
+
+The website was broken.
+Not metaphorically—functionally. It wasn’t mobile-friendly. It wasn’t editable. And it wasn’t meeting the needs of the queer community it was built for.
+
+No one was maintaining it. No one could.
+The team was burned out. The tool was brittle. And yet every week, hundreds of users still relied on it to access health services, youth programs, and community.
+
+I wasn’t hired to fix the website.
+But I asked if I could.
+
+</Section>
+
+<Gallery images={[
+  { src: q1, alt: "Bar graph showing how users first heard about Gay City", caption: "46% of users found Gay City through word of mouth. This confirmed what many already knew—connection, not algorithms, drove engagement. The website needed to honor that trust, not undermine it." },
+  { src: q3, alt: "Bar graph showing frequency of website visits", caption: "Weekly usage was high, with 38% of respondents returning regularly. These weren’t one-time visitors—they were returning users with unmet needs. The site had to perform as a core part of their care infrastructure." },
+]} />
+
+<Section id="research">
+
+## Research: Listening First
+
+I started by listening—not just to staff, but to the public. A community survey reached over 10,000 past site users and returned more than 600 responses.
+
+The data revealed deep loyalty—but also deep friction:
+
+- <Stat>46%</Stat> of users first heard about Gay City through **word of mouth**—not search, not social.
+- <Stat>38%</Stat> visited the site **weekly**, and another **36%** monthly.
+- <Stat>34%</Stat> rated their satisfaction at **5/10 or lower**.
+- Only <Stat>5%</Stat> said finding information was “very easy.”
+
+Qualitative interviews echoed this disorientation and doubt:
+
+<PullQuote align="right" attribution="Program staff (interview)">We were sending people to a broken website because we didn’t know where else to point them.</PullQuote>
+
+<PullQuote attribution="Community member (interview)">I just wanted to know if they were still open. I ended up messaging a friend to ask.</PullQuote>
+
+These weren’t just usability concerns. They were signs of **lost trust**.
+People weren’t confident they’d find what they needed—so they stopped trying. Staff weren’t confident they could maintain or update content—so they stopped trying, too.
+
+The site had stopped serving as a guide. It had become a gate.
+
+</Section>
+
+<Section id="design">
+
+## Design: From Friction to Flow
+
+The hardest part of the redesign wasn’t the interface—it was the interface between departments.
+Gay City’s teams had grown fragmented over time. Youth services, testing, arts programming, and admin each had their own goals—and their own frustrations with how the site failed them.
+
+I didn’t begin with wireframes. I began with relationships.
+Over several weeks, I met one-on-one with every department lead. I listened. I mapped their pain points. And I asked the quiet questions that sometimes get skipped:
+*“Where are you feeling invisible?”* *“What are you tired of explaining?”*
+
+Those conversations became the foundation for a live information architecture workshop—the first time some teams had sat together to talk about the site in years.
+There were competing priorities, sure. But there was also alignment: everyone wanted the site to feel trustworthy again.
+
+<Gallery images={[
+  { src: notes, alt: "Facilitation notes from IA workshop", caption: "Facilitation notes from a cross-department IA workshop. Each sticky represents a different stakeholder’s pain point or priority." },
+  { src: iaSketch, alt: "Mobile-first wireframes sketched in Sketch app", caption: "Early wireframes explored how to surface high-demand content—like testing hours—while still making space for community and art." },
+]} />
+
+With trust reestablished, I created mobile-first wireframes in Sketch that:
+
+- Surfaced testing access and health services as the primary entry point
+- Elevated youth and arts programming into visible, accessible sections
+- Created a unified tone and visual structure that reflected the org’s care work
+
+This wasn’t just a content reorg—it was a signal: that people mattered, that services were reachable, and that digital infrastructure could rebuild trust.
+
+</Section>
+
+<Gallery images={[
+  { src: sitemap, alt: "Sitemap of the redesigned website after the staff meeting turned IA workshop", caption: "Sitemap of the redesigned website after the staff meeting turned IA workshop. The new structure prioritized user needs and organizational goals." },
+]} />
+
+<Section id="development">
+
+## Development: Making It Work
+
+Gay City had originally planned to contract a developer. But midway through the project, the handoff never came.
+No codebase. No documentation. No plan.
+
+With launch approaching and no dev on deck, I opened up WordPress.
+I studied the Divi builder. I combed through message boards. I read up on accessibility, mobile responsiveness, and what little documentation existed.
+Then—I built it.
+
+I wrote custom CSS and structured HTML directly within the Divi framework to override legacy styles.
+I refactored layouts to ensure they rendered properly on mobile—especially important given the **63%** of users accessing the site via phones and tablets.
+And I created a structure that was editable by staff—not just devs—so the site wouldn’t collapse again.
+
+- Refactored layouts using semantic HTML and CSS inside the Divi framework
+- Created mobile-first overrides to support majority mobile users
+- Wrote scoped CSS to restore brand consistency and clarity
+- Documented everything for future maintenance and staff onboarding
+
+I didn’t touch the PHP. But I did everything else the site needed to stand again.
+I made it responsive. I made it maintainable. And I made it trustworthy—on the front end, where users were watching.
+
+</Section>
+
+<Gallery images={[
+  { src: staging1, alt: "Screenshot of staging site with new homepage layout", caption: "Staging site showing the new homepage layout, with clear navigation and accessible content." },
+  { src: staging2, alt: "Screenshot of staging site with new program sections", caption: "Staging site showing the new program sections, including youth and arts programming." },
+  { src: staging3, alt: "Screenshot of staging site with new testing access information", caption: "Staging site showing the new testing access information, prominently featured for easy access." },
+]} />
+
+<Gallery images={[
+  { src: staging4, alt: "Screenshot of staging site for the Wellness center", caption: "The Wellness Center was one of the most important parts of Gay City's site for both staff and community members." },
+]} />
+
+<Section id="outcome">
+
+## Outcome: A Quiet Launch That Held
+
+We didn’t do a big launch. There wasn’t a press release or a ribbon-cutting Zoom.
+We just updated the DNS and watched the site go live.
+
+But in the months that followed, the impact was clear:
+
+- **45%** increase in online wellness donations
+- Fewer phone calls asking how to book testing
+- Program teams gained direct access to edit their own content
+- The site no longer felt like an apology—it became a promise
+
+For users, the site became a reliable entry point to health, culture, and connection.
+For staff, it became a system they could trust—and touch—again.
+
+</Section>
+
+<Gallery images={[
+  { src: splash, alt: "Screen Capture of the Testing splash page", caption: "The Testing splash page, designed to be clear and accessible for users seeking health services." },
+  { src: tech, alt: "Screenshot of the Testing page on mobile", caption: "The Testing page on mobile, ensuring accessibility for users on all devices." },
+]} />
+
+<FeatureQuote subline="Sometimes when the people around you are too tired to dream again—you build the thing anyway.">Design is a form of stewardship.</FeatureQuote>
+
+<Section id="reflection">
+
+## Reflection: The Real Work
+
+I wasn’t hired to rebuild Gay City’s website. I wasn’t expected to carry the code, the architecture, or the emotional weight behind it.
+But when the path forward vanished and the team had no one left to turn to—I chose to stay.
+Because that’s what the work required.
+
+Years later, the site is still online. The bones—the structure, the flow, the accessibility—are mine.
+And that matters. Not because it looks impressive.
+But because it holds.
+
+It holds people. It holds purpose. It holds history.
+And it did so at a time when trust had been lost—not just in the website, but in what Gay City could still be.
+
+Since then, I’ve continued building systems rooted in the same ethic:
+clarity, stability, and care under pressure.
+This very portfolio framework is part of that practice—growing more modular, more expressive, more intentional with every story I add.
+
+</Section>

@@ -1,0 +1,40 @@
+---
+// One to three images with captions. Click an image to open it full size.
+// Replaces CaseStudyImage.jsx + yet-another-react-lightbox.
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+
+interface Item { src: ImageMetadata; alt: string; caption?: string }
+interface Props { images: Item[] }
+const { images } = Astro.props;
+
+const cols =
+  images.length === 1 ? "" :
+  images.length === 2 ? "grid gap-6 sm:grid-cols-2" :
+  "grid gap-6 sm:grid-cols-2 lg:grid-cols-3";
+---
+<div class:list={["reveal my-12", images.length > 1 && "bleed", cols]}>
+  {images.map((img) => (
+    <figure>
+      <button
+        type="button"
+        class="group block w-full cursor-zoom-in overflow-hidden rounded-lg shadow-md"
+        data-lightbox={img.src.src}
+        data-alt={img.alt}
+        data-caption={img.caption ?? ""}
+        aria-label={`View full size: ${img.alt}`}
+      >
+        <Image
+          src={img.src}
+          alt={img.alt}
+          widths={[480, 800, 1200]}
+          sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+          class="h-auto w-full transition-transform duration-300 group-hover:scale-[1.03]"
+        />
+      </button>
+      {img.caption && (
+        <figcaption class="mt-3 text-center text-sm italic text-text-secondary">{img.caption}</figcaption>
+      )}
+    </figure>
+  ))}
+</div>

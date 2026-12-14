@@ -1,0 +1,104 @@
+---
+import { getCollection } from "astro:content";
+import { Image } from "astro:assets";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import TagList from "../components/TagList.astro";
+import headshot from "../assets/site/jordan-professional.jpg";
+
+const projects = (await getCollection("projects", ({ data }) => !data.draft))
+  .sort((a, b) => a.data.order - b.data.order);
+
+const posts = (await getCollection("blog", ({ data }) => !data.draft))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 3);
+
+const uxSkills = ["UX Research", "Community-Centered Design", "Accessibility", "Inclusive Design", "Interaction Design", "Visual Design", "Design Systems", "Service Design", "Facilitation", "Stakeholder Alignment"];
+const codeSkills = ["Semantic HTML", "Modular CSS", "Mobile-First Design", "ARIA", "Keyboard Nav", "React", "Astro", "Tailwind CSS", "CSS Custom Properties"];
+---
+<BaseLayout title="Jordan Green">
+  <!-- Intro -->
+  <section class="mx-auto flex min-h-[80vh] max-w-4xl flex-col items-center justify-center gap-6 px-4 text-center">
+    <!-- Illustration slot: hand-drawn mark goes here -->
+    <h1 class="bg-gradient-to-r from-accent to-primary-bright bg-clip-text pb-2 text-5xl font-black text-transparent md:text-7xl">
+      Hi, I’m Jordan Green.
+    </h1>
+    <p class="max-w-2xl text-lg">
+      Help People. Do good. Help people do good. <br />
+      From design systems to digital strategy, I craft intuitive experiences that scale —
+      grounded in research, driven by story, and built for real impact.
+    </p>
+    <div class="flex flex-wrap justify-center gap-4 pt-4">
+      <a href="#work" class="rounded-full bg-accent px-6 py-3 font-semibold text-bg transition hover:bg-primary-bright">View My Work</a>
+      <a href="/blog/" class="rounded-full border border-accent px-6 py-3 text-accent transition hover:bg-accent hover:text-bg">Read the Blog</a>
+    </div>
+  </section>
+
+  <!-- Work -->
+  <section id="work" class="mx-auto max-w-5xl px-4 py-20">
+    <h2 class="mb-10 text-3xl font-bold">Work</h2>
+    <ul class="grid gap-10">
+      {projects.map((p) => (
+        <li class="reveal">
+          <a href={`/projects/${p.id}/`} class="group grid items-center gap-6 rounded-2xl border border-ring p-4 transition hover:-translate-y-1 hover:bg-surface md:grid-cols-2">
+            <Image src={p.data.hero} alt="" widths={[480, 800]} sizes="(min-width: 768px) 50vw, 100vw" class="h-auto w-full rounded-xl" />
+            <div class="space-y-3">
+              <h3 class="text-2xl font-bold group-hover:text-accent">{p.data.title}</h3>
+              <p class="text-text-secondary">{p.data.subtitle}</p>
+              <TagList tags={p.data.tags.slice(0, 4)} />
+            </div>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <p class="mt-8 text-sm text-text-secondary">
+      Prototype note: only Gay City is ported so far. Design Systems, Virtual Airplane, and the CDU case study come next.
+    </p>
+  </section>
+
+  <!-- Writing -->
+  {posts.length > 0 && (
+    <section class="mx-auto max-w-5xl px-4 py-20">
+      <h2 class="mb-10 text-3xl font-bold">Writing</h2>
+      <ul class="space-y-6">
+        {posts.map((post) => (
+          <li class="reveal">
+            <a href={`/blog/${post.id}/`} class="group block">
+              <time class="text-sm text-text-secondary" datetime={post.data.pubDate.toISOString()}>
+                {post.data.pubDate.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" })}
+              </time>
+              <h3 class="text-xl font-semibold group-hover:text-accent">{post.data.title}</h3>
+              <p class="text-text-secondary">{post.data.description}</p>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+
+  <!-- About -->
+  <section id="about" class="mx-auto max-w-5xl px-4 py-20">
+    <h2 class="mb-10 text-3xl font-bold">About</h2>
+    <div class="reveal grid items-start gap-10 md:grid-cols-[16rem_1fr]">
+      <Image src={headshot} alt="Professional headshot of Jordan Green" width={512} class="h-64 w-64 rounded-full border border-ring object-cover object-top shadow-lg" />
+      <div class="space-y-4 text-lg leading-relaxed">
+        <p><strong>I'm a designer who codes.</strong></p>
+        <p>The world has enough well-designed shopping carts—what we need are more tools that engender connection rather than frustration.</p>
+        <p>I believe technology should be a bridge—a way to connect people and amplify voices; a way to build a more joyful and just world.</p>
+        <p>My most elegant solutions have always started from listening. Whether it's in civic tech, aerospace, or community organizing, decentering the self leads to great designs. I apply this philosophy whether I'm coding design systems or sketching user flows on breakfast napkins.</p>
+        <p>Useful design isn't pretty—it's purposeful. It considers both aesthetics and operations, meeting people where they are, whether on spotty mobile connections or government desktops running Windows 7 (yes, still).</p>
+        <p>My mission: create digital experiences that make win-wins possible, to live a honest, purposeful life; <strong>and above all to help people do good.</strong></p>
+        <p>Because saving the world shouldn't require a 50-page user manual—and if it does, we shouldn't bury the lede.</p>
+      </div>
+    </div>
+    <div class="reveal mt-10 grid gap-6 md:grid-cols-2">
+      <div class="rounded-xl border border-ring p-6">
+        <h3 class="mb-4 text-2xl font-bold">UX Design</h3>
+        <TagList tags={uxSkills} />
+      </div>
+      <div class="rounded-xl border border-ring p-6">
+        <h3 class="mb-4 text-2xl font-bold">Designing in Code</h3>
+        <TagList tags={codeSkills} />
+      </div>
+    </div>
+  </section>
+</BaseLayout>
