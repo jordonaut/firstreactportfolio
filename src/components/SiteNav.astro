@@ -1,0 +1,85 @@
+---
+// Figma: "Site nav" (Desktop / Mobile).
+// Desktop: wordmark and tagline left, links and theme toggle right.
+// Mobile: name and a Menu button. The menu opens with the theme
+// toggle at the top, then the same links.
+import ThemeToggle from "./ThemeToggle.jsx";
+import { site, nav } from "../data/site";
+
+const links = [
+  ...nav,
+  ...(site.resume ? [{ href: site.resume, label: "Résumé" }] : []),
+];
+---
+<header class="mx-auto w-full max-w-page px-5 md:px-8 xl:px-0">
+  <nav class="flex items-center justify-between py-4 md:py-6" aria-label="Main">
+    <a href="/" class="flex items-baseline gap-3.5 whitespace-nowrap">
+      <span class="t-h3 text-ink">{site.name}</span>
+      <span class="t-small hidden text-muted lg:inline">{site.tagline}</span>
+    </a>
+
+    <!-- Desktop links -->
+    <ul class="hidden items-center gap-7 md:flex">
+      {links.map(({ href, label }) => (
+        <li><a href={href} class="t-nav text-ink underline-offset-4 hover:underline">{label}</a></li>
+      ))}
+      {site.email && (
+        <li><a href={`mailto:${site.email}`} class="t-result text-accent underline-offset-4 hover:underline">{site.email}</a></li>
+      )}
+      <li><ThemeToggle client:load /></li>
+    </ul>
+
+    <!-- Mobile menu button -->
+    <button
+      type="button"
+      class="inline-flex items-center gap-2 rounded-full border border-rule px-3 py-2 t-nav text-ink md:hidden"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+      data-menu-button
+    >
+      <span>Menu</span>
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+        <path d="M2 4H14M2 8H14M2 12H14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+      </svg>
+    </button>
+  </nav>
+
+  <!-- Mobile menu panel: theme toggle first, then links -->
+  <div id="mobile-menu" class="mb-4 hidden rounded-[12px] border border-rule bg-surface p-4 md:hidden" data-menu>
+    <div class="flex items-center justify-between border-b border-rule pb-3">
+      <span class="t-label text-muted">Theme</span>
+      <ThemeToggle client:load />
+    </div>
+    <ul>
+      {links.map(({ href, label }) => (
+        <li class="border-b border-rule last:border-b-0">
+          <a href={href} class="block py-3 t-nav text-ink">{label}</a>
+        </li>
+      ))}
+      {site.email && (
+        <li><a href={`mailto:${site.email}`} class="block py-3 t-result text-accent">{site.email}</a></li>
+      )}
+    </ul>
+  </div>
+</header>
+
+<script>
+  // Open and close the mobile menu. Plain JS: no React needed.
+  const button = document.querySelector<HTMLButtonElement>("[data-menu-button]");
+  const menu = document.querySelector<HTMLElement>("[data-menu]");
+  if (button && menu) {
+    const setOpen = (open: boolean) => {
+      button.setAttribute("aria-expanded", String(open));
+      menu.classList.toggle("hidden", !open);
+    };
+    button.addEventListener("click", () => setOpen(button.getAttribute("aria-expanded") !== "true"));
+    // Close after choosing a link, and on Escape
+    menu.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setOpen(false)));
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && button.getAttribute("aria-expanded") === "true") {
+        setOpen(false);
+        button.focus();
+      }
+    });
+  }
+</script>

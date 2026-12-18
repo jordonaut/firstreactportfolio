@@ -1,0 +1,48 @@
+---
+// Figma: "Case card" (Desktop 1200 / Mobile 350; yellow, sky, pink).
+// Whole card is one link. Left: device mockup. Middle: eyebrow,
+// title, summary, role and timeline. Right: Outcome panel.
+// Text on the colored card uses the card-* tokens.
+import type { CollectionEntry } from "astro:content";
+import DeviceMockup from "./DeviceMockup.astro";
+import MetaItem from "./MetaItem.astro";
+import Panel from "./Panel.astro";
+
+interface Props { entry: CollectionEntry<"projects"> }
+const { entry } = Astro.props;
+const d = entry.data;
+const c = d.card!;
+const bg = { yellow: "bg-card-yellow", sky: "bg-card-sky", pink: "bg-card-pink" }[c.color];
+---
+<a
+  href={`/projects/${entry.id}/`}
+  class:list={[
+    "group reveal flex flex-col overflow-hidden rounded-[24px] shadow-card transition-[box-shadow,transform] duration-200 hover:-translate-y-1 hover:shadow-card-hover lg:h-[460px] lg:flex-row",
+    bg,
+  ]}
+>
+  <!-- Mockup area -->
+  <div class="flex h-[260px] shrink-0 justify-center overflow-hidden pt-8 [--s:0.78] sm:h-[300px] sm:[--s:1] lg:h-full lg:w-[440px] lg:pt-14" aria-hidden="true">
+    <DeviceMockup device={c.device} image={c.image} position={c.imagePosition} />
+  </div>
+
+  <!-- Text -->
+  <div class="flex min-w-0 flex-1 flex-col gap-3.5 px-5 pt-6 pb-5 lg:pt-11 lg:pr-8 lg:pb-[22px] lg:pl-2">
+    <p class="t-label text-card-ink-2">{c.eyebrow}</p>
+    <h3 class="t-h2 text-card-ink">{c.title}</h3>
+    <p class="t-lead text-card-ink-2">{c.summary}</p>
+    <div class="hidden flex-1 lg:block" />
+    <div class="flex gap-6 border-t border-card-rule pt-3">
+      <MetaItem label="Role" value={d.role} onCard class="flex-1" />
+      {d.timeline && <MetaItem label="Timeline" value={d.timeline} onCard class="flex-1" />}
+    </div>
+  </div>
+
+  <!-- Outcome panel -->
+  <div class="flex shrink-0 flex-col px-4 pb-4 lg:w-[364px] lg:py-6 lg:pr-6 lg:pl-0">
+    <Panel title="Outcome" linkLabel={c.linkLabel} linkAsText class="flex-1">
+      {c.result && <MetaItem label="Result" value={c.result} rule="top" />}
+      {c.change && <MetaItem label="What I would change" value={c.change} rule="top" />}
+    </Panel>
+  </div>
+</a>

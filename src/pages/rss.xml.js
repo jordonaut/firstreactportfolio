@@ -1,12 +1,11 @@
 import rss from "@astrojs/rss";
-import { getCollection } from "astro:content";
+import { getPosts } from "../lib/content";
 
 export async function GET(context) {
-  const posts = (await getCollection("blog", ({ data }) => !data.draft))
-    .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+  const posts = await getPosts();
   return rss({
-    title: "Jordan Green · Blog",
-    description: "Writing by Jordan Green on design, research, and building things.",
+    title: "Jordan K. Green · Writing",
+    description: "Writing by Jordan K. Green on design, research, and data.",
     site: context.site,
     items: posts.map((post) => ({
       title: post.data.title,

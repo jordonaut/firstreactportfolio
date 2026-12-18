@@ -1,0 +1,22 @@
+---
+// Figma: "Meta item". Label over value, with an optional link.
+// rule="top" adds the 1px rule and padding used inside panels.
+// onCard switches to the card-* tokens for colored case cards.
+import ArrowLink from "./ArrowLink.astro";
+
+interface Props {
+  label: string;
+  value?: string;
+  href?: string;
+  linkLabel?: string;
+  rule?: "none" | "top";
+  onCard?: boolean;
+  class?: string;
+}
+const { label, value, href, linkLabel = "See case study", rule = "none", onCard = false, class: className } = Astro.props;
+---
+<div class:list={["flex flex-col gap-1", rule === "top" && "border-t border-rule py-3", className]}>
+  <p class:list={["t-label", onCard ? "text-card-muted" : "text-muted"]}>{label}</p>
+  <p class:list={["t-small", onCard ? "text-card-ink" : "text-ink"]}>{value}<slot /></p>
+  {href && <ArrowLink href={href} class="mt-1">{linkLabel}</ArrowLink>}
+</div>

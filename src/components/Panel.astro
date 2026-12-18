@@ -1,0 +1,27 @@
+---
+// Figma: "Panel" (Kind = Facts). Surface fill, 1px rule border,
+// radius 12. Accent header, then rows (MetaItem rule="top"),
+// then an optional link row pinned to the bottom.
+import ArrowLink from "./ArrowLink.astro";
+
+interface Props {
+  title: string;
+  href?: string;
+  linkLabel?: string;
+  linkAsText?: boolean; // link cue only, when the whole card is the link
+  class?: string;
+}
+const { title, href, linkLabel, linkAsText = false, class: className } = Astro.props;
+---
+<div class:list={["flex flex-col rounded-[12px] border border-rule bg-surface px-4 pt-4 pb-3.5", className]}>
+  <p class="pb-2 t-label text-accent">{title}</p>
+  <slot />
+  {linkLabel && (
+    <>
+      <div class="flex-1" />
+      <div class="flex justify-end border-t border-rule pt-3">
+        <ArrowLink href={linkAsText ? undefined : href}>{linkLabel}</ArrowLink>
+      </div>
+    </>
+  )}
+</div>

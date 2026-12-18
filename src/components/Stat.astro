@@ -1,4 +1,10 @@
 ---
-// Inline highlighted number, e.g. <Stat>46%</Stat>
+// Figma: "Stat". Top rule, a big light number in accent,
+// and a short label. Wrap several in <StatRow>.
+interface Props { number: string; label: string }
+const { number, label } = Astro.props;
 ---
-<span class="text-2xl font-bold text-accent"><slot /></span>
+<div class="flex flex-col gap-1.5 border-t border-rule pt-4">
+  <p class="t-case-stat text-accent">{number}</p>
+  <p class="t-small text-ink-2">{label}</p>
+</div>

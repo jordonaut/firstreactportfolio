@@ -1,6 +1,6 @@
-# jordankgreen.com (Astro prototype)
+# jordankgreen.com
 
-This branch rebuilds the portfolio in [Astro](https://docs.astro.build/), with React for interactive parts and Tailwind CSS v4 for styles. It is a prototype: only the Gay City case study is ported.
+The portfolio, built in [Astro](https://docs.astro.build/) with one React island (the theme toggle) and Tailwind CSS v4. The design system comes from the Figma file "jordankgreen.com Landing Page Options."
 
 ## Run it
 
@@ -13,46 +13,37 @@ npm run preview   # serves dist/ so you can check the real build
 
 ## Where things live
 
+See [LEARNING.md](LEARNING.md) for a full tour: tokens, components, islands, content collections, and routing.
+
 ```
 src/
-  content.config.ts          Rules for each content type (the front matter fields)
-  content/
-    projects/gay-city.mdx    A case study. File name = URL: /projects/gay-city/
-    blog/sample-post.md      A blog post. File name = URL: /blog/sample-post/
-  pages/                     Every file here is a page or a page template
-    index.astro              Home: intro, work, writing, about
-    projects/[slug].astro    Makes one page per file in content/projects/
-    blog/index.astro         Blog list
-    blog/[slug].astro        Makes one page per file in content/blog/
-    rss.xml.js               RSS feed for the blog
-    404.astro                Real "not found" page
-  layouts/
-    BaseLayout.astro         <head>, header, footer, reveal-on-scroll script
-    CaseStudyLayout.astro    Case study hero, section nav, image lightbox
-  components/
-    PaletteSwitcher.jsx      The only React component (an "island")
-    Gallery.astro            Images with captions; click to open full size
-    PullQuote.astro, FeatureQuote.astro, Section.astro, Stat.astro, TagList.astro
-  styles/global.css          Tailwind, Kit Sans, the 8 palettes, long-form text styles
-  assets/                    Images. Astro resizes and converts these at build time.
-public/                      Copied as-is: fonts, CNAME
+  styles/global.css        Figma tokens (day and night), type styles
+  data/site.ts             Name, email, LinkedIn, résumé link
+  content.config.ts        The rules each case study and post must follow
+  content/projects/*.mdx   Case studies (file name = URL)
+  content/blog/*.md        Blog posts
+  components/              One file per Figma component
+  layouts/                 BaseLayout (every page), CaseStudyLayout
+  pages/                   Each file is a URL
+public/                    Fonts and CNAME, copied as-is
 ```
 
 ## Add a case study
 
 1. Put its images in `src/assets/projects/<name>/`.
-2. Copy `src/content/projects/gay-city.mdx` to `src/content/projects/<name>.mdx`.
-3. Change the front matter and the body. Use `## Heading` for each section; the side nav is built from those.
-4. Set `order` to control its place on the home page. Set `draft: true` to hide it.
+2. Copy an existing `.mdx` file in `src/content/projects/` and rename it. The file name becomes the URL.
+3. Edit the front matter. Add a `card:` block to show it on the home page.
+4. Write the body. Use `## Eyebrow: Heading` for each section; the side menu is built from those.
+5. Set `draft: true` while you work. Drafts show in `npm run dev` only.
 
 ## Add a blog post
 
-Create `src/content/blog/<name>.md`. Copy the front matter from `sample-post.md`. Set `draft: true` until it is ready. Use `.mdx` instead of `.md` if the post needs components.
+Create `src/content/blog/<name>.md`. Copy the front matter from `sample-post.md`. Set `draft: true` until it is ready.
 
 ## Astro in one minute
 
 - An `.astro` file has two parts. Code between the `---` fences runs once, at build time. Below the fences is HTML with `{expressions}`.
-- Pages ship no JavaScript unless you ask for it. `<PaletteSwitcher client:idle />` tells Astro to load React for that one component when the browser is idle. Without `client:*`, a React component renders to plain HTML only.
+- Pages ship no JavaScript unless you ask for it. `<ThemeToggle client:load />` tells Astro to load React for that one component as the page loads. Without `client:*`, a React component renders to plain HTML only.
 - Small behaviors (lightbox, reveal on scroll, section highlight) use short `<script>` tags instead of React.
 
 ## Deploy

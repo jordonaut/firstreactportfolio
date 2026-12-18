@@ -1,0 +1,57 @@
+---
+title: "Virtual Airplane CDU"
+subtitle: "Designing the CDU for Virtual Airplane’s streaming, iPad-based pilot training"
+role: "Lead Product Designer"
+tools: "Figma, prototyping, design systems"
+hero:
+  device: tablet
+order: 3
+---
+import Tradeoff from "../../components/Tradeoff.astro";
+
+## Overview
+
+The Virtual Airplane CDU (Computer Display Unit) is a digital replica of the aircraft CDU used in Boeing's full simulator environments. I was brought on to design this feature from scratch as part of the Virtual Airplane platform, enabling student pilots to practice FMC interaction within a streaming, iPad-based system.
+
+The challenge: different instructors taught different navigation paths, and pilots had multiple valid ways to enter the same data. The CDU needed to reflect that flexibility while providing helpful feedback without interrupting the learning experience.
+
+## Discovery
+
+### Context
+
+Instructors used the CDU to walk students through critical FCOM-based operations. Pilots were already familiar with the hardware, so expectations for realism were high. However, because the CDU was accessed on an iPad and rendered remotely, interaction fidelity and guidance both required thoughtful handling.
+
+### Instructor variability
+
+There was no single "correct" path to complete a task. Input sequences varied widely. The first prototype attempted to highlight every key step-by-step—only to be rejected as "childlike" and "condescending." Instructors wanted flexibility; trainees wanted clarity.
+
+### Design implications
+
+The CDU needed to support multiple workflows, validate input accuracy regardless of sequence, and provide error handling that was instructional—not punitive. Notification design also had to be screen-aware, especially considering streaming delays and sound issues.
+
+## Design Decisions
+
+- **Flexible Input Recognition:** Any valid navigation path was accepted, mimicking how real CDUs work and allowing instructors to teach their preferred methods.
+- **Error Feedback:** Instead of modal interruptions, I created a lightweight notification system that offered corrections without halting flow.
+- **Sound Indicators:** We added a visual cue when sound played, in case iPad audio was muted—crucial in instructor-led environments.
+- **Notification Constraints:** Notifications were capped to half the screen height and positioned based on interaction context. This system was later adopted across other modules.
+- **Guided vs. Free Play:** Initial launch focused on guided scenarios; before handoff, I began prototyping a “free play mode” to support full instructor autonomy.
+
+## Design Tradeoffs
+
+<Tradeoff title="Fidelity vs. Learnability">We preserved the CDU’s exact layout and screen logic—but minimized hand-holding. Feedback appeared only when inputs failed validation, maintaining realism.</Tradeoff>
+
+<Tradeoff title="Screen Space vs. Feedback">The CDU lives inside a constrained iPad viewport. Notification design had to be compact, non-blocking, and highly legible even in mirrored display setups.</Tradeoff>
+
+<Tradeoff title="Error Correction vs. Confidence">We framed errors as gentle nudges, not mistakes. Inputs were allowed to fail without punishment—just like a training sim—with real-time suggestions instead of blocks.</Tradeoff>
+
+## Outcome
+
+The CDU launched successfully as a core part of the Virtual Airplane platform. Feedback from instructors and Boeing’s learning team was overwhelmingly positive, with many highlighting its flexibility, realism, and clarity.
+
+- Supported multiple instructor workflows by accepting diverse input sequences
+- Introduced a scalable notification system now used across the platform
+- Addressed auditory accessibility with streaming-aware design patterns
+- Set groundwork for an upcoming "free play mode" to enhance instructor control
+
+This wasn’t just a UI—it was a behavioral training tool. The CDU brought human-centered design into one of aviation’s most rigid systems, without sacrificing the rigor pilots expect.

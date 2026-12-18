@@ -1,70 +1,121 @@
 ---
+// Figma: "03 · Case study template" (desktop) and "06 · Case study" (mobile).
+// Hero: back link, title, subtitle, fact strip, mint band with a device.
+// Body: sticky side column (On this page + Next case) and a 680px prose column.
+// On phones the menu sits after the hero and the next case sits at the end.
 import type { MarkdownHeading } from "astro";
 import type { CollectionEntry } from "astro:content";
-import { Image } from "astro:assets";
 import BaseLayout from "./BaseLayout.astro";
-import TagList from "../components/TagList.astro";
+import ArrowLink from "../components/ArrowLink.astro";
+import MetaItem from "../components/MetaItem.astro";
+import DeviceMockup from "../components/DeviceMockup.astro";
+import Panel from "../components/Panel.astro";
 
 interface Props {
   entry: CollectionEntry<"projects">;
   headings: MarkdownHeading[];
+  next?: CollectionEntry<"projects">;
 }
-const { entry, headings } = Astro.props;
+const { entry, headings, next } = Astro.props;
 const d = entry.data;
-const sections = headings.filter((h) => h.depth === 2);
+
+// Side menu labels: the eyebrow part of "## Eyebrow: Heading"
+const sections = headings
+  .filter((h) => h.depth === 2)
+  .map((h) => ({ slug: h.slug, label: h.text.includes(": ") ? h.text.split(": ")[0] : h.text }));
+
+const facts = [
+  { label: "Role", value: d.role },
+  { label: "Tools", value: d.tools },
+  ...(d.timeline ? [{ label: "Timeline", value: d.timeline }] : []),
+  ...(d.outcome ? [{ label: "Outcome", value: d.outcome }] : []),
+];
 ---
 <BaseLayout title={d.title} description={d.subtitle}>
-  <article>
+  <article class="mx-auto w-full max-w-page px-5 md:px-8 xl:px-0">
+    {d.draft && (
+      <p class="mt-4 rounded-[12px] border border-rule bg-surface px-4 py-3 t-small text-ink-2">
+        <span class="t-label text-accent">Draft</span> · Visible only in <code>npm run dev</code>. Set <code>draft: false</code> to publish.
+      </p>
+    )}
+
     <!-- Hero -->
-    <header class="mx-auto max-w-6xl space-y-10 px-4 py-20 text-center md:py-28">
-      <h1 class="text-5xl font-black leading-tight tracking-tight md:text-6xl">{d.title}</h1>
-      <TagList tags={d.tags} class="justify-center" />
-      <p class="mx-auto max-w-3xl text-xl text-text-secondary md:text-2xl">{d.subtitle}</p>
-      <figure>
-        <Image
-          src={d.hero}
-          alt={d.heroAlt}
-          widths={[640, 1024, 1600]}
-          sizes="(min-width: 1152px) 1152px, 100vw"
-          loading="eager"
-          class="h-auto w-full rounded-2xl shadow-lg"
-        />
-        {d.heroCaption && <figcaption class="mt-3 text-sm text-text-secondary">{d.heroCaption}</figcaption>}
-      </figure>
-      <dl class="mx-auto max-w-xl space-y-1">
-        <div><dt class="inline font-bold">Role:</dt> <dd class="inline">{d.role}</dd></div>
-        <div><dt class="inline font-bold">Tools:</dt> <dd class="inline">{d.tools}</dd></div>
-      </dl>
+    <header class="flex flex-col gap-7 pt-8 pb-14 md:pt-16">
+      <ArrowLink href="/#work" back>All work</ArrowLink>
+      <div class="flex flex-col gap-5">
+        <h1 class="t-case-title max-w-[1000px] text-ink">{d.title}</h1>
+        <p class="t-case-subtitle text-ink-2">{d.subtitle}</p>
+        <div class="grid grid-cols-2 gap-x-6 gap-y-4 border-t border-rule pt-4 md:grid-cols-4">
+          {facts.map((f) => <MetaItem label={f.label} value={f.value} />)}
+        </div>
+        {(d.hero.image || d.draft) && (
+          <div class="flex h-[240px] justify-center overflow-hidden rounded-[16px] bg-mint pt-8 md:h-[420px] md:pt-[58px]">
+            <DeviceMockup device={d.hero.device} image={d.hero.image} alt={d.hero.alt} position={d.hero.position} scale={1.6} eager class="hidden md:block" />
+            <DeviceMockup device={d.hero.device} image={d.hero.image} alt={d.hero.alt} position={d.hero.position} scale={0.85} eager class="md:hidden" />
+          </div>
+        )}
+      </div>
     </header>
 
-    <div class="mx-auto grid max-w-6xl gap-x-12 px-4 lg:grid-cols-[12rem_minmax(0,1fr)]">
-      <!-- Section nav, built from the ## headings in the MDX file -->
-      {sections.length > 0 && (
-        <nav aria-label="Sections" class="hidden lg:block">
-          <ol class="sticky top-24 space-y-2 border-l border-white/10 text-sm text-text-secondary">
-            {sections.map((h) => (
-              <li><a href={`#${h.slug}`} data-toc={h.slug} class="-ml-px block border-l-2 border-transparent pl-4 hover:text-text">{h.text.split(":")[0]}</a></li>
-            ))}
-          </ol>
-        </nav>
-      )}
-      <div class="mx-auto w-full max-w-3xl">
+    <!-- Body -->
+    <div class="grid gap-10 pt-6 pb-24 lg:grid-cols-[232px_680px] lg:gap-20">
+      <aside class="lg:sticky lg:top-6 lg:self-start">
+        <div class="flex flex-col gap-4">
+          {sections.length > 0 && (
+            <nav aria-label="On this page" class="rounded-[12px] border border-rule bg-surface px-4 pt-4 pb-3.5">
+              <p class="pb-2 t-label text-muted">On this page</p>
+              <ol>
+                {sections.map((s, i) => (
+                  <li>
+                    <a
+                      href={`#${s.slug}`}
+                      data-toc={s.slug}
+                      class:list={["toc-item block border-l-[3px] border-transparent px-3 py-2 t-toc text-ink-2 hover:text-ink", i > 0 && "toc-item--ruled"]}
+                    >{s.label}</a>
+                  </li>
+                ))}
+              </ol>
+            </nav>
+          )}
+          {next && (
+            <Panel title="Next case study" href={`/projects/${next.id}/`} linkLabel="Read the next case" class="hidden lg:flex">
+              <MetaItem label={next.data.card?.eyebrow ?? "Case study"} value={next.data.card?.title ?? next.data.title} rule="top" />
+            </Panel>
+          )}
+        </div>
+      </aside>
+
+      <div class="case-prose min-w-0 max-w-[680px]">
         <slot />
-        <p class="mt-24 text-text-secondary">
-          <a href="/#work" class="text-accent underline underline-offset-4">← Back to all work</a>
-        </p>
+        {next && (
+          <Panel title="Next case study" href={`/projects/${next.id}/`} linkLabel="Read the next case" class="mt-16! lg:hidden">
+            <MetaItem label={next.data.card?.eyebrow ?? "Case study"} value={next.data.card?.title ?? next.data.title} rule="top" />
+          </Panel>
+        )}
       </div>
     </div>
   </article>
 
-  <!-- Lightbox: one native <dialog> shared by every Gallery on the page -->
+  <!-- Lightbox: one native <dialog> shared by every Figure on the page -->
   <dialog class="lightbox m-auto max-h-[95vh] max-w-[95vw] bg-transparent p-0 text-white" aria-label="Image viewer">
     <form method="dialog" class="text-right">
-      <button class="mb-2 rounded bg-white/10 px-3 py-1 text-sm hover:bg-white/20" aria-label="Close image viewer">Close ✕</button>
+      <button class="mb-2 rounded-full bg-white/15 px-3 py-1 t-small text-white hover:bg-white/25">Close ✕</button>
     </form>
-    <img class="mx-auto max-h-[85vh] w-auto object-contain" alt="" />
-    <p class="mt-3 text-center text-sm italic text-white/80"></p>
+    <img class="mx-auto max-h-[82vh] w-auto rounded-[12px] object-contain" alt="" />
+    <p class="mx-auto mt-3 max-w-[680px] text-center t-case-caption text-white/85"></p>
   </dialog>
+
+  <style>
+    .toc-item--ruled { border-top: 1px solid var(--color-rule); }
+    /* Active item (Figma "TOC item / Active"): mint fill, 3px accent bar, SemiBold ink */
+    .toc-item[aria-current="true"] {
+      background: var(--color-mint);
+      border-left-color: var(--color-accent);
+      color: var(--color-ink);
+      font-weight: 600;
+      border-radius: 2px;
+    }
+  </style>
 
   <script>
     // Lightbox
@@ -79,23 +130,20 @@ const sections = headings.filter((h) => h.depth === 2);
         dialog.showModal();
       });
     });
-    // Click outside the image closes it
     dialog.addEventListener("click", (e) => { if (e.target === dialog) dialog.close(); });
 
-    // Highlight the current section in the side nav
+    // Mark the section you are reading in the side menu
     const links = new Map(
-      [...document.querySelectorAll<HTMLAnchorElement>("[data-toc]")].map((a) => [a.dataset.toc, a]),
+      [...document.querySelectorAll<HTMLAnchorElement>("[data-toc]")].map((a) => [a.dataset.toc!, a]),
     );
+    const setActive = (id: string) =>
+      links.forEach((a, key) => (key === id ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current")));
+    const first = links.keys().next().value;
+    if (first) setActive(first);
     const io = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) {
-          if (!e.isIntersecting) continue;
-          links.forEach((a) => a.classList.remove("text-accent", "border-accent"));
-          links.get(e.target.id)?.classList.add("text-accent", "border-accent");
-        }
-      },
-      { rootMargin: "-30% 0px -60% 0px" },
+      (entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.id)),
+      { rootMargin: "-20% 0px -70% 0px" },
     );
-    links.forEach((_, id) => { const h = document.getElementById(id!); if (h) io.observe(h); });
+    links.forEach((_, id) => { const h = document.getElementById(id); if (h) io.observe(h); });
   </script>
 </BaseLayout>

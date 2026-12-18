@@ -2,21 +2,44 @@ import { defineCollection } from "astro:content";
 import { glob } from "astro/loaders";
 import { z } from "astro/zod";
 
-// Case studies: one .mdx file per project in src/content/projects/
+// Case studies: one .mdx file per project in src/content/projects/.
+// The schema is the contract: if a file is missing a required field,
+// the build stops and names the file and the field.
 const projects = defineCollection({
   loader: glob({ pattern: "**/*.mdx", base: "./src/content/projects" }),
   schema: ({ image }) =>
     z.object({
       title: z.string(),
       subtitle: z.string(),
-      hero: image(),
-      heroAlt: z.string(),
-      heroCaption: z.string().optional(),
+      // Hero fact strip (Figma "Case hero")
       role: z.string(),
       tools: z.string(),
-      // Order: type of design, industry, org name, tools by importance
-      tags: z.array(z.string()).default([]),
+      timeline: z.string().optional(),
+      outcome: z.string().optional(),
+      // Device shown in the mint hero band
+      hero: z.object({
+        device: z.enum(["desktop", "tablet", "mobile"]).default("desktop"),
+        image: image().optional(),
+        alt: z.string().default(""),
+        position: z.string().default("top"),
+      }),
+      // Home page card. Leave out to keep a case off the home page.
+      card: z
+        .object({
+          color: z.enum(["yellow", "sky", "pink"]),
+          device: z.enum(["desktop", "tablet", "mobile"]),
+          image: image().optional(),
+          imagePosition: z.string().default("top"),
+          eyebrow: z.string(),
+          title: z.string(),
+          summary: z.string(),
+          result: z.string().optional(),
+          change: z.string().optional(),
+          linkLabel: z.string().default("See the case study"),
+        })
+        .optional(),
       order: z.number().default(99),
+      // Drafts show in `npm run dev` and stay off the live site.
       draft: z.boolean().default(false),
     }),
 });

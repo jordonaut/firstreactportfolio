@@ -1,0 +1,37 @@
+---
+// Figma: "Figure" (Prose, Wide, Mobile). Image with radius lg and
+// Shadow/Figure, plus a Case/Caption. Accepts one to three images;
+// two or three sit side by side and widen past the prose column.
+// Click any image to open it full size in the lightbox
+// (the <dialog> lives in CaseStudyLayout.astro).
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+
+interface Item { src: ImageMetadata; alt: string; caption?: string }
+interface Props { images: Item[]; wide?: boolean }
+const { images, wide = images.length > 1 } = Astro.props;
+const cols = images.length === 1 ? "" : images.length === 2 ? "sm:grid-cols-2" : "sm:grid-cols-3";
+---
+<div class:list={["reveal not-prose my-2 grid gap-6", cols, wide && "bleed-wide"]}>
+  {images.map((img) => (
+    <figure class="flex flex-col gap-3">
+      <button
+        type="button"
+        class="group block w-full cursor-zoom-in overflow-hidden rounded-[16px] bg-mint shadow-figure"
+        data-lightbox={img.src.src}
+        data-alt={img.alt}
+        data-caption={img.caption ?? ""}
+        aria-label={`View full size: ${img.alt}`}
+      >
+        <Image
+          src={img.src}
+          alt={img.alt}
+          widths={[480, 800, 1360]}
+          sizes={images.length > 1 ? "(min-width: 1024px) 480px, (min-width: 640px) 50vw, 100vw" : "(min-width: 768px) 680px, 100vw"}
+          class="h-auto w-full transition-transform duration-300 group-hover:scale-[1.02]"
+        />
+      </button>
+      {img.caption && <figcaption class="t-case-caption text-center text-muted">{img.caption}</figcaption>}
+    </figure>
+  ))}
+</div>

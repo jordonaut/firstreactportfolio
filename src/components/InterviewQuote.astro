@@ -1,0 +1,13 @@
+---
+// Figma: "Interview quote". 3px accent rule on the left, a large
+// opening quote mark, Case/Quote text, and a muted source line.
+interface Props { source?: string }
+const { source } = Astro.props;
+---
+<figure class="reveal flex items-start gap-3.5 border-l-[3px] border-accent pl-5">
+  <span class="t-case-pull text-accent" aria-hidden="true">“</span>
+  <div class="flex flex-1 flex-col gap-2">
+    <blockquote class="t-case-quote text-ink"><slot /></blockquote>
+    {source && <figcaption class="t-small text-muted">{source}</figcaption>}
+  </div>
+</figure>
