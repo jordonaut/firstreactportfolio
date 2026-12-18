@@ -13,8 +13,6 @@ npm run preview   # serves dist/ so you can check the real build
 
 ## Where things live
 
-See [LEARNING.md](LEARNING.md) for a full tour: tokens, components, islands, content collections, and routing.
-
 ```
 src/
   styles/global.css        Figma tokens (day and night), type styles
