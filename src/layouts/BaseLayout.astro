@@ -1,18 +1,18 @@
 ---
 import "../styles/global.css";
-import SiteHeader from "../components/SiteHeader.astro";
+import SiteNav from "../components/SiteNav.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 
 interface Props {
   title: string;
   description?: string;
 }
-const { title, description = "Jordan Green: product and UX designer who codes." } = Astro.props;
-const fullTitle = title === "Jordan Green" ? title : `${title} · Jordan Green`;
+const { title, description = "Jordan K. Green, product designer in Seattle. Design systems, training tools, and research for people under pressure." } = Astro.props;
+const fullTitle = title === "Jordan K. Green" ? title : `${title} · Jordan K. Green`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="day">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -21,29 +21,32 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <link rel="canonical" href={canonical} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
+    <link rel="alternate" type="application/rss+xml" title="Jordan K. Green · Writing" href="/rss.xml" />
     <link rel="preload" href="/fonts/KitSans/KitSans-Regular.woff2" as="font" type="font/woff2" crossorigin />
-    <!-- Runs before paint: restores the saved palette and turns on JS-only styles -->
+    <link rel="preload" href="/fonts/KitSans/KitSans-SemiBold.woff2" as="font" type="font/woff2" crossorigin />
+    <!--
+      Runs before the page paints, so a saved night choice never
+      flashes day first. Day is the default (Figma rule).
+    -->
     <script is:inline>
       document.documentElement.classList.add("js");
       try {
-        const p = sessionStorage.getItem("palette");
-        if (p) document.documentElement.dataset.palette = p;
+        if (localStorage.getItem("theme") === "night") document.documentElement.dataset.theme = "night";
       } catch (e) {}
     </script>
   </head>
-  <body class="min-h-screen bg-bg text-text">
-    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded focus:bg-accent focus:px-3 focus:py-2 focus:text-bg">
+  <body class="min-h-screen bg-paper text-ink">
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded focus:bg-accent focus:px-3 focus:py-2 focus:text-paper">
       Skip to content
     </a>
-    <SiteHeader />
-    <main id="main" class="pt-16">
+    <SiteNav />
+    <main id="main">
       <slot />
     </main>
     <SiteFooter />
 
     <script>
-      // Reveal on scroll: replaces framer-motion's whileInView
-      const els = document.querySelectorAll(".reveal");
+      // Reveal on scroll (replaces framer-motion's whileInView)
       const io = new IntersectionObserver(
         (entries) => {
           for (const e of entries) {
@@ -53,9 +56,9 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
             }
           }
         },
-        { threshold: 0.15 },
+        { threshold: 0.12 },
       );
-      els.forEach((el) => io.observe(el));
+      document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
     </script>
   </body>
 </html>

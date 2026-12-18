@@ -1,16 +1,23 @@
 ---
 // One real HTML page per case study: /projects/<file name>/
-import { getCollection, render } from "astro:content";
+import { render } from "astro:content";
 import CaseStudyLayout from "../../layouts/CaseStudyLayout.astro";
+import CaseH2 from "../../components/CaseH2.astro";
+import { getProjects } from "../../lib/content";
 
 export async function getStaticPaths() {
-  const projects = await getCollection("projects", ({ data }) => !data.draft);
-  return projects.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+  const projects = await getProjects();
+  return projects.map((entry, i) => ({
+    params: { slug: entry.id },
+    // "Next case" wraps around to the first one
+    props: { entry, next: projects.length > 1 ? projects[(i + 1) % projects.length] : undefined },
+  }));
 }
 
-const { entry } = Astro.props;
+const { entry, next } = Astro.props;
 const { Content, headings } = await render(entry);
 ---
-<CaseStudyLayout entry={entry} headings={headings}>
-  <Content />
+<CaseStudyLayout entry={entry} headings={headings} next={next}>
+  <!-- Every "## " heading in the MDX renders through CaseH2 -->
+  <Content components={{ h2: CaseH2 }} />
 </CaseStudyLayout>

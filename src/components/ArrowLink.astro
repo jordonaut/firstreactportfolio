@@ -1,0 +1,18 @@
+---
+// Figma: "Link" (Default, Back). Text link with an arrow.
+// Hover: underline goes from 1.5px to 2.5px and the arrow moves.
+// Pass no href to render it as plain text inside a larger link
+// (for example, the visible cue on a whole-card link).
+interface Props {
+  href?: string;
+  back?: boolean;
+  class?: string;
+}
+const { href, back = false, class: className } = Astro.props;
+const Tag = href ? "a" : "span";
+---
+<Tag href={href} class:list={["arrow-link", back && "arrow-link--back", className]}>
+  {back && <span class="arrow-link__arrow" aria-hidden="true">←</span>}
+  <span class="arrow-link__text" class:list={[back && "font-semibold"]}><slot /></span>
+  {!back && <span class="arrow-link__arrow" aria-hidden="true">→</span>}
+</Tag>

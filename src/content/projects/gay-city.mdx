@@ -1,19 +1,32 @@
 ---
 title: "Rebuilding Gay City’s Website"
 subtitle: "Coding Through Collapse to Restore a Queer Org’s Digital Lifeline"
-hero: ../../assets/projects/gay-city/gay-city-hero.png
-heroAlt: "Screenshot of redesigned Gay City homepage"
-heroCaption: "Homepage of the redesigned Gay City site, coded and launched solo."
 role: "Communications Designer → Front-End Dev"
 tools: "Sketch, WordPress, HTML, CSS"
-tags: ["Web Design", "Non-Profit", "LGBTQ", "Gay City", "WordPress", "User Research", "Sketch"]
-order: 3
+timeline: "2017"
+outcome: "45% more online wellness donations"
+hero:
+  device: desktop
+  image: ../../assets/projects/gay-city/testing-splash.png
+  alt: "The redesigned Gay City testing page"
+  position: top
+card:
+  color: pink
+  device: mobile
+  image: ../../assets/projects/gay-city/testing-splash.png
+  imagePosition: "60% center"
+  eyebrow: "Communications / Web / Gay City"
+  title: "Gay City website"
+  summary: "How I took Seattle’s LGBTQ center site from design to project lead to front-end build."
+  result: "45% increase in online wellness donations."
+  linkLabel: "See how the site was rebuilt"
+order: 4
 ---
-import Section from "../../components/Section.astro";
-import Gallery from "../../components/Gallery.astro";
+import Figure from "../../components/Figure.astro";
+import InterviewQuote from "../../components/InterviewQuote.astro";
 import PullQuote from "../../components/PullQuote.astro";
-import FeatureQuote from "../../components/FeatureQuote.astro";
 import Stat from "../../components/Stat.astro";
+import StatRow from "../../components/StatRow.astro";
 
 import q1 from "../../assets/projects/gay-city/survey-data-q1.png";
 import q3 from "../../assets/projects/gay-city/survey-data-q3.png";
@@ -27,9 +40,7 @@ import staging4 from "../../assets/projects/gay-city/staging-4.png";
 import splash from "../../assets/projects/gay-city/testing-splash.png";
 import tech from "../../assets/projects/gay-city/testing-tech.png";
 
-<Section id="background">
-
-## Welcome to Nonprofits
+## Background: Welcome to Nonprofits
 
 I joined Gay City as a Communications Designer—initially brought on to make flyers, event banners, and newsletters. But the loudest communication problem wasn’t on paper. It was online.
 
@@ -42,14 +53,11 @@ The team was burned out. The tool was brittle. And yet every week, hundreds of u
 I wasn’t hired to fix the website.
 But I asked if I could.
 
-</Section>
 
-<Gallery images={[
+<Figure images={[
   { src: q1, alt: "Bar graph showing how users first heard about Gay City", caption: "46% of users found Gay City through word of mouth. This confirmed what many already knew—connection, not algorithms, drove engagement. The website needed to honor that trust, not undermine it." },
   { src: q3, alt: "Bar graph showing frequency of website visits", caption: "Weekly usage was high, with 38% of respondents returning regularly. These weren’t one-time visitors—they were returning users with unmet needs. The site had to perform as a core part of their care infrastructure." },
 ]} />
-
-<Section id="research">
 
 ## Research: Listening First
 
@@ -57,25 +65,24 @@ I started by listening—not just to staff, but to the public. A community surve
 
 The data revealed deep loyalty—but also deep friction:
 
-- <Stat>46%</Stat> of users first heard about Gay City through **word of mouth**—not search, not social.
-- <Stat>38%</Stat> visited the site **weekly**, and another **36%** monthly.
-- <Stat>34%</Stat> rated their satisfaction at **5/10 or lower**.
-- Only <Stat>5%</Stat> said finding information was “very easy.”
+<StatRow>
+  <Stat number="46%" label="first heard about Gay City through word of mouth, not search, not social" />
+  <Stat number="38%" label="visited the site weekly, and another 36% monthly" />
+  <Stat number="34%" label="rated their satisfaction at 5/10 or lower" />
+  <Stat number="5%" label="said finding information was “very easy”" />
+</StatRow>
 
 Qualitative interviews echoed this disorientation and doubt:
 
-<PullQuote align="right" attribution="Program staff (interview)">We were sending people to a broken website because we didn’t know where else to point them.</PullQuote>
+<InterviewQuote source="Program staff, interview">We were sending people to a broken website because we didn’t know where else to point them.</InterviewQuote>
 
-<PullQuote attribution="Community member (interview)">I just wanted to know if they were still open. I ended up messaging a friend to ask.</PullQuote>
+<InterviewQuote source="Community member, interview">I just wanted to know if they were still open. I ended up messaging a friend to ask.</InterviewQuote>
 
 These weren’t just usability concerns. They were signs of **lost trust**.
 People weren’t confident they’d find what they needed—so they stopped trying. Staff weren’t confident they could maintain or update content—so they stopped trying, too.
 
 The site had stopped serving as a guide. It had become a gate.
 
-</Section>
-
-<Section id="design">
 
 ## Design: From Friction to Flow
 
@@ -89,7 +96,7 @@ Over several weeks, I met one-on-one with every department lead. I listened. I m
 Those conversations became the foundation for a live information architecture workshop—the first time some teams had sat together to talk about the site in years.
 There were competing priorities, sure. But there was also alignment: everyone wanted the site to feel trustworthy again.
 
-<Gallery images={[
+<Figure images={[
   { src: notes, alt: "Facilitation notes from IA workshop", caption: "Facilitation notes from a cross-department IA workshop. Each sticky represents a different stakeholder’s pain point or priority." },
   { src: iaSketch, alt: "Mobile-first wireframes sketched in Sketch app", caption: "Early wireframes explored how to surface high-demand content—like testing hours—while still making space for community and art." },
 ]} />
@@ -102,13 +109,10 @@ With trust reestablished, I created mobile-first wireframes in Sketch that:
 
 This wasn’t just a content reorg—it was a signal: that people mattered, that services were reachable, and that digital infrastructure could rebuild trust.
 
-</Section>
 
-<Gallery images={[
+<Figure images={[
   { src: sitemap, alt: "Sitemap of the redesigned website after the staff meeting turned IA workshop", caption: "Sitemap of the redesigned website after the staff meeting turned IA workshop. The new structure prioritized user needs and organizational goals." },
 ]} />
-
-<Section id="development">
 
 ## Development: Making It Work
 
@@ -131,19 +135,16 @@ And I created a structure that was editable by staff—not just devs—so the si
 I didn’t touch the PHP. But I did everything else the site needed to stand again.
 I made it responsive. I made it maintainable. And I made it trustworthy—on the front end, where users were watching.
 
-</Section>
 
-<Gallery images={[
+<Figure images={[
   { src: staging1, alt: "Screenshot of staging site with new homepage layout", caption: "Staging site showing the new homepage layout, with clear navigation and accessible content." },
   { src: staging2, alt: "Screenshot of staging site with new program sections", caption: "Staging site showing the new program sections, including youth and arts programming." },
   { src: staging3, alt: "Screenshot of staging site with new testing access information", caption: "Staging site showing the new testing access information, prominently featured for easy access." },
 ]} />
 
-<Gallery images={[
+<Figure images={[
   { src: staging4, alt: "Screenshot of staging site for the Wellness center", caption: "The Wellness Center was one of the most important parts of Gay City's site for both staff and community members." },
 ]} />
-
-<Section id="outcome">
 
 ## Outcome: A Quiet Launch That Held
 
@@ -160,16 +161,13 @@ But in the months that followed, the impact was clear:
 For users, the site became a reliable entry point to health, culture, and connection.
 For staff, it became a system they could trust—and touch—again.
 
-</Section>
 
-<Gallery images={[
+<Figure images={[
   { src: splash, alt: "Screen Capture of the Testing splash page", caption: "The Testing splash page, designed to be clear and accessible for users seeking health services." },
   { src: tech, alt: "Screenshot of the Testing page on mobile", caption: "The Testing page on mobile, ensuring accessibility for users on all devices." },
 ]} />
 
-<FeatureQuote subline="Sometimes when the people around you are too tired to dream again—you build the thing anyway.">Design is a form of stewardship.</FeatureQuote>
-
-<Section id="reflection">
+<PullQuote subline="Sometimes when the people around you are too tired to dream again—you build the thing anyway.">Design is a form of stewardship.</PullQuote>
 
 ## Reflection: The Real Work
 
@@ -188,4 +186,3 @@ Since then, I’ve continued building systems rooted in the same ethic:
 clarity, stability, and care under pressure.
 This very portfolio framework is part of that practice—growing more modular, more expressive, more intentional with every story I add.
 
-</Section>

@@ -1,0 +1,16 @@
+---
+// Figma: "Section heading". Eyebrow (Label style, accent) over a
+// heading. Eyebrows are labels, never tags.
+interface Props {
+  eyebrow?: string;
+  id?: string;
+  as?: "h2" | "h3";
+  size?: "case" | "h2"; // case = Case/H2 (30px), h2 = H2 (36px)
+  class?: string;
+}
+const { eyebrow, id, as: Heading = "h2", size = "case", class: className } = Astro.props;
+---
+<div class:list={["flex flex-col gap-2", className]}>
+  {eyebrow && <p class="t-label text-accent">{eyebrow}</p>}
+  <Heading id={id} class:list={[size === "case" ? "t-case-h2" : "t-h2", "text-ink"]}><slot /></Heading>
+</div>

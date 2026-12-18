@@ -1,0 +1,172 @@
+---
+title: "Scaling the Boeing Training Solutions Design System"
+subtitle: "Building cohesion through design governance"
+role: "Product designer, then design systems lead"
+tools: "Figma, GitLab, Material UI"
+timeline: "About 6 months, 2023"
+outcome: "About 50% less component dev time"
+hero:
+  device: desktop
+  image: ../../assets/projects/design-systems/table-redesign.png
+  alt: "The redesigned table component and its documentation"
+  position: top
+card:
+  color: yellow
+  device: desktop
+  image: ../../assets/projects/design-systems/table-redesign.png
+  eyebrow: "Design systems / Governance / Boeing"
+  title: "One design system for five product teams"
+  summary: "How I consolidated 7 status chips and 47 table builds into one shared system at Boeing Training Solutions."
+  result: "About 50% less component dev time."
+  change: "I would start with the people side even sooner."
+  linkLabel: "See how the system came together"
+order: 1
+---
+import Figure from "../../components/Figure.astro";
+import InterviewQuote from "../../components/InterviewQuote.astro";
+import Stat from "../../components/Stat.astro";
+import StatRow from "../../components/StatRow.astro";
+
+import componentAudit from "../../assets/projects/design-systems/component-audit.png";
+import chipsConsolidation from "../../assets/projects/design-systems/chips-consolodation.png";
+import statusChips from "../../assets/projects/design-systems/status-chips.png";
+import studentLessonChips from "../../assets/projects/design-systems/student-lesson-chips.png";
+import tableRedesign from "../../assets/projects/design-systems/table-redesign.png";
+import lessonTables from "../../assets/projects/design-systems/lesson-tables.png";
+import tablesInFigma from "../../assets/projects/design-systems/tables-in-figma.png";
+import lessonViewBefore from "../../assets/projects/design-systems/lesson-view-before-upclose.png";
+import lessonTablesAfter from "../../assets/projects/design-systems/selected-view-with-annotations.png";
+import tableAnnotations from "../../assets/projects/design-systems/table-annotations-upclose.png";
+import darkModeColors from "../../assets/projects/design-systems/dark-mode-colors.png";
+
+## Context: A thriving product ecosystem with invisible cracks
+
+Walking into Boeing's Training Solutions office in 2023 felt like stepping into a thriving startup—except this "startup" was serving thousands of pilots and flight instructors across commercial aviation. Virtual Airplane was mature and scaling. Lesson Builder was gaining traction with training organizations. New products were in development.
+
+But if you looked closely, something was off. A dropdown in Virtual Airplane worked differently than one in Lesson Builder. Table interactions varied between products. Status indicators used different colors, different shapes, different meanings. Each team had their own Figma library, their own component naming conventions, their own way of solving the same problems.
+
+It wasn't malicious—it was natural. When teams move fast and work in silos, design languages drift. The cost shows up later: in longer development cycles, in user confusion, in the small paper cuts that erode trust in your products.
+
+I'd just finished a successful run with Virtual Airplane's Lesson Overlay—my primary project that had gotten to a good place with clear user impact and team alignment. With that deliverable stable, I found myself with bandwidth to think bigger. I raised my hand.
+
+<InterviewQuote source="Me, to my manager">“What if I took on the design system work? What if we fixed this properly?”</InterviewQuote>
+
+<Figure images={[{ src: componentAudit, alt: "Component Audit document clip", caption: "When I noticed the inconsistencies, I started with a component audit to lay it all out." }]} />
+
+## The first signal: Chips everywhere
+
+My entry point into the design system work wasn’t a grand strategy document — it was a simple chip.
+
+While working on a cross-product view, I noticed that status chips looked different in every product. Curious, I pulled them into a Figma board. Seven variants stared back at me — each created for a slightly different use case, with no shared logic behind them.
+
+I started digging. The deeper I looked, the more fragmentation I uncovered. What seemed like a simple inconsistency was a symptom of a larger issue: teams were solving the same problems in isolation, without shared processes or patterns.
+
+That was my "aha" moment. We didn’t just need better components — we needed a better way of thinking and working together. I raised my hand to lead that effort.
+
+<Figure images={[{ src: chipsConsolidation, alt: "Chips consolidation view", caption: "The consolidation exercise revealed that most variations were arbitrary—surface differences hiding the same underlying patterns." }]} />
+
+<Figure images={[
+  { src: statusChips, alt: "Status Chips example", caption: "Status chips in their natural habitat—clear, consistent, purposeful." },
+  { src: studentLessonChips, alt: "Chips in Student Lesson view", caption: "The true test: chips working seamlessly in real product contexts, feeling native rather than imposed." },
+]} />
+
+## The real problem: It wasn't a design problem—it was a process problem
+
+The chips audit was illuminating—but it pointed to a deeper truth. We weren’t lacking components; we were lacking alignment. I started having coffee chats with engineers, designers, and product managers across teams.
+
+The same story emerged: everyone wanted consistency, but nobody had time to coordinate it. "We just need to ship this feature," was the common refrain. "We'll standardize it later." But later never came.
+
+The problem wasn’t technical—it was organizational. We needed shared processes for making design decisions. We needed regular touchpoints. We needed a way to turn individual expertise into collective wisdom.
+
+## Building the foundation: Starting with people, not pixels
+
+Before I touched a single component, I started a weekly meeting. "Design System Sync," I called it—30 minutes every Tuesday at 2 PM. No agenda beyond "What are we building, and how should we build it together?"
+
+The first few meetings were awkward. Engineers weren't sure why they were there. Designers came with pixel-perfect mockups expecting immediate approval. Product managers worried about timeline impacts.
+
+But gradually, something shifted. We started having real conversations about trade-offs. Engineers flagged accessibility issues before they shipped. Designers started thinking about edge cases. Product managers began seeing the system as infrastructure, not overhead.
+
+### The rhythm of collaboration
+
+Our Tuesday meetings developed a natural rhythm. First, we'd review what shipped the previous week—celebrating wins and capturing learnings. Then we'd look ahead at what was coming—identifying shared patterns and potential conflicts.
+
+The magic happened in the middle: when someone would say "Wait, we solved this same problem last month" or "What if we approached it like this instead?" These weren't formal design reviews—they were conversations about craft.
+
+### Documentation as a design tool
+
+Every decision we made got documented—not in lengthy specification documents, but in the components themselves. Figma became our shared language. Usage guidelines lived next to visual examples. Implementation notes sat alongside design rationale.
+
+This wasn't documentation for documentation's sake. It was a way to make our thinking visible to each other, to create a paper trail of decisions that future team members could understand and build on.
+
+## A harder test: Tables across the ecosystem
+
+With the success of consolidating chips, teams began to trust the process and each other. That set us up to tackle a bigger challenge: tables.
+
+Every product used tables, but no two implemented them the same way. Some had zebra striping, others didn’t. Selection states varied. Column sorting behaved differently. Users were getting confused jumping between products.
+
+In our Tuesday sync, I put the problem on the table (pun intended). "We have 47 different table implementations. What if we had one really good one instead?"
+
+What followed was three weeks of intense collaboration. Engineers explained technical constraints. Designers advocated for user needs. Product managers highlighted business requirements. We prototyped, tested, iterated, and argued — in the best possible way.
+
+<Figure images={[{ src: tableRedesign, alt: "Table redesign overview", caption: "The final table design wasn't a compromise—it was synthesis. Every team got what they needed, but in a way that felt cohesive across products." }]} />
+
+<Figure images={[{ src: lessonTables, alt: "Lesson Table Documentation", caption: "It was important to create clear documentation of the changes we were making, not just for fidelity, but so everyone could be on the same page." }]} />
+
+### Before and after
+
+<Figure images={[{ src: tablesInFigma, alt: "Table components in Figma", caption: "The Figma library became a living repository of institutional knowledge—components that told the story of how we think about data." }]} />
+
+The transformation was dramatic. Lesson Builder's old tables felt cluttered and inconsistent. Users couldn't predict how interactions would work. The new design brought clarity and confidence—every click felt intentional.
+
+<Figure images={[
+  { src: lessonViewBefore, alt: "Lesson table before redesign", caption: "Before: Inconsistent spacing, unclear interaction patterns, visual chaos that made complex tasks feel harder than they were." },
+  { src: lessonTablesAfter, alt: "Lesson table after redesign", caption: "After: Clean hierarchy, predictable interactions, the kind of design that gets out of the user's way." },
+]} />
+
+<Figure images={[{ src: tableAnnotations, alt: "Table component annotations", caption: "Our annotations captured not just what the component looked like, but why it worked that way—the decisions that led to the design." }]} />
+
+## Future-proofing: Building for tomorrow's problems
+
+One of my favorite moments came during a discussion about dark mode. Someone asked, "Do we need this now?" and one of our senior engineers responded, "No, but we should build like we do."
+
+That's when you know a design system is working—when teams start thinking systemically, considering future needs alongside current ones. We built our token architecture to support theming from the start, even though we didn't have immediate plans to use it.
+
+<Figure images={[{ src: darkModeColors, alt: "Dark mode color tokens", caption: "Good architecture is invisible until you need it—then it makes impossible things feel inevitable." }]} />
+
+## What changed: Beyond the components
+
+Six months after starting this work—from first noticing inconsistent chips to leading a cross-team governance process—the impact was clear.
+
+<StatRow>
+  <Stat number="~50%" label="less component development time" />
+  <Stat number="7" label="status-chip variants consolidated" />
+  <Stat number="47" label="table implementations brought together" />
+  <Stat number="5" label="product teams in scope" />
+</StatRow>
+
+- Designers started asking, "Is there a pattern for this?" before building something new.
+- Engineers began proposing component improvements during implementation.
+- Product managers started thinking about features in terms of system-wide impact.
+- The Tuesday syncs evolved from my initiative to everyone's expectation. Teams started requesting them for their own projects. The process had become part of the culture.
+
+### The numbers
+
+The quantitative impact was significant. Component development time dropped by roughly 50%. Cross-team inconsistencies decreased dramatically. QA cycles shortened as teams began catching pattern violations earlier in the process.
+
+But the qualitative changes mattered more. Teams started talking to each other differently. Design became a collaborative discipline rather than a handoff process. The system wasn't just a library of components—it was a shared way of thinking.
+
+### Spreading beyond Boeing Training
+
+The most gratifying moment came when teams outside Training Solutions started asking about our process. "How do you make design decisions together?" became a common question. The governance model we'd built started influencing other parts of Boeing's digital organization.
+
+That's when I knew we'd built something lasting. Not just components that would eventually be deprecated, but processes that would outlive any individual product or person.
+
+## What I learned: Systems thinking in practice
+
+Design systems aren't really about design—they're about systems. They're about creating shared understanding across different disciplines, different timelines, different priorities. The components are just the artifact of that understanding.
+
+The hardest part wasn't making things look consistent. It was helping teams think consistently. It was building trust across silos. It was turning individual craft into collective capability.
+
+If I had to do it again, I'd start with the people side even sooner. The best design systems aren't imposed—they're grown. They emerge from teams that have learned to see their work as part of something larger than themselves.
+
+That's the real work of design systems: not standardizing pixels, but aligning perspectives. Creating the conditions where good design decisions happen naturally, consistently, collaboratively.

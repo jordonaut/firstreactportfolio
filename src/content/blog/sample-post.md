@@ -36,4 +36,4 @@ You can draft in Obsidian and copy the file here. Use standard Markdown links, l
 
 ## Using components
 
-Rename the file to `.mdx` to use components inside a post, the same way the case studies use `<PullQuote>` and `<Gallery>`.
+Rename the file to `.mdx` to use components inside a post, the same way the case studies use `<PullQuote>` and `<Figure>`.

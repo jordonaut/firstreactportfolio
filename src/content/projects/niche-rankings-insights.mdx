@@ -1,0 +1,114 @@
+---
+title: "Rankings and Insights Report"
+subtitle: "Turning rankings PDFs into a self-serve report that partner schools can read, build, and share"
+role: "Product designer, Data Driven Products team"
+tools: "Figma, Google Analytics, Snowflake"
+timeline: "Late March to August 2026"
+outcome: "Launched to every partner account, about 200"
+hero:
+  device: desktop
+  alt: ""
+card:
+  color: yellow
+  device: desktop
+  eyebrow: "Product design / Data / Niche"
+  title: "Rankings and Insights Report"
+  summary: "How I turned rankings PDFs that needed an account manager into a self-serve report partner schools could read on their own."
+  result: "Launched in August 2026 to every partner account, about 200."
+  linkLabel: "See how the report came together"
+order: 5
+draft: true
+---
+import Stat from "../../components/Stat.astro";
+import StatRow from "../../components/StatRow.astro";
+import InterviewQuote from "../../components/InterviewQuote.astro";
+
+## Context: Rankings arrived as PDFs
+
+Niche is a school and college discovery platform for students, families, and more than 3,000 partner institutions. Partner schools received their rankings insights as PDFs. Account managers then walked them through what the numbers meant.
+
+That model had a gap. Clients under $10K have no account manager. For them, the PDF had to explain itself, and it could not.
+
+I joined the Data Driven Products team as its embedded product designer and took the Rankings and Insights Report from zero to one, through launch. I co-owned its roadmap with the product manager from planning through launch.
+
+## The problem: Rankings, grades, and badges look alike
+
+Rankings are dense. A K-12 school has 12 to 14 rankings. A college can have about 70. More than 1,000 colleges appear in 50 or more lists, and the most for a single school ran from 65 to 77.
+
+Three terms sit close together, and partners had to tell them apart:
+
+- **Ranking:** a list with one methodology, such as Best Public High Schools.
+- **Grade:** comes from a ranking and appears on the school's profile.
+- **Badge:** more precise, judged on the numbers.
+
+The data rules add another layer. A badge needs 80% of a ranking's data. A grade needs 50%. A school without enough data has no Z-score, so it can appear on a list without a rank. The design had to show each of these states without making a school feel it had failed.
+
+## Research: Five sessions with school administrators
+
+In April 2026 I ran five live usability sessions with administrators from colleges that already partnered with Niche. I paired them with desk research across more than 100 partner accounts.
+
+The findings reworked the report's layout and its progressive disclosure before the first full design.
+
+The questions I kept in the file guided later rounds:
+
+<InterviewQuote source="Research questions from the design file">Do users prioritize benchmark comparisons or year-over-year changes? Does this visualization support user needs? What would compel a school to fill out more information?</InterviewQuote>
+
+## What we built: One report, from dashboard to PDF
+
+The dashboard, ranking pages, report wizard, PDF export, embargo preview, and badges modal are all parts of one product.
+
+### Report card dashboard
+
+The home view shows the overall grade, top badges, and additional rankings. It has four states: Badged, Graded, Ranked, and Unranked. Additional rankings show their ordinals, with "See more" to expand.
+
+### Ranking and factor pages
+
+Each ranking opens to national rank and percentile cards, performance over time, overall standing on a bell curve, peer comparison, ranking factors, related badges, methodology, and what is new. Each factor opens to its weight, standing, peer benchmark, and the data table behind it.
+
+### Create a Report wizard
+
+Partners name the report, choose an audience (General, Board of Directors, Head of School, Admissions Team, or Marketing and Communications), pick rankings and sections, and see a live summary before they generate it. AI writes the report. In the first release, a generated report is final; saving reports on the platform came after the first release.
+
+### PDF export
+
+The PDF runs eight pages: cover, ranking overview, insights and benchmarks, badges and factors, reviews and report card, and a methodology appendix, with a print style sheet.
+
+### Embargo preview, sharing, and empty states
+
+- **Embargo preview** lets partners see the coming year's rankings before public release. I kept "Preview" in the title so no one mistook it for live data, and grayed out the main report button so partners could see what was coming.
+- **Share your badges** offers a ranking seal, a badge alone, or plain text, in light and dark themes. The goal from stakeholders: make it the place partners go for shareable collateral.
+- **Empty states** cover no badges, not enough data, and minimum qualifications not met. With the product manager, I left out a "submit data" button during the embargo, because partners cannot change data then.
+
+## Data visualization: Charts partners can read
+
+- I replaced a pie chart with a treemap for ranking factors, for finer detail and room to group factors later.
+- Peer comparison uses columns: gray for local data, color for the schools a partner selects.
+- National and state averages appear as lines a partner can turn on and off.
+- Tabs switch the view by geography: National, State, Metro, and County.
+- The red-to-green performance scale always pairs color with numbers and labels, so color is never the only signal.
+- Reviews from students and families needed their own format: one row with a star rating, response count, and change year over year.
+
+## Measuring success: New baselines
+
+No one had measured this before. I defined click-through-rate success metrics from Google Analytics and Snowflake data, and all of them were new baselines.
+
+I also helped write the PRDs, groomed my own backlog, ran QA reviews with our QA engineer, and presented the work to the Design and Product directors.
+
+## Outcome: Launched in August 2026
+
+<StatRow>
+  <Stat number="~200" label="partner accounts with the report" />
+  <Stat number="5" label="usability sessions with administrators" />
+  <Stat number="100+" label="partner accounts in desk research" />
+  <Stat number="8" label="pages in the PDF export" />
+</StatRow>
+
+- The report replaced manual PDF delivery with a self-serve dashboard, report wizard, and PDF export.
+- Every partner account, about 200, had it at launch.
+- It was built to WCAG 2.2, for desktop.
+- Initial adoption went up after launch. I left Niche that month, before the numbers came in.
+- Before the dashboard existed, custom AI workflows I built cut printed report production from several days to hours.
+
+## What came next: AI transparency
+
+Because AI wrote the reports, partners needed to know which parts came from AI and how to tell. That work was planned for after launch. I left Niche before it started.

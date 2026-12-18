@@ -1,13 +1,23 @@
 ---
-const year = new Date().getFullYear();
+// Figma: "Site footer". Desktop: one row. Mobile: heading over a
+// wrapping row of links. Links without a value in site.ts are hidden.
+import { site } from "../data/site";
+
+const links = [
+  site.email && { href: `mailto:${site.email}`, label: "Email" },
+  site.linkedin && { href: site.linkedin, label: "LinkedIn" },
+  site.github && { href: site.github, label: "GitHub" },
+  site.resume && { href: site.resume, label: "Résumé (PDF)" },
+  { href: "/rss.xml", label: "RSS" },
+].filter(Boolean) as { href: string; label: string }[];
 ---
-<footer class="mt-32 border-t border-white/10">
-  <div class="mx-auto flex max-w-5xl flex-col gap-4 px-4 py-10 text-sm text-text-secondary sm:flex-row sm:items-center sm:justify-between">
-    <p>© {year} Jordan Green</p>
-    <ul class="flex gap-6">
-      <li><a class="hover:text-accent" href="/blog/">Blog</a></li>
-      <li><a class="hover:text-accent" href="/rss.xml">RSS</a></li>
-      <li><a class="hover:text-accent" href="https://github.com/jordonaut">GitHub</a></li>
+<footer class="mx-auto w-full max-w-page px-5 md:px-8 xl:px-0">
+  <div class="flex flex-col gap-4 border-t-2 border-ink pt-10 pb-12 md:flex-row md:items-center md:justify-between">
+    <p class="t-h2 text-ink">Write to me.</p>
+    <ul class="flex flex-wrap gap-x-7 gap-y-2">
+      {links.map(({ href, label }) => (
+        <li><a href={href} class="t-result text-accent underline-offset-4 hover:underline">{label}</a></li>
+      ))}
     </ul>
   </div>
 </footer>

@@ -1,0 +1,18 @@
+---
+// Used for every "## Heading" in a case study MDX file.
+// Writing convention: "## Eyebrow: Heading text"
+//   -> eyebrow "Eyebrow" (Label style) over "Heading text" (Case/H2).
+// Without a colon, there is no eyebrow.
+// The side menu uses the same split, so its labels match.
+import SectionHeading from "./SectionHeading.astro";
+
+interface Props { id?: string }
+const { id } = Astro.props;
+const html = (await Astro.slots.render("default")).trim();
+const at = html.indexOf(": ");
+const eyebrow = at > 0 ? html.slice(0, at) : undefined;
+const heading = at > 0 ? html.slice(at + 2) : html;
+---
+<SectionHeading eyebrow={eyebrow} id={id} class="reveal mt-12 first:mt-0">
+  <Fragment set:html={heading} />
+</SectionHeading>

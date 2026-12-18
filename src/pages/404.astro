@@ -1,15 +1,18 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import ArrowLink from "../components/ArrowLink.astro";
 ---
 <BaseLayout title="Page not found">
-  <section class="mx-auto flex min-h-[70vh] max-w-2xl flex-col items-center justify-center gap-6 px-4 text-center">
-    <!-- Illustration slot: hand-drawn mark goes here -->
-    <p class="text-7xl font-black text-accent">404</p>
-    <h1 class="text-3xl font-bold">This page doesn’t exist.</h1>
-    <p class="text-text-secondary">The link may be old, or the page may have moved.</p>
-    <div class="flex flex-wrap justify-center gap-4">
-      <a href="/" class="rounded-full bg-accent px-6 py-3 font-semibold text-bg hover:bg-primary-bright">Go home</a>
-      <a href="/#work" class="rounded-full border border-accent px-6 py-3 text-accent hover:bg-accent hover:text-bg">See the work</a>
+  <section class="mx-auto w-full max-w-page px-5 md:px-8 xl:px-0">
+    <div class="flex min-h-[60vh] flex-col justify-center gap-5 border-t border-rule py-16">
+      <!-- Illustration slot: hand-drawn mark goes here -->
+      <p class="t-label text-accent">404</p>
+      <h1 class="t-h1 max-w-[680px] text-ink">This page doesn’t exist.</h1>
+      <p class="t-lead text-ink-2">The link may be old, or the page may have moved.</p>
+      <div class="flex flex-wrap gap-6">
+        <ArrowLink href="/">Go home</ArrowLink>
+        <ArrowLink href="/#work">See the work</ArrowLink>
+      </div>
     </div>
   </section>
 </BaseLayout>
