@@ -2,9 +2,9 @@
 // empty is hidden on the site rather than shown as a placeholder.
 export const site = {
   name: "Jordan K. Green",
-  tagline: "Product designer · Seattle",
-  email: "", // e.g. "hello@jordankgreen.com"
-  linkedin: "", // full URL
+  tagline: "Product designer in Seattle",
+  email: "jordan@smaragdine.net", // e.g. "hello@jordankgreen.com"
+  linkedin: "https://www.linkedin.com/in/jordonaut", // full URL
   github: "https://github.com/jordonaut",
   resume: "", // path to a PDF in /public, e.g. "/jordan-k-green-resume.pdf"
 };
