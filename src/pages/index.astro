@@ -9,9 +9,10 @@ import Tag from "../components/Tag.astro";
 import ArrowLink from "../components/ArrowLink.astro";
 import CaseCard from "../components/CaseCard.astro";
 import SectionHeading from "../components/SectionHeading.astro";
-import { getProjects } from "../lib/content";
+import { getPosts, getProjects } from "../lib/content";
 
 const projects = await getProjects();
+const hasPosts = (await getPosts()).length > 0; // blog links stay hidden until the first post
 const cards = projects.filter((p) => p.data.card);
 const ids = new Set(projects.map((p) => p.id));
 
@@ -30,29 +31,14 @@ const method = [
   { n: "03", title: "Chart the route", body: "Structure, tested with the people it is for." },
   { n: "04", title: "Adjust course", body: "Ship, measure, and change direction." },
 ];
-
-// Placeholder chart from the Figma layout (bar widths out of 560)
-const bars = [
-  { k: "A", w: 560, c: "bg-accent" },
-  { k: "B", w: 430, c: "bg-mark" },
-  { k: "C", w: 320, c: "bg-ink opacity-70" },
-  { k: "D", w: 200, c: "bg-ink opacity-45" },
-  { k: "E", w: 110, c: "bg-ink" },
-];
 ---
 <BaseLayout title="Jordan K. Green">
   <!-- Hero -->
   <section class="mx-auto w-full max-w-page px-5 md:px-8 xl:px-0">
     <div class="flex flex-col gap-10 border-t border-rule pt-8 pb-14 lg:flex-row lg:gap-14 lg:pt-12">
       <div class="flex min-w-0 flex-1 flex-col gap-4">
-        <div class="flex items-center gap-4">
-          <!-- Illustration slot: drawn self-portrait goes here -->
-          <div class="flex size-16 shrink-0 items-center justify-center rounded-full border-[1.5px] border-dashed border-ink/60" aria-hidden="true">
-            <span class="t-small text-muted">You</span>
-          </div>
-          <p class="t-lead text-ink-2">Hi, I’m Jordan.</p>
-        </div>
-        <h1 class="t-h1 text-ink">Most systems make people translate themselves. I design the other kind.</h1>
+        <p class="t-lead text-ink-2">Hi, I’m Jordan.</p>
+        <h1 class="t-h1 text-ink"><span class="block"><span class="inline-block">Help People.</span> <span class="inline-block">Do Good.</span></span> <span class="block text-balance">Help people do good.</span></h1>
         <!-- Hand-drawn mark, exported from Figma -->
         <svg viewBox="0 0 340 14" class="h-[14px] w-[260px] md:w-[340px]" fill="none" aria-hidden="true">
           <path d="M2.42871 8.75001C40.4763 1.75001 76.9049 13.125 121.429 7.00001C165.953 0.875008 202.381 2.62501 242.857 7.87501C283.333 13.125 307.619 12.25 337.572 4.37501" stroke="var(--color-mark)" stroke-width="3.3665" stroke-linecap="round" />
@@ -68,8 +54,8 @@ const bars = [
       </div>
 
       <!-- Now panel. On phones it follows the intro, per the design review. -->
-      <Panel title="Latest projects" href="/blog/" linkLabel="Explore the blog" class="lg:w-[340px] lg:shrink-0 lg:self-stretch">
-        <MetaItem label="This site" value="Rebuilt in Astro with React islands and Tailwind, so it is lighter and easier to keep current." rule="top" />
+      <Panel title="Latest projects" href="/blog/" linkLabel={hasPosts ? "Explore the blog" : undefined} class="lg:w-[340px] lg:shrink-0 lg:self-stretch">
+        <MetaItem label="This site" value="Rebuilt in Astro as plain HTML and CSS. It runs with no JavaScript, so it is lighter and easier to keep current." rule="top" />
         <div class="flex flex-col gap-2 border-t border-rule py-3">
           <p class="t-label text-muted">More fun explorations</p>
           <div class="flex flex-wrap gap-2">
@@ -119,24 +105,15 @@ const bars = [
 
   <!-- Writing -->
   <section class="bg-surface py-16 md:py-[88px]">
-    <div class="mx-auto flex w-full max-w-page flex-col items-start gap-12 px-5 md:px-8 lg:flex-row lg:items-center lg:justify-center lg:gap-[72px] xl:px-0">
-      <div class="flex flex-col gap-4 lg:w-[500px]">
+    <div class="mx-auto w-full max-w-page px-5 md:px-8 xl:px-0">
+      <div class="flex max-w-[680px] flex-col gap-4">
         <SectionHeading eyebrow="Writing">Charts in the spirit of W.E.B. Du Bois, built in code.</SectionHeading>
         <p class="t-case-prose text-ink">Data visualization on queer issues, with original research from community surveys. First posts arrive in 2027.</p>
         <div class="flex flex-wrap gap-x-4 gap-y-1.5">
           <Tag>Data viz</Tag><Tag>Queer data</Tag><Tag>Design systems</Tag><Tag>Astro</Tag>
         </div>
-        <ArrowLink href="/blog/">Explore the blog</ArrowLink>
+        {hasPosts && <ArrowLink href="/blog/">Explore the blog</ArrowLink>}
       </div>
-      <figure class="flex w-full flex-col gap-3 lg:w-[620px]" aria-label="Sample chart layout with placeholder data">
-        <figcaption class="t-label text-muted">Sample layout · placeholder data</figcaption>
-        {bars.map((b) => (
-          <div class="flex items-center gap-3" aria-hidden="true">
-            <span class="w-5 t-result text-muted">{b.k}</span>
-            <div class:list={["h-7", b.c]} style={`width: calc(${(b.w / 560) * 100}% - 32px)`} />
-          </div>
-        ))}
-      </figure>
     </div>
   </section>
 

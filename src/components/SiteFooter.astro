@@ -2,13 +2,16 @@
 // Figma: "Site footer". Desktop: one row. Mobile: heading over a
 // wrapping row of links. Links without a value in site.ts are hidden.
 import { site } from "../data/site";
+import { getPosts } from "../lib/content";
+
+const hasPosts = (await getPosts()).length > 0;
 
 const links = [
   site.email && { href: `mailto:${site.email}`, label: "Email" },
   site.linkedin && { href: site.linkedin, label: "LinkedIn" },
   site.github && { href: site.github, label: "GitHub" },
   site.resume && { href: site.resume, label: "Résumé (PDF)" },
-  { href: "/rss.xml", label: "RSS" },
+  hasPosts && { href: "/rss.xml", label: "RSS" },
 ].filter(Boolean) as { href: string; label: string }[];
 ---
 <footer class="mx-auto w-full max-w-page px-5 md:px-8 xl:px-0">

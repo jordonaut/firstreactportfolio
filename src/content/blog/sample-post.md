@@ -3,7 +3,7 @@ title: "Sample post: how this blog works"
 description: "A placeholder that shows the format for blog posts. Replace or delete it before launch."
 pubDate: 2026-12-13
 tags: ["Meta"]
-draft: false
+draft: true
 ---
 
 This is a placeholder post. It shows how a post file works. Delete it or set `draft: true` before the site goes live.

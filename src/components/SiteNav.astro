@@ -4,9 +4,13 @@
 // Mobile: name and a Menu button. <details> opens and closes the menu,
 // so it works without JavaScript.
 import { site, nav } from "../data/site";
+import { getPosts } from "../lib/content";
+
+// The Writing link stays hidden until the first post is published.
+const hasPosts = (await getPosts()).length > 0;
 
 const links = [
-  ...nav,
+  ...nav.filter((item) => hasPosts || item.href !== "/blog/"),
   ...(site.resume ? [{ href: site.resume, label: "Résumé" }] : []),
 ];
 ---

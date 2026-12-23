@@ -2,6 +2,7 @@
 import "../styles/global.css";
 import SiteNav from "../components/SiteNav.astro";
 import SiteFooter from "../components/SiteFooter.astro";
+import { getPosts } from "../lib/content";
 
 interface Props {
   title: string;
@@ -9,6 +10,7 @@ interface Props {
 }
 const { title, description = "Jordan K. Green, product designer in Seattle. Design systems, training tools, and research for people under pressure." } = Astro.props;
 const fullTitle = title === "Jordan K. Green" ? title : `${title} · Jordan K. Green`;
+const hasPosts = (await getPosts()).length > 0;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
 <!doctype html>
@@ -24,7 +26,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <link rel="canonical" href={canonical} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
-    <link rel="alternate" type="application/rss+xml" title="Jordan K. Green · Writing" href="/rss.xml" />
+    {hasPosts && <link rel="alternate" type="application/rss+xml" title="Jordan K. Green · Writing" href="/rss.xml" />}
     <link rel="preload" href="/fonts/KitSans/KitSans-Regular.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/KitSans/KitSans-SemiBold.woff2" as="font" type="font/woff2" crossorigin />
   </head>
