@@ -18,7 +18,7 @@ const projects = defineCollection({
       outcome: z.string().optional(),
       // Device shown in the mint hero band
       hero: z.object({
-        device: z.enum(["desktop", "tablet", "mobile"]).default("desktop"),
+        device: z.enum(["desktop", "computer", "tablet", "mobile"]).default("desktop"),
         image: image().optional(),
         alt: z.string().default(""),
         position: z.string().default("top"),
@@ -27,7 +27,7 @@ const projects = defineCollection({
       card: z
         .object({
           color: z.enum(["yellow", "sky", "pink"]),
-          device: z.enum(["desktop", "tablet", "mobile"]),
+          device: z.enum(["desktop", "computer", "tablet", "mobile"]),
           image: image().optional(),
           imagePosition: z.string().default("top"),
           eyebrow: z.string(),

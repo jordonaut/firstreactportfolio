@@ -49,9 +49,9 @@ const facts = [
           {facts.map((f) => <MetaItem label={f.label} value={f.value} />)}
         </div>
         {(d.hero.image || d.draft) && (
-          <div class="flex h-[240px] justify-center overflow-hidden rounded-[16px] bg-mint pt-8 md:h-[420px] md:pt-[58px]">
-            <DeviceMockup device={d.hero.device} image={d.hero.image} alt={d.hero.alt} position={d.hero.position} scale={1.6} eager class="hidden md:block" />
-            <DeviceMockup device={d.hero.device} image={d.hero.image} alt={d.hero.alt} position={d.hero.position} scale={0.85} eager class="md:hidden" />
+          <div class:list={["flex justify-center overflow-hidden rounded-[16px] bg-mint", d.hero.device === "tablet" ? "py-6 md:py-12" : "h-[240px] pt-8 md:h-[420px] md:pt-[58px]"]}>
+            <DeviceMockup device={d.hero.device} image={d.hero.image} alt={d.hero.alt} position={d.hero.position} scale={d.hero.device === "tablet" ? 1.4 : 1.6} eager class="hidden md:block" />
+            <DeviceMockup device={d.hero.device} image={d.hero.image} alt={d.hero.alt} position={d.hero.position} scale={0.78} eager class="md:hidden" />
           </div>
         )}
       </div>
