@@ -13,6 +13,6 @@ const at = html.indexOf(": ");
 const eyebrow = at > 0 ? html.slice(0, at) : undefined;
 const heading = at > 0 ? html.slice(at + 2) : html;
 ---
-<SectionHeading eyebrow={eyebrow} id={id} class="reveal mt-12 first:mt-0">
+<SectionHeading eyebrow={eyebrow} id={id} class="mt-12 first:mt-0">
   <Fragment set:html={heading} />
 </SectionHeading>

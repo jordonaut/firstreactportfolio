@@ -4,7 +4,7 @@
 interface Props { subline?: string }
 const { subline } = Astro.props;
 ---
-<figure class="reveal border-y border-rule py-10">
+<figure class="border-y border-rule py-10">
   <blockquote class="t-case-pull text-ink"><slot /></blockquote>
   {subline && <figcaption class="mt-4 t-lead text-ink-2">{subline}</figcaption>}
 </figure>
