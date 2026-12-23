@@ -17,10 +17,12 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    {/* This site ships no JavaScript. The built site tells the browser to block
-        any script. "npm run dev" needs scripts, so it skips this tag. */}
-    {import.meta.env.PROD && <meta http-equiv="Content-Security-Policy" content="script-src 'none'" />}
+    {/* HTML and CSS are the base. JavaScript only adds extras, from our own
+        files in public/js. The built site tells the browser to block any
+        other script. "npm run dev" needs scripts, so it skips this tag. */}
+    {import.meta.env.PROD && <meta http-equiv="Content-Security-Policy" content="script-src 'self'" />}
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline src="/js/theme.js"></script>
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />

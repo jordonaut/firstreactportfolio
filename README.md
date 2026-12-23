@@ -1,6 +1,6 @@
 # jordankgreen.com
 
-The portfolio, built in [Astro](https://docs.astro.build/) with Tailwind CSS v4. The built site ships no JavaScript. The design system comes from the Figma file "jordankgreen.com Landing Page Options."
+The portfolio, built in [Astro](https://docs.astro.build/) with Tailwind CSS v4. HTML and CSS are the base; two small scripts add extras. The design system comes from the Figma file "jordankgreen.com Landing Page Options."
 
 ## Run it
 
@@ -43,8 +43,8 @@ The Writing and RSS links stay hidden on the built site until one post has `draf
 ## Astro in one minute
 
 - An `.astro` file has two parts. Code between the `---` fences runs once, at build time. Below the fences is HTML with `{expressions}`.
-- This site uses no `client:*` directives and no `<script>` tags. The menu is a `<details>` element, and night mode follows the device setting.
-- The built pages carry a `script-src 'none'` rule, so the browser blocks any script added by mistake.
+- HTML and CSS are the base. Every page must work with JavaScript off. The only scripts are `public/js/theme.js` (day/night switch) and `public/js/fun-facts.js` (homepage card). There is no React and no `client:*`.
+- The built pages carry a `script-src 'self'` rule, so the browser blocks inline scripts and scripts from other sites.
 
 ## Deploy
 
