@@ -1,0 +1,23 @@
+---
+// One fact at a time, with a button for the next one.
+// The list is the base: it is what visitors see without JavaScript.
+// With JavaScript the list turns invisible but keeps its size, so the
+// card does not change height and the button does not move.
+import { facts } from "../data/facts";
+---
+<div class="flex flex-col gap-1 border-t border-rule py-3" data-fun-facts>
+  <h2 class="t-label text-muted">Fun facts</h2>
+  <div class="facts">
+    <ul class="t-small text-ink">
+      {facts.map((fact) => <li>{fact}</li>)}
+    </ul>
+    <p class="needs-js t-small text-ink" role="status" data-fact>{facts[0]}</p>
+  </div>
+  <div class="needs-js mt-2 flex items-center justify-between">
+    <p class="t-small text-muted"><span data-fact-number>1</span> of {facts.length}</p>
+    <button type="button" data-next-fact class="cursor-pointer rounded-full border border-rule px-3 py-1 t-nav text-ink hover:border-accent hover:text-accent">
+      Next fact
+    </button>
+  </div>
+</div>
+<script is:inline defer src="/js/fun-facts.js"></script>

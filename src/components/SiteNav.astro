@@ -1,8 +1,9 @@
 ---
 // Figma: "Site nav" (Desktop / Mobile).
-// Desktop: wordmark and tagline left, links right.
+// Desktop: wordmark and tagline left, links and theme switch right.
 // Mobile: name and a Menu button. <details> opens and closes the menu,
-// so it works without JavaScript.
+// so it works without JavaScript. The theme switch sits at the top.
+import ThemeToggle from "./ThemeToggle.astro";
 import { site, nav } from "../data/site";
 import { getPosts } from "../lib/content";
 
@@ -29,6 +30,7 @@ const links = [
       {site.email && (
         <li><a href={`mailto:${site.email}`} class="t-result text-accent underline-offset-4 hover:underline">{site.email}</a></li>
       )}
+      <li class="needs-js"><ThemeToggle /></li>
     </ul>
 
     <!-- Mobile menu -->
@@ -40,6 +42,10 @@ const links = [
         </svg>
       </summary>
       <ul class="absolute top-full right-0 z-40 mt-2 w-[min(80vw,320px)] rounded-[12px] border border-rule bg-surface px-4 py-2 shadow-card">
+        <li class="needs-js flex items-center justify-between border-b border-rule py-3">
+          <span class="t-label text-muted">Theme</span>
+          <ThemeToggle />
+        </li>
         {links.map(({ href, label }) => (
           <li class="border-b border-rule last:border-b-0">
             <a href={href} class="block py-3 t-nav text-ink">{label}</a>
