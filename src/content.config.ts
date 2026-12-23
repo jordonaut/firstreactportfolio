@@ -26,6 +26,7 @@ const projects = defineCollection({
       // Home page card. Leave out to keep a case off the home page.
       card: z
         .object({
+          // Not shown now: the cards have no color (Dec 23, 2026).
           color: z.enum(["yellow", "sky", "pink"]),
           device: z.enum(["desktop", "computer", "tablet", "mobile"]),
           image: image().optional(),

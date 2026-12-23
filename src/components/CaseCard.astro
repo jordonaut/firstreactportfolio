@@ -1,8 +1,9 @@
 ---
-// Figma: "Case card" (Desktop 1200 / Mobile 350; yellow, sky, pink).
+// Figma: "10 · Card color B · No color" (Dec 23, 2026).
 // Whole card is one link. Left: device mockup. Middle: eyebrow,
 // title, summary, role and timeline. Right: Outcome panel.
-// Text on the colored card uses the card-* tokens.
+// Plain surface card with a thin rule. The `card.color` value in each
+// case study is not used now. It stays there in case color comes back.
 import type { CollectionEntry } from "astro:content";
 import DeviceMockup from "./DeviceMockup.astro";
 import MetaItem from "./MetaItem.astro";
@@ -12,14 +13,10 @@ interface Props { entry: CollectionEntry<"projects"> }
 const { entry } = Astro.props;
 const d = entry.data;
 const c = d.card!;
-const bg = { yellow: "bg-card-yellow", sky: "bg-card-sky", pink: "bg-card-pink" }[c.color];
 ---
 <a
   href={`/projects/${entry.id}/`}
-  class:list={[
-    "group flex flex-col overflow-hidden rounded-[24px] shadow-card transition-[box-shadow,transform] duration-200 hover:-translate-y-1 hover:shadow-card-hover lg:h-[460px] lg:flex-row",
-    bg,
-  ]}
+  class="group flex flex-col overflow-hidden rounded-[24px] border border-rule bg-surface shadow-card transition-[box-shadow,transform] duration-200 hover:-translate-y-1 hover:shadow-card-hover lg:h-[460px] lg:flex-row"
 >
   <!-- Mockup area -->
   <div class="flex shrink-0 justify-center overflow-hidden pt-8 pb-2 [--s:0.78] sm:[--s:1] lg:h-full lg:pb-0 lg:w-[440px] lg:pt-14" aria-hidden="true">
@@ -27,20 +24,20 @@ const bg = { yellow: "bg-card-yellow", sky: "bg-card-sky", pink: "bg-card-pink" 
   </div>
 
   <!-- Text -->
-  <div class="flex min-w-0 flex-1 flex-col gap-3.5 px-5 pt-6 pb-5 lg:pt-11 lg:pr-8 lg:pb-[22px] lg:pl-2">
-    <p class="t-label text-card-ink-2">{c.eyebrow}</p>
-    <h3 class="t-h2 text-card-ink">{c.title}</h3>
-    <p class="t-lead text-card-ink-2">{c.summary}</p>
+  <div class="flex min-w-0 flex-1 flex-col gap-3.5 px-5 pt-6 pb-5 lg:pt-11 lg:pr-7 lg:pb-[22px] lg:pl-2">
+    <p class="t-label text-ink-2">{c.eyebrow}</p>
+    <h3 class="t-h2 text-ink">{c.title}</h3>
+    <p class="t-lead text-ink-2">{c.summary}</p>
     <div class="hidden flex-1 lg:block" />
-    <div class="flex gap-6 border-t border-card-rule pt-3">
-      <MetaItem label="Role" value={d.role} onCard class="flex-1" />
-      {d.timeline && <MetaItem label="Timeline" value={d.timeline} onCard class="flex-1" />}
+    <div class="flex gap-6 border-t border-rule pt-3">
+      <MetaItem label="Role" value={d.role} class="flex-1" />
+      {d.timeline && <MetaItem label="Timeline" value={d.timeline} class="flex-1" />}
     </div>
   </div>
 
   <!-- Outcome panel -->
   <div class="flex shrink-0 flex-col px-4 pb-4 lg:w-[364px] lg:py-6 lg:pr-6 lg:pl-0">
-    <Panel title="Outcome" linkLabel={c.linkLabel} linkAsText class="flex-1">
+    <Panel title="Outcome" linkLabel={c.linkLabel} linkAsText class="flex-1 bg-paper!">
       {c.result && <MetaItem label="Result" value={c.result} rule="top" />}
       {c.change && <MetaItem label="What I would change" value={c.change} rule="top" />}
     </Panel>
