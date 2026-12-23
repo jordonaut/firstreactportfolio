@@ -19,11 +19,13 @@ interface Props {
 }
 const { device = "desktop", image, alt = "", position = "top", scale, eager = false, class: className } = Astro.props;
 const px = (n: number) => `calc(${n}px * var(--s, 1))`;
+// Browser screen: a wide image shows in full. A tall image is cut at 262px.
+const screenHeight = image ? Math.min(262, Math.round((400 * image.height) / image.width)) : 262;
 const placeholder = { desktop: "Desktop screen", computer: "Desktop screen", tablet: "Tablet screen", mobile: "Phone screen" }[device];
 ---
 <div class:list={["device", className]} style={scale !== undefined ? `--s:${scale}` : undefined}>
   {device === "desktop" && (
-    <div class="overflow-hidden bg-surface shadow-device" style={`width:${px(400)};height:${px(290)};border-radius:${px(12)}`}>
+    <div class="overflow-hidden bg-surface shadow-device ring-1 ring-rule" style={`width:${px(400)};border-radius:${px(12)}`}>
       <!-- Browser bar: from the Figma export, recolored with tokens -->
       <svg viewBox="0 0 400 28" width="100%" style={`height:${px(28)};display:block`} preserveAspectRatio="none" aria-hidden="true">
         <rect width="400" height="28" fill="var(--color-mint)" />
@@ -31,7 +33,7 @@ const placeholder = { desktop: "Desktop screen", computer: "Desktop screen", tab
         <circle cx="33.5" cy="14.5" r="4.5" fill="var(--color-ink)" />
         <circle cx="48.5" cy="14.5" r="4.5" fill="var(--color-ink)" />
       </svg>
-      <div class="relative flex items-center justify-center" style={`height:${px(262)}`}>
+      <div class="relative flex items-center justify-center" style={`height:${px(screenHeight)}`}>
         {image ? (
           <Image src={image} alt={alt} widths={[400, 800, 1280]} sizes="(min-width: 768px) 640px, 90vw" class="absolute inset-0 h-full w-full object-cover" style={`object-position:${position}`} loading={eager ? "eager" : "lazy"} />
         ) : (
