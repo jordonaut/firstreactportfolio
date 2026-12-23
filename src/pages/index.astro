@@ -12,7 +12,9 @@ import SectionHeading from "../components/SectionHeading.astro";
 import { getPosts, getProjects } from "../lib/content";
 
 const projects = await getProjects();
-const hasPosts = (await getPosts()).length > 0; // blog links stay hidden until the first post
+// Everything about writing stays hidden until the first post is published.
+// Drafts do not count, so `npm run dev` matches the live site.
+const hasPosts = (await getPosts()).some((p) => !p.data.draft);
 const cards = projects.filter((p) => p.data.card);
 const ids = new Set(projects.map((p) => p.id));
 
@@ -54,15 +56,9 @@ const method = [
       </div>
 
       <!-- Now panel. On phones it follows the intro, per the design review. -->
-      <Panel title="Latest projects" href="/blog/" linkLabel={hasPosts ? "Explore the blog" : undefined} class="lg:w-[340px] lg:shrink-0 lg:self-stretch">
+      <Panel title="Latest projects" href="/blog/" linkLabel={hasPosts ? "Explore the blog" : undefined} class="lg:w-[340px] lg:shrink-0 lg:self-start">
         <MetaItem label="This site" value="Rebuilt in Astro as plain HTML and CSS. It runs with no JavaScript, so it is lighter and easier to keep current." rule="top" />
-        <div class="flex flex-col gap-2 border-t border-rule py-3">
-          <p class="t-label text-muted">More fun explorations</p>
-          <div class="flex flex-wrap gap-2">
-            <Tag>Astro</Tag><Tag>Design systems</Tag><Tag>Data viz</Tag>
-          </div>
-        </div>
-        <MetaItem label="Writing" value="Queer data stories, launching 2027" rule="top" />
+        {hasPosts && <MetaItem label="Writing" value="Queer data stories" rule="top" />}
       </Panel>
     </div>
   </section>
@@ -104,18 +100,19 @@ const method = [
     </div>
   </section>
 
-  <!-- Writing -->
-  <section class="bg-surface py-16 md:py-[88px]">
-    <div class="mx-auto w-full max-w-page px-5 md:px-8 xl:px-0">
-      <div class="flex max-w-[680px] flex-col gap-4">
-        <SectionHeading eyebrow="Writing">Charts in the spirit of W.E.B. Du Bois, built in code.</SectionHeading>
-        <p class="t-case-prose text-ink">Data visualization on queer issues, with original research from community surveys. First posts arrive in 2027.</p>
-        <div class="flex flex-wrap gap-x-4 gap-y-1.5">
-          <Tag>Data viz</Tag><Tag>Queer data</Tag><Tag>Design systems</Tag><Tag>Astro</Tag>
+  <!-- Writing: shows when the first post is published -->
+  {hasPosts && (
+    <section class="bg-surface py-16 md:py-[88px]">
+      <div class="mx-auto w-full max-w-page px-5 md:px-8 xl:px-0">
+        <div class="flex max-w-[680px] flex-col gap-4">
+          <SectionHeading eyebrow="Writing">Charts in the spirit of W.E.B. Du Bois, built in code.</SectionHeading>
+          <p class="t-case-prose text-ink">Data visualization on queer issues, with original research from community surveys.</p>
+          <div class="flex flex-wrap gap-x-4 gap-y-1.5">
+            <Tag>Data viz</Tag><Tag>Queer data</Tag><Tag>Design systems</Tag><Tag>Astro</Tag>
+          </div>
+          <ArrowLink href="/blog/">Explore the blog</ArrowLink>
         </div>
-        {hasPosts && <ArrowLink href="/blog/">Explore the blog</ArrowLink>}
       </div>
-    </div>
-  </section>
-
+    </section>
+  )}
 </BaseLayout>
