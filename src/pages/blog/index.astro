@@ -9,13 +9,14 @@ const posts = await getPosts();
 <BaseLayout title="Writing" description="Writing by Jordan K. Green on design, research, and data.">
   <section class="mx-auto w-full max-w-page px-5 md:px-8 xl:px-0">
     <div class="border-t border-rule pt-12 pb-24">
-      <SectionHeading eyebrow="Writing" size="h2" as="h2">Notes, charts, and case work in progress.</SectionHeading>
+      <SectionHeading eyebrow="Writing" size="h2" as="h1">Notes, charts, and case work in progress.</SectionHeading>
+      {posts.length === 0 && <p class="mt-6 t-lead text-ink-2">First posts arrive in 2027.</p>}
       <ul class="mt-10 max-w-[680px]">
         {posts.map((post) => (
           <li class="border-t border-rule py-6">
             <a href={`/blog/${post.id}/`} class="group block">
               <time class="t-label text-muted" datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
-              <h3 class="mt-1 t-h3 text-ink group-hover:underline group-hover:underline-offset-4">{post.data.title}</h3>
+              <h2 class="mt-1 t-h3 text-ink group-hover:underline group-hover:underline-offset-4">{post.data.title}</h2>
               <p class="mt-1 t-body text-ink-2">{post.data.description}</p>
             </a>
             {post.data.tags.length > 0 && (

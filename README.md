@@ -1,6 +1,6 @@
 # jordankgreen.com
 
-The portfolio, built in [Astro](https://docs.astro.build/) with one React island (the theme toggle) and Tailwind CSS v4. The design system comes from the Figma file "jordankgreen.com Landing Page Options."
+The portfolio, built in [Astro](https://docs.astro.build/) with Tailwind CSS v4. The built site ships no JavaScript. The design system comes from the Figma file "jordankgreen.com Landing Page Options."
 
 ## Run it
 
@@ -38,11 +38,13 @@ public/                    Fonts and CNAME, copied as-is
 
 Create `src/content/blog/<name>.md`. Copy the front matter from `sample-post.md`. Set `draft: true` until it is ready.
 
+The Writing and RSS links stay hidden on the built site until one post has `draft: false`. They do show in `npm run dev`, because drafts show there.
+
 ## Astro in one minute
 
 - An `.astro` file has two parts. Code between the `---` fences runs once, at build time. Below the fences is HTML with `{expressions}`.
-- Pages ship no JavaScript unless you ask for it. `<ThemeToggle client:load />` tells Astro to load React for that one component as the page loads. Without `client:*`, a React component renders to plain HTML only.
-- Small behaviors (lightbox, reveal on scroll, section highlight) use short `<script>` tags instead of React.
+- This site uses no `client:*` directives and no `<script>` tags. The menu is a `<details>` element, and night mode follows the device setting.
+- The built pages carry a `script-src 'none'` rule, so the browser blocks any script added by mistake.
 
 ## Deploy
 
