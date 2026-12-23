@@ -4,7 +4,7 @@
 interface Props { title: string }
 const { title } = Astro.props;
 ---
-<div class="reveal grid gap-2 border-t border-rule pt-4 md:grid-cols-[200px_1fr] md:gap-6">
+<div class="grid gap-2 border-t border-rule pt-4 md:grid-cols-[200px_1fr] md:gap-6">
   <p class="t-result text-accent">{title}</p>
   <div class="t-case-prose text-ink"><slot /></div>
 </div>

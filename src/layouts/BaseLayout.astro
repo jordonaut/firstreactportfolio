@@ -12,9 +12,12 @@ const fullTitle = title === "Jordan K. Green" ? title : `${title} · Jordan K. G
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
 <!doctype html>
-<html lang="en" data-theme="day">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
+    {/* This site ships no JavaScript. The built site tells the browser to block
+        any script. "npm run dev" needs scripts, so it skips this tag. */}
+    {import.meta.env.PROD && <meta http-equiv="Content-Security-Policy" content="script-src 'none'" />}
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
@@ -24,16 +27,6 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <link rel="alternate" type="application/rss+xml" title="Jordan K. Green · Writing" href="/rss.xml" />
     <link rel="preload" href="/fonts/KitSans/KitSans-Regular.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/KitSans/KitSans-SemiBold.woff2" as="font" type="font/woff2" crossorigin />
-    <!--
-      Runs before the page paints, so a saved night choice never
-      flashes day first. Day is the default (Figma rule).
-    -->
-    <script is:inline>
-      document.documentElement.classList.add("js");
-      try {
-        if (localStorage.getItem("theme") === "night") document.documentElement.dataset.theme = "night";
-      } catch (e) {}
-    </script>
   </head>
   <body class="min-h-screen bg-paper text-ink">
     <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded focus:bg-accent focus:px-3 focus:py-2 focus:text-paper">
@@ -44,21 +37,5 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
       <slot />
     </main>
     <SiteFooter />
-
-    <script>
-      // Reveal on scroll (replaces framer-motion's whileInView)
-      const io = new IntersectionObserver(
-        (entries) => {
-          for (const e of entries) {
-            if (e.isIntersecting) {
-              e.target.classList.add("is-visible");
-              io.unobserve(e.target);
-            }
-          }
-        },
-        { threshold: 0.12 },
-      );
-      document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
-    </script>
   </body>
 </html>

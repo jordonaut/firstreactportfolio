@@ -69,7 +69,6 @@ const facts = [
                   <li>
                     <a
                       href={`#${s.slug}`}
-                      data-toc={s.slug}
                       class:list={["toc-item block border-l-[3px] border-transparent px-3 py-2 t-toc text-ink-2 hover:text-ink", i > 0 && "toc-item--ruled"]}
                     >{s.label}</a>
                   </li>
@@ -96,54 +95,8 @@ const facts = [
     </div>
   </article>
 
-  <!-- Lightbox: one native <dialog> shared by every Figure on the page -->
-  <dialog class="lightbox m-auto max-h-[95vh] max-w-[95vw] bg-transparent p-0 text-white" aria-label="Image viewer">
-    <form method="dialog" class="text-right">
-      <button class="mb-2 rounded-full bg-white/15 px-3 py-1 t-small text-white hover:bg-white/25">Close ✕</button>
-    </form>
-    <img class="mx-auto max-h-[82vh] w-auto rounded-[12px] object-contain" alt="" />
-    <p class="mx-auto mt-3 max-w-[680px] text-center t-case-caption text-white/85"></p>
-  </dialog>
-
   <style>
     .toc-item--ruled { border-top: 1px solid var(--color-rule); }
-    /* Active item (Figma "TOC item / Active"): mint fill, 3px accent bar, SemiBold ink */
-    .toc-item[aria-current="true"] {
-      background: var(--color-mint);
-      border-left-color: var(--color-accent);
-      color: var(--color-ink);
-      font-weight: 600;
-      border-radius: 2px;
-    }
   </style>
 
-  <script>
-    // Lightbox
-    const dialog = document.querySelector<HTMLDialogElement>("dialog.lightbox")!;
-    const img = dialog.querySelector("img")!;
-    const caption = dialog.querySelector("p")!;
-    document.querySelectorAll<HTMLButtonElement>("[data-lightbox]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        img.src = btn.dataset.lightbox!;
-        img.alt = btn.dataset.alt ?? "";
-        caption.textContent = btn.dataset.caption ?? "";
-        dialog.showModal();
-      });
-    });
-    dialog.addEventListener("click", (e) => { if (e.target === dialog) dialog.close(); });
-
-    // Mark the section you are reading in the side menu
-    const links = new Map(
-      [...document.querySelectorAll<HTMLAnchorElement>("[data-toc]")].map((a) => [a.dataset.toc!, a]),
-    );
-    const setActive = (id: string) =>
-      links.forEach((a, key) => (key === id ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current")));
-    const first = links.keys().next().value;
-    if (first) setActive(first);
-    const io = new IntersectionObserver(
-      (entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.id)),
-      { rootMargin: "-20% 0px -70% 0px" },
-    );
-    links.forEach((_, id) => { const h = document.getElementById(id); if (h) io.observe(h); });
-  </script>
 </BaseLayout>

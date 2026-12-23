@@ -92,13 +92,13 @@ const bars = [
   <!-- About me -->
   <section id="about" class="mx-auto w-full max-w-page px-5 py-16 md:px-8 md:py-24 xl:px-0">
     <div class="flex flex-col gap-12 lg:flex-row lg:gap-20">
-      <div class="reveal flex flex-1 flex-col gap-4">
+      <div class="flex flex-1 flex-col gap-4">
         <SectionHeading eyebrow="About me">I learned research in clinics, coalitions, and community rooms.</SectionHeading>
         <p class="t-case-prose text-ink">
           From 2000 to 2017 I worked in health equity and organizing with LGBTQ and BIPOC communities, including public health work in Oregon and Multnomah County. I co-own the Story2 Design Cooperative and have brought that practice to Boeing, Niche, and the City of Seattle.
         </p>
       </div>
-      <div class="reveal flex flex-col lg:w-[440px] lg:shrink-0">
+      <div class="flex flex-col lg:w-[440px] lg:shrink-0">
         <p class="pb-2 t-label text-muted">My method</p>
         <ol>
           {method.map((m) => (
@@ -120,7 +120,7 @@ const bars = [
   <!-- Writing -->
   <section class="bg-surface py-16 md:py-[88px]">
     <div class="mx-auto flex w-full max-w-page flex-col items-start gap-12 px-5 md:px-8 lg:flex-row lg:items-center lg:justify-center lg:gap-[72px] xl:px-0">
-      <div class="reveal flex flex-col gap-4 lg:w-[500px]">
+      <div class="flex flex-col gap-4 lg:w-[500px]">
         <SectionHeading eyebrow="Writing">Charts in the spirit of W.E.B. Du Bois, built in code.</SectionHeading>
         <p class="t-case-prose text-ink">Data visualization on queer issues, with original research from community surveys. First posts arrive in 2027.</p>
         <div class="flex flex-wrap gap-x-4 gap-y-1.5">
@@ -128,7 +128,7 @@ const bars = [
         </div>
         <ArrowLink href="/blog/">Explore the blog</ArrowLink>
       </div>
-      <figure class="reveal flex w-full flex-col gap-3 lg:w-[620px]" aria-label="Sample chart layout with placeholder data">
+      <figure class="flex w-full flex-col gap-3 lg:w-[620px]" aria-label="Sample chart layout with placeholder data">
         <figcaption class="t-label text-muted">Sample layout · placeholder data</figcaption>
         {bars.map((b) => (
           <div class="flex items-center gap-3" aria-hidden="true">
