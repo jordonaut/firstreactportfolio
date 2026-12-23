@@ -1,0 +1,62 @@
+---
+// About page. The text, photo, and skill lists come from the
+// About section of the 2025 site.
+import { Image } from "astro:assets";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ArrowLink from "../components/ArrowLink.astro";
+import Panel from "../components/Panel.astro";
+import SectionHeading from "../components/SectionHeading.astro";
+import portrait from "../assets/site/jordan-professional.jpg";
+
+const skills = [
+  {
+    title: "UX Design",
+    items: ["UX Research", "Community-Centered Design", "Accessibility", "Inclusive Design", "Interaction Design", "Visual Design", "Design Systems", "Service Design", "Facilitation", "Stakeholder Alignment"],
+  },
+  {
+    title: "Designing in Code",
+    items: ["Semantic HTML", "Modular CSS", "Mobile-First Design", "ARIA", "Keyboard Nav", "React (Vite, JSX, Hooks)", "Tailwind CSS", "CSS Custom Properties", "Dynamic UI"],
+  },
+];
+---
+<BaseLayout title="About" description="Jordan K. Green is a designer who codes, with a background in civic tech, aerospace, and community organizing.">
+  <section class="mx-auto w-full max-w-page px-5 md:px-8 xl:px-0">
+    <div class="flex flex-col gap-10 border-t border-rule pt-8 pb-14 md:flex-row md:gap-14 md:pt-16 lg:gap-20">
+      <figure class="flex w-[220px] shrink-0 flex-col gap-3 md:w-[280px]">
+        <Image
+          src={portrait}
+          alt="Professional headshot of Jordan Green"
+          widths={[280, 381]}
+          sizes="280px"
+          loading="eager"
+          class="aspect-square w-full rounded-[16px] object-cover object-top shadow-figure"
+        />
+        <figcaption class="t-case-caption text-muted">Hi, I’m Jordan—nice to meet you.</figcaption>
+      </figure>
+
+      <div class="flex max-w-[680px] min-w-0 flex-col gap-5 t-case-prose text-ink">
+        <SectionHeading eyebrow="About me" as="h1" size="h2">I’m a designer who codes.</SectionHeading>
+        <p>The world has enough well-designed shopping carts—what we need are more tools that engender connection rather than frustration.</p>
+        <p>I believe technology should be a bridge—a way to connect people and amplify voices; a way to build a more joyful and just world.</p>
+        <p>My most elegant solutions have always started from listening. Whether it’s in civic tech, aerospace, or community organizing, decentering the self leads to great designs. I apply this philosophy whether I’m coding design systems or sketching user flows on breakfast napkins.</p>
+        <p>Useful design isn’t pretty—it’s purposeful. It considers both aesthetics and operations, meeting people where they are, whether on spotty mobile connections or government desktops running Windows 7 (yes, still).</p>
+        <p>My mission: create digital experiences that make win-wins possible, to live a honest, purposeful life; <strong class="font-semibold">and above all to help people do good.</strong></p>
+        <p>Because saving the world shouldn’t require a 50-page user manual—and if it does, we shouldn’t bury the lede.</p>
+        <ArrowLink href="/#work" class="self-start">See the work</ArrowLink>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-mint py-14 md:py-16" aria-label="Skills">
+    <h2 class="sr-only">Skills</h2>
+    <div class="mx-auto grid w-full max-w-page gap-6 px-5 md:grid-cols-2 md:px-8 xl:px-0">
+      {skills.map((group) => (
+        <Panel title={group.title}>
+          <ul class="grid gap-x-6 border-t border-rule pt-2 sm:grid-cols-2">
+            {group.items.map((item) => <li class="py-1.5 t-body text-ink">{item}</li>)}
+          </ul>
+        </Panel>
+      ))}
+    </div>
+  </section>
+</BaseLayout>
