@@ -7,7 +7,7 @@ import { site, nav } from "../data/site";
 import { getPosts } from "../lib/content";
 
 // The Writing link stays hidden until the first post is published.
-const hasPosts = (await getPosts()).length > 0;
+const hasPosts = (await getPosts()).some((p) => !p.data.draft);
 
 const links = [
   ...nav.filter((item) => hasPosts || item.href !== "/blog/"),
