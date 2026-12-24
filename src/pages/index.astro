@@ -58,8 +58,10 @@ const method = [
 
       <!-- Now panel. On phones it follows the intro, per the design review. -->
       <Panel title="Latest projects" href="/blog/" linkLabel={hasPosts ? "Explore the blog" : undefined} class="lg:w-[340px] lg:shrink-0 lg:self-start">
-        <MetaItem label="This site" value="Rebuilt in Astro with HTML, CSS, and a little JavaScript, to add a bit of whimsy, but you can peruse the site without it." rule="top" />
-        <FunFacts />
+        <div class="md:max-lg:grid md:max-lg:grid-cols-2 md:max-lg:gap-x-6">
+          <MetaItem label="This site" value="Rebuilt in Astro with HTML, CSS, and a little JavaScript, to add a bit of whimsy, but you can peruse the site without it." rule="top" />
+          <FunFacts />
+        </div>
         {hasPosts && <MetaItem label="Writing" value="Queer data stories" rule="top" />}
       </Panel>
     </div>
@@ -85,7 +87,7 @@ const method = [
       </div>
       <div class="flex flex-col lg:w-[440px] lg:shrink-0">
         <p class="pb-2 t-label text-muted">My method</p>
-        <ol>
+        <ol class="md:max-lg:grid md:max-lg:grid-cols-2 md:max-lg:gap-x-6">
           {method.map((m) => (
             <li class="flex gap-[18px] border-t border-rule py-3.5">
               <span class="t-result text-accent">{m.n}</span>

@@ -16,19 +16,19 @@ const c = d.card!;
 ---
 <a
   href={`/projects/${entry.id}/`}
-  class="group flex flex-col overflow-hidden rounded-[24px] border border-rule bg-surface shadow-card transition-[box-shadow,transform] duration-200 hover:-translate-y-1 hover:shadow-card-hover lg:h-[460px] lg:flex-row"
+  class="group flex flex-col overflow-hidden rounded-[24px] border border-rule bg-surface shadow-card transition-[box-shadow,transform] duration-200 hover:-translate-y-1 hover:shadow-card-hover md:max-lg:grid md:max-lg:grid-cols-[344px_1fr] lg:h-[460px] lg:flex-row"
 >
   <!-- Mockup area -->
-  <div class="flex shrink-0 justify-center overflow-hidden pt-8 pb-2 [--s:0.78] sm:[--s:1] lg:h-full lg:pb-0 lg:w-[440px] lg:pt-14" aria-hidden="true">
+  <div class="flex shrink-0 justify-center overflow-hidden pt-8 pb-2 [--s:0.78] sm:max-md:[--s:1] md:max-lg:items-center md:max-lg:px-6 md:max-lg:py-7 md:max-lg:[--s:0.74] lg:[--s:1] lg:h-full lg:pb-0 lg:w-[440px] lg:pt-14" aria-hidden="true">
     <DeviceMockup device={c.device} image={c.image} position={c.imagePosition} />
   </div>
 
   <!-- Text -->
-  <div class="flex min-w-0 flex-1 flex-col gap-3.5 px-5 pt-6 pb-5 lg:pt-11 lg:pr-7 lg:pb-[22px] lg:pl-2">
+  <div class="flex min-w-0 flex-1 flex-col gap-3.5 px-5 pt-6 pb-5 md:max-lg:pt-8 md:max-lg:pr-6 md:max-lg:pl-1 lg:pt-11 lg:pr-7 lg:pb-[22px] lg:pl-2">
     <p class="t-label text-ink-2">{c.eyebrow}</p>
     <h3 class="t-h2 text-ink">{c.title}</h3>
     <p class="t-lead text-ink-2">{c.summary}</p>
-    <div class="hidden flex-1 lg:block" />
+    <div class="hidden flex-1 md:block" />
     <div class="flex gap-6 border-t border-rule pt-3">
       <MetaItem label="Role" value={d.role} class="flex-1" />
       {d.timeline && <MetaItem label="Timeline" value={d.timeline} class="flex-1" />}
@@ -36,10 +36,12 @@ const c = d.card!;
   </div>
 
   <!-- Outcome panel -->
-  <div class="flex shrink-0 flex-col px-4 pb-4 lg:w-[364px] lg:py-6 lg:pr-6 lg:pl-0">
+  <div class="flex shrink-0 flex-col px-4 pb-4 md:max-lg:col-span-2 md:max-lg:px-6 md:max-lg:pb-6 lg:w-[364px] lg:py-6 lg:pr-6 lg:pl-0">
     <Panel title="Outcome" linkLabel={c.linkLabel} linkAsText class="flex-1 bg-paper!">
-      {c.result && <MetaItem label="Result" value={c.result} rule="top" />}
-      {c.change && <MetaItem label="What I would change" value={c.change} rule="top" />}
+      <div class="md:max-lg:grid md:max-lg:grid-cols-2 md:max-lg:gap-x-6 md:max-lg:[&>*:only-child]:col-span-2">
+        {c.result && <MetaItem label="Result" value={c.result} rule="top" />}
+        {c.change && <MetaItem label="What I would change" value={c.change} rule="top" />}
+      </div>
     </Panel>
   </div>
 </a>

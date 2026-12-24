@@ -64,7 +64,7 @@ const facts = [
           {sections.length > 0 && (
             <nav aria-label="On this page" class="rounded-[12px] border border-rule bg-surface px-4 pt-4 pb-3.5">
               <p class="pb-2 t-label text-muted">On this page</p>
-              <ol>
+              <ol class="toc-list" style={`--rows:${Math.ceil(sections.length / 2)}`}>
                 {sections.map((s, i) => (
                   <li>
                     <a
@@ -84,7 +84,7 @@ const facts = [
         </div>
       </aside>
 
-      <div class="case-prose min-w-0 max-w-[680px]">
+      <div class="case-prose min-w-0 max-w-[680px] md:max-lg:max-w-none">
         <slot />
         {next && (
           <Panel title="Next case study" href={`/projects/${next.id}/`} linkLabel="Read the next case" class="mt-16! lg:hidden">
@@ -97,6 +97,10 @@ const facts = [
 
   <style>
     .toc-item--ruled { border-top: 1px solid var(--color-rule); }
+    @media (min-width: 768px) and (max-width: 1023px) {
+      .toc-list { display: grid; grid-template-rows: repeat(var(--rows), auto); grid-auto-flow: column; grid-auto-columns: 1fr; column-gap: 24px; }
+      .toc-item { border-top: 1px solid var(--color-rule); }
+    }
   </style>
 
 </BaseLayout>

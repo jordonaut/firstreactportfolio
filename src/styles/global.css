@@ -268,6 +268,11 @@ html:not(.js) .needs-js { display: none; }
   .case-prose pre { overflow-x: auto; background: var(--color-mint); border-radius: var(--radius-md); padding: 16px; font-size: 14px; line-height: 1.5; }
   .case-prose pre code { background: none; padding: 0; }
 
+  /* Tablet: text keeps a readable line, media uses the full width. */
+  @media (min-width: 768px) and (max-width: 1023px) {
+    .case-prose > p, .case-prose > ul, .case-prose > ol, .case-prose > h3 { max-width: 680px; }
+  }
+
   /* Wider than the prose column, for galleries. The body column
      sits right of the side menu, so it grows to the right. */
   @media (min-width: 1200px) {
