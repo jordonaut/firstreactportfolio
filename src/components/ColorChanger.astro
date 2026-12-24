@@ -1,6 +1,6 @@
 ---
 // Figma: "14.7 · Color changer panel" and "JKG Edits".
-// A row in the Latest projects panel: a day/night switch and one dot
+// A row in the site menu: a day/night switch and one dot
 // for each palette, named after gems. Arrow keys move between the choices.
 // Enter or Space picks one.
 // The script is public/js/theme.js. The colors are in
@@ -12,7 +12,7 @@ const colors = ["Ruby", "Amber", "Topaz", "Emerald", "Turquoise", "Sapphire", "A
 ---
 <div data-color-changer class:list={["needs-js border-t border-rule py-3", className]}>
   <div class="flex items-center justify-between">
-    <h2 class="t-label text-muted">Color changer</h2>
+    <p class="t-label text-muted">Color changer</p>
     <!-- theme.js fills in the name. Screen readers get it from the dots. -->
     <p data-color-name data-swatch="emerald" class="flex items-center gap-1 t-label text-ink" aria-hidden="true">
       <span>emerald</span><span class="dot dot--on"></span>
@@ -20,7 +20,7 @@ const colors = ["Ruby", "Amber", "Topaz", "Emerald", "Turquoise", "Sapphire", "A
   </div>
   <p class="mt-1 t-small text-ink">Try out the site in a different color.</p>
 
-  <div class="mt-2.5 flex flex-wrap items-center justify-between gap-y-2 md:max-lg:justify-start md:max-lg:gap-x-[18px]">
+  <div class="mt-2.5 flex flex-wrap items-center justify-between gap-y-2">
     <fieldset class="switch">
       <legend class="sr-only">Day or night. Arrow keys move, Enter chooses.</legend>
       <label>
