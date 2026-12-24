@@ -7,9 +7,9 @@ fact. Other lines are ignored. This file is public, like the rest of the repo.
 - I once spent six weeks designing a light switch. It was for a flight deck.
 - I was published in an All Black, All Queer Sci-Fi Comic Anthology.
 - I was a licensed phlebotomist before switching to design.
-- I once visited where planes were made in Florida.
+- I once toured an airplane factory in Florida.
 - My biggest design system project began with one small chip.
-- I was part of a worker-owner design cooperative.
+- I was part of a worker-owned design cooperative.
 - I once took on a 328-page website that nobody knew how to update.
 - My first degree is in public health education, not design.
 - I love data visualizations.
