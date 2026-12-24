@@ -1,5 +1,5 @@
 // Shows one fact at a time, in a new random order on each visit.
-// If this file does not load, the card shows a short list instead.
+// If this file does not load, the menu shows one fact instead.
 customElements.define(
   "fun-facts",
   class extends HTMLElement {

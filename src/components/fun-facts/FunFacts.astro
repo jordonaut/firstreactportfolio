@@ -4,8 +4,8 @@
 // - fun-facts.js  the button and the random order
 // - this file     the layout and styles
 //
-// Without JavaScript, visitors see a list of five facts at most.
-// The five are picked at random each time the site is built.
+// Without JavaScript, visitors see one fact, so the menu stays short.
+// It is picked at random each time the site is built.
 import sheet from "./fun-facts.md?raw";
 import script from "./fun-facts.js?url&no-inline";
 
@@ -25,7 +25,7 @@ if (facts.length === 0) {
 <script is:inline src={script}></script>
 <fun-facts class="border-t border-rule py-3">
   <div class="flex items-center justify-between">
-    <h2 class="t-label text-muted">Fun facts</h2>
+    <p class="t-label text-muted">Fun facts</p>
     <button type="button" aria-label="Next fact" title="Next fact" class="-m-3.5 cursor-pointer rounded-full p-3.5 text-ink hover:text-accent">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
         <path d="M4 11a8 8 0 0 1 13.7-4.7L20 8.5M20 4v4.5h-4.5M20 13a8 8 0 0 1-13.7 4.7L4 15.5M4 20v-4.5h4.5" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" />
@@ -41,10 +41,10 @@ if (facts.length === 0) {
 <style>
   fun-facts { display: block; }
 
-  /* No script: a short list, no button. */
+  /* No script: one fact, no button. */
   fun-facts:not(.on) button,
   fun-facts:not(.on) .fact,
-  fun-facts:not(.on) li:nth-child(n + 6) { display: none; }
+  fun-facts:not(.on) li:nth-child(n + 2) { display: none; }
   li + li { margin-top: 0.5rem; }
 
   /* Script on: every fact shares one grid cell. The hidden list keeps the

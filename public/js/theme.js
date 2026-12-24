@@ -63,6 +63,18 @@
   // The browser Back button can bring back an older copy of a page.
   window.addEventListener("pageshow", apply);
 
+  // The menu: close it with a link, a click outside, or Escape.
+  document.addEventListener("click", function (event) {
+    var menu = document.querySelector("[data-menu][open]");
+    if (menu && (!menu.contains(event.target) || event.target.closest("a"))) menu.open = false;
+  });
+  document.addEventListener("keydown", function (event) {
+    var menu = document.querySelector("[data-menu][open]");
+    if (event.key !== "Escape" || !menu) return;
+    menu.open = false;
+    menu.querySelector("summary").focus();
+  });
+
   // The color changer: a dot, or the sun and moon
   document.addEventListener("change", function (event) {
     var key = event.target.dataset.sets;
