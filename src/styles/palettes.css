@@ -1,7 +1,7 @@
 /* =============================================================
    COLOR PALETTES
-   Source: Figma collection "Palettes (draft)". Mint is the default
-   and lives in global.css.
+   Source: Figma collection "Palettes (draft)". Emerald is the
+   default and lives in global.css.
 
    theme.js sets data-color and data-theme on <html>. Each block
    below also colors one dot in the color changer (data-swatch),
@@ -10,9 +10,9 @@
    Text passes WCAG 2.2 AA (4.5:1). Dots and lines pass 3:1.
 ============================================================= */
 
-/* Rose, day */
-[data-theme="day"][data-color="rose"],
-[data-theme="day"] [data-swatch="rose"] {
+/* Tourmaline, day */
+[data-theme="day"][data-color="tourmaline"],
+[data-theme="day"] [data-swatch="tourmaline"] {
   --color-paper: #FFFCFD;
   --color-mint: #FFE2ED;
   --color-surface: #FFFFFF;
@@ -31,9 +31,9 @@
   --shadow-figure: 0 6px 20px 0 #46192F14;
 }
 
-/* Rose, night */
-[data-theme="night"][data-color="rose"],
-[data-theme="night"] [data-swatch="rose"] {
+/* Tourmaline, night */
+[data-theme="night"][data-color="tourmaline"],
+[data-theme="night"] [data-swatch="tourmaline"] {
   --color-paper: #21141A;
   --color-mint: #361A28;
   --color-surface: #432333;
@@ -48,47 +48,9 @@
   --color-device: #160A10;
 }
 
-/* Cedar, day */
-[data-theme="day"][data-color="cedar"],
-[data-theme="day"] [data-swatch="cedar"] {
-  --color-paper: #FFFCFB;
-  --color-mint: #FFE4DF;
-  --color-surface: #FFFFFF;
-  --color-ink: #432019;
-  --color-ink-2: #724941;
-  --color-muted: #81605A;
-  --color-rule: #E3C4BD;
-  --color-accent: #9A322E;
-  --color-mark: #B33F3E;
-  --color-tag: #AB413C;
-  --color-tag-ink: #FBF2F0;
-  --color-device: #432019;
-  --shadow-card: 0 10px 28px 0 #4320191C;
-  --shadow-card-hover: 0 22px 48px 0 #43201933;
-  --shadow-device: 0 10px 28px 0 #43201924;
-  --shadow-figure: 0 6px 20px 0 #43201914;
-}
-
-/* Cedar, night */
-[data-theme="night"][data-color="cedar"],
-[data-theme="night"] [data-swatch="cedar"] {
-  --color-paper: #221412;
-  --color-mint: #341D1A;
-  --color-surface: #422723;
-  --color-ink: #FEF5F4;
-  --color-ink-2: #F4DFDC;
-  --color-muted: #E5CAC6;
-  --color-rule: #8B635E;
-  --color-accent: #F09A8E;
-  --color-mark: #DF6862;
-  --color-tag: #DF6862;
-  --color-tag-ink: #231412;
-  --color-device: #160B0A;
-}
-
-/* Orange, day */
-[data-theme="day"][data-color="orange"],
-[data-theme="day"] [data-swatch="orange"] {
+/* Carnelian, day */
+[data-theme="day"][data-color="carnelian"],
+[data-theme="day"] [data-swatch="carnelian"] {
   --color-paper: #FCF9F7;
   --color-mint: #FFE6D2;
   --color-surface: #FFFFFF;
@@ -107,9 +69,9 @@
   --shadow-figure: 0 6px 20px 0 #3F240A14;
 }
 
-/* Orange, night */
-[data-theme="night"][data-color="orange"],
-[data-theme="night"] [data-swatch="orange"] {
+/* Carnelian, night */
+[data-theme="night"][data-color="carnelian"],
+[data-theme="night"] [data-swatch="carnelian"] {
   --color-paper: #21150D;
   --color-mint: #331F11;
   --color-surface: #412919;
@@ -124,9 +86,9 @@
   --color-device: #150C06;
 }
 
-/* Ginger, day */
-[data-theme="day"][data-color="ginger"],
-[data-theme="day"] [data-swatch="ginger"] {
+/* Citrine, day */
+[data-theme="day"][data-color="citrine"],
+[data-theme="day"] [data-swatch="citrine"] {
   --color-paper: #FBFAF7;
   --color-mint: #FDEAB2;
   --color-surface: #FFFFFF;
@@ -145,9 +107,9 @@
   --shadow-figure: 0 6px 20px 0 #332B0E14;
 }
 
-/* Ginger, night */
-[data-theme="night"][data-color="ginger"],
-[data-theme="night"] [data-swatch="ginger"] {
+/* Citrine, night */
+[data-theme="night"][data-color="citrine"],
+[data-theme="night"] [data-swatch="citrine"] {
   --color-paper: #1E170B;
   --color-mint: #2E220A;
   --color-surface: #3A2D12;
@@ -162,8 +124,8 @@
   --color-device: #130E05;
 }
 
-/* Mint, day */
-[data-theme="day"] [data-swatch="mint"] {
+/* Emerald, day */
+[data-theme="day"] [data-swatch="emerald"] {
   --color-paper: #F1F5F3;
   --color-mint: #DDF1E7;
   --color-surface: #FFFFFF;
@@ -178,8 +140,8 @@
   --color-device: #0E352F;
 }
 
-/* Mint, night */
-[data-theme="night"] [data-swatch="mint"] {
+/* Emerald, night */
+[data-theme="night"] [data-swatch="emerald"] {
   --color-paper: #0B1C18;
   --color-mint: #0F2A23;
   --color-surface: #17362E;
@@ -194,9 +156,9 @@
   --color-device: #06110E;
 }
 
-/* Rain, day */
-[data-theme="day"][data-color="rain"],
-[data-theme="day"] [data-swatch="rain"] {
+/* Turquoise, day */
+[data-theme="day"][data-color="turquoise"],
+[data-theme="day"] [data-swatch="turquoise"] {
   --color-paper: #F0F5F6;
   --color-mint: #D0F3F7;
   --color-surface: #FFFFFF;
@@ -215,9 +177,9 @@
   --shadow-figure: 0 6px 20px 0 #02323714;
 }
 
-/* Rain, night */
-[data-theme="night"][data-color="rain"],
-[data-theme="night"] [data-swatch="rain"] {
+/* Turquoise, night */
+[data-theme="night"][data-color="turquoise"],
+[data-theme="night"] [data-swatch="turquoise"] {
   --color-paper: #0A1C1D;
   --color-mint: #042A2E;
   --color-surface: #0B363A;
@@ -232,9 +194,9 @@
   --color-device: #041113;
 }
 
-/* Lotus, day */
-[data-theme="day"][data-color="lotus"],
-[data-theme="day"] [data-swatch="lotus"] {
+/* Sapphire, day */
+[data-theme="day"][data-color="sapphire"],
+[data-theme="day"] [data-swatch="sapphire"] {
   --color-paper: #F4F5F8;
   --color-mint: #E6EAFE;
   --color-surface: #FFFFFF;
@@ -253,9 +215,9 @@
   --shadow-figure: 0 6px 20px 0 #22245714;
 }
 
-/* Lotus, night */
-[data-theme="night"][data-color="lotus"],
-[data-theme="night"] [data-swatch="lotus"] {
+/* Sapphire, night */
+[data-theme="night"][data-color="sapphire"],
+[data-theme="night"] [data-swatch="sapphire"] {
   --color-paper: #161723;
   --color-mint: #1F203F;
   --color-surface: #292B4F;
@@ -270,9 +232,9 @@
   --color-device: #0C0D1B;
 }
 
-/* Lilac, day */
-[data-theme="day"][data-color="lilac"],
-[data-theme="day"] [data-swatch="lilac"] {
+/* Amethyst, day */
+[data-theme="day"][data-color="amethyst"],
+[data-theme="day"] [data-swatch="amethyst"] {
   --color-paper: #F6F4F7;
   --color-mint: #F2E5FE;
   --color-surface: #FFFFFF;
@@ -291,9 +253,9 @@
   --shadow-figure: 0 6px 20px 0 #361E4914;
 }
 
-/* Lilac, night */
-[data-theme="night"][data-color="lilac"],
-[data-theme="night"] [data-swatch="lilac"] {
+/* Amethyst, night */
+[data-theme="night"][data-color="amethyst"],
+[data-theme="night"] [data-swatch="amethyst"] {
   --color-paper: #1B1521;
   --color-mint: #2C1C3A;
   --color-surface: #382648;
