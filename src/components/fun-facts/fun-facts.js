@@ -1,6 +1,7 @@
 // Shows one fact at a time, in a new random order on each visit.
-// If this file does not load, the menu shows one fact instead.
-customElements.define(
+// If this file does not load, visitors see a short list instead.
+// A page can hold two copies of the card, so this file can run twice.
+if (!customElements.get("fun-facts")) customElements.define(
   "fun-facts",
   class extends HTMLElement {
     connectedCallback() {

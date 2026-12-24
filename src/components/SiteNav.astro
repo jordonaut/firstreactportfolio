@@ -1,5 +1,6 @@
 ---
-// Figma: "Site nav". One menu for every screen size.
+// Figma: "Site nav". One menu for every screen size. From 768px, the
+// links also sit in the bar beside it.
 // <details> opens and closes it, so it works without JavaScript.
 // theme.js also closes it with Escape, a click outside, or a link.
 // Color changer and fun facts: top of the menu on phones, bottom from 768px.
@@ -23,6 +24,17 @@ const links = [
       <span class="t-small hidden text-muted lg:inline">{site.tagline}</span>
     </a>
 
+    <div class="flex items-center gap-7">
+    <!-- Links in the bar, tablet and desktop -->
+    <ul class="hidden items-center gap-7 md:flex">
+      {links.map(({ href, label }) => (
+        <li><a href={href} class="t-nav text-ink underline-offset-4 hover:underline">{label}</a></li>
+      ))}
+      {site.email && (
+        <li class="-mr-3.5"><a href={`mailto:${site.email}`} class="inline-flex rounded-full border border-rule px-3 py-2 t-nav text-ink hover:border-accent hover:text-accent">Email me</a></li>
+      )}
+    </ul>
+
     <!-- Menu -->
     <details data-menu class="relative">
       <summary class="inline-flex cursor-pointer list-none items-center gap-2 rounded-full border border-rule px-3 py-2 t-nav text-ink hover:border-accent hover:text-accent [&::-webkit-details-marker]:hidden">
@@ -44,10 +56,11 @@ const links = [
           )}
         </ul>
         <div class="max-md:order-first">
-          <ColorChanger class="max-md:border-t-0" />
-          <FunFacts />
+          <ColorChanger inMenu class="max-md:border-t-0" />
+          <FunFacts inMenu />
         </div>
       </div>
     </details>
+    </div>
   </nav>
 </header>

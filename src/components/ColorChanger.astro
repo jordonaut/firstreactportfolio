@@ -1,18 +1,21 @@
 ---
 // Figma: "14.7 · Color changer panel" and "JKG Edits".
-// A row in the site menu: a day/night switch and one dot
+// Used in the site menu and the Latest projects panel: a day/night switch and one dot
 // for each palette, named after gems. Arrow keys move between the choices.
 // Enter or Space picks one.
 // The script is public/js/theme.js. The colors are in
 // src/styles/palettes.css. Hidden when JavaScript is off.
-interface Props { class?: string }
-const { class: className } = Astro.props;
+interface Props { class?: string; inMenu?: boolean }
+const { class: className, inMenu = false } = Astro.props;
+// Each copy needs its own radio names. The browser allows one choice per name.
+const group = inMenu ? "menu" : "site";
+const Label = inMenu ? "p" : "h2"; // no headings above the page title
 
 const colors = ["Ruby", "Amber", "Topaz", "Emerald", "Turquoise", "Sapphire", "Amethyst"];
 ---
 <div data-color-changer class:list={["needs-js border-t border-rule py-3", className]}>
   <div class="flex items-center justify-between">
-    <p class="t-label text-muted">Color changer</p>
+    <Label class="t-label text-muted">Color changer</Label>
     <!-- theme.js fills in the name. Screen readers get it from the dots. -->
     <p data-color-name data-swatch="emerald" class="flex items-center gap-1 t-label text-ink" aria-hidden="true">
       <span>emerald</span><span class="dot dot--on"></span>
@@ -20,15 +23,15 @@ const colors = ["Ruby", "Amber", "Topaz", "Emerald", "Turquoise", "Sapphire", "A
   </div>
   <p class="mt-1 t-small text-ink">Try out the site in a different color.</p>
 
-  <div class="mt-2.5 flex flex-wrap items-center justify-between gap-y-2">
+  <div class:list={["mt-2.5 flex flex-wrap items-center justify-between gap-y-2", !inMenu && "md:max-lg:justify-start md:max-lg:gap-x-[18px]"]}>
     <fieldset class="switch">
       <legend class="sr-only">Day or night. Arrow keys move, Enter chooses.</legend>
       <label>
-        <input type="radio" name="site-theme" value="day" data-sets="theme" aria-label="Day" autocomplete="off" />
+        <input type="radio" name={`${group}-theme`} value="day" data-sets="theme" aria-label="Day" autocomplete="off" />
         <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1.2v1.2M8 13.6v1.2M1.2 8h1.2M13.6 8h1.2M3.2 3.2l.85.85M11.95 11.95l.85.85M3.2 12.8l.85-.85M11.95 4.05l.85-.85M10.8 8a2.8 2.8 0 1 1-5.6 0 2.8 2.8 0 0 1 5.6 0Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
       </label>
       <label>
-        <input type="radio" name="site-theme" value="night" data-sets="theme" aria-label="Night" autocomplete="off" />
+        <input type="radio" name={`${group}-theme`} value="night" data-sets="theme" aria-label="Night" autocomplete="off" />
         <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M13.5 9.6C12.5171 9.86245 11.4826 9.86178 10.5001 9.59807C9.51758 9.33436 8.62172 8.81688 7.9024 8.09756C7.18309 7.37825 6.66561 6.48239 6.4019 5.4999C6.13819 4.5174 6.13752 3.48283 6.39997 2.5C5.41591 2.76277 4.51841 3.28005 3.79773 3.9998C3.07706 4.71955 2.55863 5.61639 2.29459 6.6001C2.03055 7.58382 2.03022 8.61972 2.29362 9.6036C2.55703 10.5875 3.07488 11.4847 3.79509 12.2049C4.51531 12.9251 5.41248 13.4429 6.39636 13.7063C7.38025 13.9698 8.41615 13.9694 9.39987 13.7054C10.3836 13.4413 11.2804 12.9229 12.0002 12.2022C12.7199 11.4816 13.2372 10.5841 13.5 9.6Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
       </label>
     </fieldset>
@@ -37,7 +40,7 @@ const colors = ["Ruby", "Amber", "Topaz", "Emerald", "Turquoise", "Sapphire", "A
       <legend class="sr-only">Site color. Arrow keys move, Enter chooses.</legend>
       {colors.map((name) => (
         <label data-swatch={name.toLowerCase()} class="choice">
-          <input type="radio" name="site-color" value={name.toLowerCase()} data-sets="color" aria-label={name} autocomplete="off" />
+          <input type="radio" name={`${group}-color`} value={name.toLowerCase()} data-sets="color" aria-label={name} autocomplete="off" />
           <span class="dot"></span>
         </label>
       ))}
