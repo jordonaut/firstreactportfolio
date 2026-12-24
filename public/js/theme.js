@@ -26,7 +26,7 @@
     } catch (e) {}
   }
 
-  // Show the current choice in the color changer, if this page has one.
+  // Show the current choice in every color changer on the page.
   function sync() {
     document.querySelectorAll("[data-color-changer] input").forEach(function (input) {
       input.checked = input.value === root.dataset[input.dataset.sets];
@@ -36,10 +36,10 @@
 
   // The name and dot at the top right of the color changer.
   function showName(color) {
-    var label = document.querySelector("[data-color-name]");
-    if (!label) return;
-    label.dataset.swatch = color;
-    label.firstElementChild.textContent = color;
+    document.querySelectorAll("[data-color-name]").forEach(function (label) {
+      label.dataset.swatch = color;
+      label.firstElementChild.textContent = color;
+    });
   }
 
   function set(key, value) {
