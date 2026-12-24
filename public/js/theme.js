@@ -9,7 +9,7 @@
   var device = window.matchMedia("(prefers-color-scheme: dark)");
   var THEMES = ["day", "night"];
   // Each color needs its blocks in src/styles/palettes.css.
-  var COLORS = ["emerald", "tourmaline", "carnelian", "citrine", "turquoise", "sapphire", "amethyst"];
+  var COLORS = ["emerald", "ruby", "amber", "topaz", "turquoise", "sapphire", "amethyst"];
 
   function saved(key, allowed) {
     try {

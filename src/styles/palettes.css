@@ -10,9 +10,9 @@
    Text passes WCAG 2.2 AA (4.5:1). Dots and lines pass 3:1.
 ============================================================= */
 
-/* Tourmaline, day */
-[data-theme="day"][data-color="tourmaline"],
-[data-theme="day"] [data-swatch="tourmaline"] {
+/* Ruby, day */
+[data-theme="day"][data-color="ruby"],
+[data-theme="day"] [data-swatch="ruby"] {
   --color-paper: #FFFCFD;
   --color-mint: #FFE2ED;
   --color-surface: #FFFFFF;
@@ -31,9 +31,9 @@
   --shadow-figure: 0 6px 20px 0 #46192F14;
 }
 
-/* Tourmaline, night */
-[data-theme="night"][data-color="tourmaline"],
-[data-theme="night"] [data-swatch="tourmaline"] {
+/* Ruby, night */
+[data-theme="night"][data-color="ruby"],
+[data-theme="night"] [data-swatch="ruby"] {
   --color-paper: #21141A;
   --color-mint: #361A28;
   --color-surface: #432333;
@@ -48,9 +48,9 @@
   --color-device: #160A10;
 }
 
-/* Carnelian, day */
-[data-theme="day"][data-color="carnelian"],
-[data-theme="day"] [data-swatch="carnelian"] {
+/* Amber, day */
+[data-theme="day"][data-color="amber"],
+[data-theme="day"] [data-swatch="amber"] {
   --color-paper: #FCF9F7;
   --color-mint: #FFE6D2;
   --color-surface: #FFFFFF;
@@ -69,9 +69,9 @@
   --shadow-figure: 0 6px 20px 0 #3F240A14;
 }
 
-/* Carnelian, night */
-[data-theme="night"][data-color="carnelian"],
-[data-theme="night"] [data-swatch="carnelian"] {
+/* Amber, night */
+[data-theme="night"][data-color="amber"],
+[data-theme="night"] [data-swatch="amber"] {
   --color-paper: #21150D;
   --color-mint: #331F11;
   --color-surface: #412919;
@@ -86,9 +86,9 @@
   --color-device: #150C06;
 }
 
-/* Citrine, day */
-[data-theme="day"][data-color="citrine"],
-[data-theme="day"] [data-swatch="citrine"] {
+/* Topaz, day */
+[data-theme="day"][data-color="topaz"],
+[data-theme="day"] [data-swatch="topaz"] {
   --color-paper: #FBFAF7;
   --color-mint: #FDEAB2;
   --color-surface: #FFFFFF;
@@ -107,9 +107,9 @@
   --shadow-figure: 0 6px 20px 0 #332B0E14;
 }
 
-/* Citrine, night */
-[data-theme="night"][data-color="citrine"],
-[data-theme="night"] [data-swatch="citrine"] {
+/* Topaz, night */
+[data-theme="night"][data-color="topaz"],
+[data-theme="night"] [data-swatch="topaz"] {
   --color-paper: #1E170B;
   --color-mint: #2E220A;
   --color-surface: #3A2D12;
