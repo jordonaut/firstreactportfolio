@@ -1,27 +1,28 @@
 ---
 // Figma: "14.7 · Color changer panel" and "JKG Edits".
 // A row in the Latest projects panel: a day/night switch and one dot
-// for each palette. Native radio buttons, so arrow keys work.
+// for each palette, named after gems. Arrow keys move between the choices.
+// Enter or Space picks one.
 // The script is public/js/theme.js. The colors are in
 // src/styles/palettes.css. Hidden when JavaScript is off.
 interface Props { class?: string }
 const { class: className } = Astro.props;
 
-const colors = ["Rose", "Cedar", "Orange", "Ginger", "Mint", "Rain", "Lotus", "Lilac"];
+const colors = ["Tourmaline", "Carnelian", "Citrine", "Emerald", "Turquoise", "Sapphire", "Amethyst"];
 ---
 <div data-color-changer class:list={["needs-js border-t border-rule py-3", className]}>
   <div class="flex items-center justify-between">
     <h2 class="t-label text-muted">Color changer</h2>
     <!-- theme.js fills in the name. Screen readers get it from the dots. -->
-    <p data-color-name data-swatch="mint" class="flex items-center gap-1 t-label text-ink" aria-hidden="true">
-      <span>mint</span><span class="dot dot--on"></span>
+    <p data-color-name data-swatch="emerald" class="flex items-center gap-1 t-label text-ink" aria-hidden="true">
+      <span>emerald</span><span class="dot dot--on"></span>
     </p>
   </div>
   <p class="mt-1 t-small text-ink">Try out the site in a different color.</p>
 
   <div class="mt-2.5 flex flex-wrap items-center justify-between gap-y-2 md:max-lg:justify-start md:max-lg:gap-x-[18px]">
     <fieldset class="switch">
-      <legend class="sr-only">Day or night</legend>
+      <legend class="sr-only">Day or night. Arrow keys move, Enter chooses.</legend>
       <label>
         <input type="radio" name="site-theme" value="day" data-sets="theme" aria-label="Day" autocomplete="off" />
         <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1.2v1.2M8 13.6v1.2M1.2 8h1.2M13.6 8h1.2M3.2 3.2l.85.85M11.95 11.95l.85.85M3.2 12.8l.85-.85M11.95 4.05l.85-.85M10.8 8a2.8 2.8 0 1 1-5.6 0 2.8 2.8 0 0 1 5.6 0Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
@@ -33,7 +34,7 @@ const colors = ["Rose", "Cedar", "Orange", "Ginger", "Mint", "Rain", "Lotus", "L
     </fieldset>
 
     <fieldset class="flex">
-      <legend class="sr-only">Site color</legend>
+      <legend class="sr-only">Site color. Arrow keys move, Enter chooses.</legend>
       {colors.map((name) => (
         <label data-swatch={name.toLowerCase()} class="choice">
           <input type="radio" name="site-color" value={name.toLowerCase()} data-sets="color" aria-label={name} autocomplete="off" />
