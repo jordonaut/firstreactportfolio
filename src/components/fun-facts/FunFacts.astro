@@ -1,0 +1,55 @@
+---
+// Self-contained module. To use it: <FunFacts />
+// - fun-facts.md  the fact sheet; edit this to change the facts
+// - fun-facts.js  the button and the random order
+// - this file     the layout and styles
+//
+// Without JavaScript, visitors see a list of five facts at most.
+// The five are picked at random each time the site is built.
+import sheet from "./fun-facts.md?raw";
+import script from "./fun-facts.js?url&no-inline";
+
+const facts = sheet
+  .split("\n")
+  .filter((line) => line.startsWith("- "))
+  .map((line) => line.slice(2).trim())
+  .filter(Boolean)
+  .map((fact) => ({ fact, sort: Math.random() }))
+  .sort((a, b) => a.sort - b.sort)
+  .map(({ fact }) => fact);
+
+if (facts.length === 0) {
+  throw new Error("fun-facts.md has no facts. Start each fact with a dash and a space.");
+}
+---
+<script is:inline src={script}></script>
+<fun-facts class="border-t border-rule py-3">
+  <div class="flex items-center justify-between">
+    <h2 class="t-label text-muted">Fun facts</h2>
+    <button type="button" aria-label="Next fact" title="Next fact" class="-m-2.5 cursor-pointer rounded-full p-2.5 text-ink hover:text-accent">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M4 11a8 8 0 0 1 13.7-4.7L20 8.5M20 4v4.5h-4.5M20 13a8 8 0 0 1-13.7 4.7L4 15.5M4 20v-4.5h4.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </button>
+  </div>
+  <div class="facts t-small mt-1 text-ink">
+    <ul>{facts.map((fact) => <li>{fact}</li>)}</ul>
+    <p class="fact"></p>
+  </div>
+</fun-facts>
+
+<style>
+  fun-facts { display: block; }
+
+  /* No script: a short list, no button. */
+  fun-facts:not(.on) button,
+  fun-facts:not(.on) .fact,
+  fun-facts:not(.on) li:nth-child(n + 6) { display: none; }
+  li + li { margin-top: 0.5rem; }
+
+  /* Script on: every fact shares one grid cell. The hidden list keeps the
+     card as tall as the longest fact, so the card does not jump. */
+  .on .facts, .on ul { display: grid; }
+  .on .facts > *, .on li { grid-area: 1 / 1; margin: 0; }
+  .on ul { visibility: hidden; }
+</style>

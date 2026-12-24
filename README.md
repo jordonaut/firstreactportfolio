@@ -43,9 +43,10 @@ The Writing and RSS links stay hidden on the built site until one post has `draf
 ## Astro in one minute
 
 - An `.astro` file has two parts. Code between the `---` fences runs once, at build time. Below the fences is HTML with `{expressions}`.
-- HTML and CSS are the base. Every page must work with JavaScript off. The only scripts are `public/js/theme.js` (day/night switch) and `public/js/fun-facts.js` (homepage card). There is no React and no `client:*`.
+- HTML and CSS are the base. Every page must work with JavaScript off. The only scripts are `public/js/theme.js` (day/night switch) and `src/components/fun-facts/fun-facts.js` (homepage card). There is no React and no `client:*`.
 - The built pages carry a `script-src 'self'` rule, so the browser blocks inline scripts and scripts from other sites.
+- To change the fun facts, edit `src/components/fun-facts/fun-facts.md`. Each line that starts with a dash is one fact.
 
 ## Deploy
 
-`.github/workflows/deploy.yml` builds and publishes on every push to `main`. Before the first deploy, change the repo's Settings > Pages > Source to **GitHub Actions**. The current site uses the `gh-pages` branch, so this is a one-time switch at merge time.
+`.github/workflows/deploy.yml` builds and publishes on every push to `main`.
