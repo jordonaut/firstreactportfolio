@@ -4,8 +4,8 @@
 // - fun-facts.js  the button and the random order
 // - this file     the layout and styles
 //
-// Without JavaScript, visitors see a list of five facts at most, or one
-// in the menu. They are picked at random each time the site is built.
+// Without JavaScript, visitors see a list of five facts at most. In the
+// menu they see three, or one on phones, so the links stay close. They are picked at random each time the site is built.
 import sheet from "./fun-facts.md?raw";
 import script from "./fun-facts.js?url&no-inline";
 
@@ -49,7 +49,11 @@ if (facts.length === 0) {
   fun-facts:not(.on) button,
   fun-facts:not(.on) .fact,
   fun-facts:not(.on) li:nth-child(n + 6),
-  .in-menu:not(.on) li:nth-child(n + 2) { display: none; }
+  .in-menu:not(.on) li:nth-child(n + 4) { display: none; }
+  @media (width < 48rem) {
+    .in-menu:not(.on) li:nth-child(n + 2) { display: none; }
+  }
+  .in-menu:not(.on) { border-top-width: 0; } /* first in the menu, so no line above */
   li + li { margin-top: 0.5rem; }
 
   /* Script on: every fact shares one grid cell. The hidden list keeps the
