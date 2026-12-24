@@ -121,10 +121,6 @@
 /* Parts that need JavaScript stay hidden until theme.js adds "js". */
 html:not(.js) .needs-js { display: none; }
 
-/* Theme switch: show the label for the theme you go to. */
-.go-night, [data-theme="night"] .go-day { display: inline-flex; }
-.go-day, [data-theme="night"] .go-night { display: none; }
-
 
 /* =============================================================
    3. TAILWIND THEME

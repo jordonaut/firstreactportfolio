@@ -63,12 +63,6 @@
   // The browser Back button can bring back an older copy of a page.
   window.addEventListener("pageshow", apply);
 
-  // The switch in the top menu
-  document.addEventListener("click", function (event) {
-    if (!event.target.closest("[data-theme-toggle]")) return;
-    set("theme", root.dataset.theme === "night" ? "day" : "night");
-  });
-
   // The color changer: a dot, or the sun and moon
   document.addEventListener("change", function (event) {
     var key = event.target.dataset.sets;
