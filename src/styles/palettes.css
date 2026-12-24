@@ -1,0 +1,309 @@
+/* =============================================================
+   COLOR PALETTES
+   Source: Figma collection "Palettes (draft)". Mint is the default
+   and lives in global.css.
+
+   theme.js sets data-color and data-theme on <html>. Each block
+   below also colors one dot in the color changer (data-swatch),
+   so a dot always shows its own palette.
+
+   Text passes WCAG 2.2 AA (4.5:1). Dots and lines pass 3:1.
+============================================================= */
+
+/* Rose, day */
+[data-theme="day"][data-color="rose"],
+[data-theme="day"] [data-swatch="rose"] {
+  --color-paper: #FFFCFD;
+  --color-mint: #FFE2ED;
+  --color-surface: #FFFFFF;
+  --color-ink: #46192F;
+  --color-ink-2: #76425A;
+  --color-muted: #865C6E;
+  --color-rule: #E6C0CF;
+  --color-accent: #AF1863;
+  --color-mark: #E72B8B;
+  --color-tag: #C12E71;
+  --color-tag-ink: #FBF1F5;
+  --color-device: #46192F;
+  --shadow-card: 0 10px 28px 0 #46192F1C;
+  --shadow-card-hover: 0 22px 48px 0 #46192F33;
+  --shadow-device: 0 10px 28px 0 #46192F24;
+  --shadow-figure: 0 6px 20px 0 #46192F14;
+}
+
+/* Rose, night */
+[data-theme="night"][data-color="rose"],
+[data-theme="night"] [data-swatch="rose"] {
+  --color-paper: #21141A;
+  --color-mint: #361A28;
+  --color-surface: #432333;
+  --color-ink: #FEF4F8;
+  --color-ink-2: #F5DDE7;
+  --color-muted: #E7C7D5;
+  --color-rule: #8D5E74;
+  --color-accent: #FF69B4;
+  --color-mark: #F057A1;
+  --color-tag: #F057A1;
+  --color-tag-ink: #23121A;
+  --color-device: #160A10;
+}
+
+/* Cedar, day */
+[data-theme="day"][data-color="cedar"],
+[data-theme="day"] [data-swatch="cedar"] {
+  --color-paper: #FFFCFB;
+  --color-mint: #FFE4DF;
+  --color-surface: #FFFFFF;
+  --color-ink: #432019;
+  --color-ink-2: #724941;
+  --color-muted: #81605A;
+  --color-rule: #E3C4BD;
+  --color-accent: #9A322E;
+  --color-mark: #B33F3E;
+  --color-tag: #AB413C;
+  --color-tag-ink: #FBF2F0;
+  --color-device: #432019;
+  --shadow-card: 0 10px 28px 0 #4320191C;
+  --shadow-card-hover: 0 22px 48px 0 #43201933;
+  --shadow-device: 0 10px 28px 0 #43201924;
+  --shadow-figure: 0 6px 20px 0 #43201914;
+}
+
+/* Cedar, night */
+[data-theme="night"][data-color="cedar"],
+[data-theme="night"] [data-swatch="cedar"] {
+  --color-paper: #221412;
+  --color-mint: #341D1A;
+  --color-surface: #422723;
+  --color-ink: #FEF5F4;
+  --color-ink-2: #F4DFDC;
+  --color-muted: #E5CAC6;
+  --color-rule: #8B635E;
+  --color-accent: #F09A8E;
+  --color-mark: #DF6862;
+  --color-tag: #DF6862;
+  --color-tag-ink: #231412;
+  --color-device: #160B0A;
+}
+
+/* Orange, day */
+[data-theme="day"][data-color="orange"],
+[data-theme="day"] [data-swatch="orange"] {
+  --color-paper: #FCF9F7;
+  --color-mint: #FFE6D2;
+  --color-surface: #FFFFFF;
+  --color-ink: #3F240A;
+  --color-ink-2: #6D4E33;
+  --color-muted: #7C6450;
+  --color-rule: #E7C5A8;
+  --color-accent: #A63D02;
+  --color-mark: #E65909;
+  --color-tag: #B84608;
+  --color-tag-ink: #FBF2EB;
+  --color-device: #3F240A;
+  --shadow-card: 0 10px 28px 0 #3F240A1C;
+  --shadow-card-hover: 0 22px 48px 0 #3F240A33;
+  --shadow-device: 0 10px 28px 0 #3F240A24;
+  --shadow-figure: 0 6px 20px 0 #3F240A14;
+}
+
+/* Orange, night */
+[data-theme="night"][data-color="orange"],
+[data-theme="night"] [data-swatch="orange"] {
+  --color-paper: #21150D;
+  --color-mint: #331F11;
+  --color-surface: #412919;
+  --color-ink: #FEF6F0;
+  --color-ink-2: #F2E1D6;
+  --color-muted: #E3CCBD;
+  --color-rule: #886650;
+  --color-accent: #FF8A52;
+  --color-mark: #FF7132;
+  --color-tag: #FF7132;
+  --color-tag-ink: #22150C;
+  --color-device: #150C06;
+}
+
+/* Ginger, day */
+[data-theme="day"][data-color="ginger"],
+[data-theme="day"] [data-swatch="ginger"] {
+  --color-paper: #FBFAF7;
+  --color-mint: #FDEAB2;
+  --color-surface: #FFFFFF;
+  --color-ink: #332B0E;
+  --color-ink-2: #5F5536;
+  --color-muted: #706851;
+  --color-rule: #E0CB8A;
+  --color-accent: #745501;
+  --color-mark: #AD8106;
+  --color-tag: #846313;
+  --color-tag-ink: #F9F4E5;
+  --color-device: #332B0E;
+  --shadow-card: 0 10px 28px 0 #332B0E1C;
+  --shadow-card-hover: 0 22px 48px 0 #332B0E33;
+  --shadow-device: 0 10px 28px 0 #332B0E24;
+  --shadow-figure: 0 6px 20px 0 #332B0E14;
+}
+
+/* Ginger, night */
+[data-theme="night"][data-color="ginger"],
+[data-theme="night"] [data-swatch="ginger"] {
+  --color-paper: #1E170B;
+  --color-mint: #2E220A;
+  --color-surface: #3A2D12;
+  --color-ink: #FBF7EF;
+  --color-ink-2: #EDE4D2;
+  --color-muted: #DCD0B8;
+  --color-rule: #7F6C47;
+  --color-accent: #FBEA67;
+  --color-mark: #E2B926;
+  --color-tag: #E2B926;
+  --color-tag-ink: #1E1709;
+  --color-device: #130E05;
+}
+
+/* Mint, day */
+[data-theme="day"] [data-swatch="mint"] {
+  --color-paper: #F1F5F3;
+  --color-mint: #DDF1E7;
+  --color-surface: #FFFFFF;
+  --color-ink: #0E352F;
+  --color-ink-2: #355F54;
+  --color-muted: #547068;
+  --color-rule: #BBD4CB;
+  --color-accent: #006B3D;
+  --color-mark: #0FA05C;
+  --color-tag: #007A45;
+  --color-tag-ink: #F1F5F3;
+  --color-device: #0E352F;
+}
+
+/* Mint, night */
+[data-theme="night"] [data-swatch="mint"] {
+  --color-paper: #0B1C18;
+  --color-mint: #0F2A23;
+  --color-surface: #17362E;
+  --color-ink: #F1FAF5;
+  --color-ink-2: #D8E9E1;
+  --color-muted: #C0D8CE;
+  --color-rule: #4D7A6A;
+  --color-accent: #21F3A4;
+  --color-mark: #1FC585;
+  --color-tag: #1FC585;
+  --color-tag-ink: #0E352F;
+  --color-device: #06110E;
+}
+
+/* Rain, day */
+[data-theme="day"][data-color="rain"],
+[data-theme="day"] [data-swatch="rain"] {
+  --color-paper: #F0F5F6;
+  --color-mint: #D0F3F7;
+  --color-surface: #FFFFFF;
+  --color-ink: #023237;
+  --color-ink-2: #2E5E63;
+  --color-muted: #4D6F73;
+  --color-rule: #AED5D9;
+  --color-accent: #02646D;
+  --color-mark: #009298;
+  --color-tag: #05747D;
+  --color-tag-ink: #EDF6F7;
+  --color-device: #023237;
+  --shadow-card: 0 10px 28px 0 #0232371C;
+  --shadow-card-hover: 0 22px 48px 0 #02323733;
+  --shadow-device: 0 10px 28px 0 #02323724;
+  --shadow-figure: 0 6px 20px 0 #02323714;
+}
+
+/* Rain, night */
+[data-theme="night"][data-color="rain"],
+[data-theme="night"] [data-swatch="rain"] {
+  --color-paper: #0A1C1D;
+  --color-mint: #042A2E;
+  --color-surface: #0B363A;
+  --color-ink: #EFFAFB;
+  --color-ink-2: #D2EAED;
+  --color-muted: #B8D8DC;
+  --color-rule: #43797F;
+  --color-accent: #40E0D0;
+  --color-mark: #16BBBC;
+  --color-tag: #16BBBC;
+  --color-tag-ink: #071C1E;
+  --color-device: #041113;
+}
+
+/* Lotus, day */
+[data-theme="day"][data-color="lotus"],
+[data-theme="day"] [data-swatch="lotus"] {
+  --color-paper: #F4F5F8;
+  --color-mint: #E6EAFE;
+  --color-surface: #FFFFFF;
+  --color-ink: #222457;
+  --color-ink-2: #4A4F89;
+  --color-muted: #606593;
+  --color-rule: #C6CAE6;
+  --color-accent: #413DD2;
+  --color-mark: #676CF4;
+  --color-tag: #4C4EE4;
+  --color-tag-ink: #F2F4FB;
+  --color-device: #222457;
+  --shadow-card: 0 10px 28px 0 #2224571C;
+  --shadow-card-hover: 0 22px 48px 0 #22245733;
+  --shadow-device: 0 10px 28px 0 #22245724;
+  --shadow-figure: 0 6px 20px 0 #22245714;
+}
+
+/* Lotus, night */
+[data-theme="night"][data-color="lotus"],
+[data-theme="night"] [data-swatch="lotus"] {
+  --color-paper: #161723;
+  --color-mint: #1F203F;
+  --color-surface: #292B4F;
+  --color-ink: #F6F7FE;
+  --color-ink-2: #DFE3FC;
+  --color-muted: #CACEF1;
+  --color-rule: #65699D;
+  --color-accent: #A0A0FF;
+  --color-mark: #7A7CFE;
+  --color-tag: #7A7CFE;
+  --color-tag-ink: #15162A;
+  --color-device: #0C0D1B;
+}
+
+/* Lilac, day */
+[data-theme="day"][data-color="lilac"],
+[data-theme="day"] [data-swatch="lilac"] {
+  --color-paper: #F6F4F7;
+  --color-mint: #F2E5FE;
+  --color-surface: #FFFFFF;
+  --color-ink: #361E49;
+  --color-ink-2: #624879;
+  --color-muted: #746086;
+  --color-rule: #D4C5E4;
+  --color-accent: #7231B0;
+  --color-mark: #9C59E9;
+  --color-tag: #8042C0;
+  --color-tag-ink: #F6F2FB;
+  --color-device: #361E49;
+  --shadow-card: 0 10px 28px 0 #361E491C;
+  --shadow-card-hover: 0 22px 48px 0 #361E4933;
+  --shadow-device: 0 10px 28px 0 #361E4924;
+  --shadow-figure: 0 6px 20px 0 #361E4914;
+}
+
+/* Lilac, night */
+[data-theme="night"][data-color="lilac"],
+[data-theme="night"] [data-swatch="lilac"] {
+  --color-paper: #1B1521;
+  --color-mint: #2C1C3A;
+  --color-surface: #382648;
+  --color-ink: #FAF5FE;
+  --color-ink-2: #EBDFF7;
+  --color-muted: #DAC9EA;
+  --color-rule: #7C6293;
+  --color-accent: #C5A3FF;
+  --color-mark: #AF7CF8;
+  --color-tag: #AF7CF8;
+  --color-tag-ink: #1D1326;
+  --color-device: #120B18;
+}
