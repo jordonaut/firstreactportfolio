@@ -124,11 +124,6 @@ html:not(.js) .needs-js { display: none; }
 .go-night, [data-theme="night"] .go-day { display: inline-flex; }
 .go-day, [data-theme="night"] .go-night { display: none; }
 
-/* Fun facts: a list without JavaScript, one fact at a time with it. */
-.facts li + li { margin-top: 0.5rem; }
-.js .facts, .js .facts ul { display: grid; }
-.js .facts > *, .js .facts li { grid-area: 1 / 1; margin: 0; }
-.js .facts ul { visibility: hidden; }
 
 /* =============================================================
    3. TAILWIND THEME
