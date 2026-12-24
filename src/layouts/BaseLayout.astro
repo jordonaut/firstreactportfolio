@@ -25,6 +25,8 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <script is:inline src="/js/theme.js"></script>
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="canonical" href={canonical} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
