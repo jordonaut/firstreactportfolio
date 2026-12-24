@@ -1,0 +1,75 @@
+---
+// Figma: "14.7 · Color changer panel" and "JKG Edits".
+// A row in the Latest projects panel: a day/night switch and one dot
+// for each palette. Native radio buttons, so arrow keys work.
+// The script is public/js/theme.js. The colors are in
+// src/styles/palettes.css. Hidden when JavaScript is off.
+interface Props { class?: string }
+const { class: className } = Astro.props;
+
+const colors = ["Rose", "Cedar", "Orange", "Ginger", "Mint", "Rain", "Lotus", "Lilac"];
+---
+<div data-color-changer class:list={["needs-js border-t border-rule py-3", className]}>
+  <div class="flex items-center justify-between">
+    <h2 class="t-label text-muted">Color changer</h2>
+    <!-- theme.js fills in the name. Screen readers get it from the dots. -->
+    <p data-color-name data-swatch="mint" class="flex items-center gap-1 t-label text-ink" aria-hidden="true">
+      <span>mint</span><span class="dot dot--on"></span>
+    </p>
+  </div>
+  <p class="mt-1 t-small text-ink">Try out the site in a different color.</p>
+
+  <div class="mt-2.5 flex flex-wrap items-center justify-between gap-y-2 md:max-lg:justify-start md:max-lg:gap-x-[18px]">
+    <fieldset class="switch">
+      <legend class="sr-only">Day or night</legend>
+      <label>
+        <input type="radio" name="site-theme" value="day" data-sets="theme" aria-label="Day" autocomplete="off" />
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1.2v1.2M8 13.6v1.2M1.2 8h1.2M13.6 8h1.2M3.2 3.2l.85.85M11.95 11.95l.85.85M3.2 12.8l.85-.85M11.95 4.05l.85-.85M10.8 8a2.8 2.8 0 1 1-5.6 0 2.8 2.8 0 0 1 5.6 0Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+      </label>
+      <label>
+        <input type="radio" name="site-theme" value="night" data-sets="theme" aria-label="Night" autocomplete="off" />
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M13.5 9.6C12.5171 9.86245 11.4826 9.86178 10.5001 9.59807C9.51758 9.33436 8.62172 8.81688 7.9024 8.09756C7.18309 7.37825 6.66561 6.48239 6.4019 5.4999C6.13819 4.5174 6.13752 3.48283 6.39997 2.5C5.41591 2.76277 4.51841 3.28005 3.79773 3.9998C3.07706 4.71955 2.55863 5.61639 2.29459 6.6001C2.03055 7.58382 2.03022 8.61972 2.29362 9.6036C2.55703 10.5875 3.07488 11.4847 3.79509 12.2049C4.51531 12.9251 5.41248 13.4429 6.39636 13.7063C7.38025 13.9698 8.41615 13.9694 9.39987 13.7054C10.3836 13.4413 11.2804 12.9229 12.0002 12.2022C12.7199 11.4816 13.2372 10.5841 13.5 9.6Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+      </label>
+    </fieldset>
+
+    <fieldset class="flex">
+      <legend class="sr-only">Site color</legend>
+      {colors.map((name) => (
+        <label data-swatch={name.toLowerCase()} class="choice">
+          <input type="radio" name="site-color" value={name.toLowerCase()} data-sets="color" aria-label={name} autocomplete="off" />
+          <span class="dot"></span>
+        </label>
+      ))}
+    </fieldset>
+  </div>
+</div>
+
+<style>
+  /* The real radio button covers its picture and stays invisible. */
+  label { position: relative; display: grid; place-items: center; cursor: pointer; }
+  input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+
+  /* Sun and moon */
+  .switch { display: flex; width: 64px; height: 28px; border-radius: 14px; box-shadow: inset 0 0 0 1px var(--color-rule); color: var(--color-ink); }
+  .switch label { width: 32px; height: 28px; }
+  .switch svg { position: relative; pointer-events: none; }
+  .switch label::before { content: ""; position: absolute; width: 22px; height: 22px; border-radius: 50%; }
+  .switch label:first-of-type { padding-right: 4px; }
+  .switch label:first-of-type::before { left: 3px; }
+  .switch label:last-of-type { padding-left: 4px; }
+  .switch label:last-of-type::before { right: 3px; }
+  .switch label:has(:checked)::before { background: var(--color-mint); border: 1px solid var(--color-ink); }
+  .switch label:has(:focus-visible)::before { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+
+  /* Dots. Colors come from the data-swatch palette. */
+  .choice { width: 28px; height: 28px; border-radius: 50%; }
+  .dot { width: 14px; height: 14px; border-radius: 50%; background: var(--color-mint); border: 1px solid var(--color-mark); transition: transform 0.15s ease-out; pointer-events: none; forced-color-adjust: none; }
+  .choice:hover .dot { transform: scale(1.28); }
+  .choice:has(:checked) .dot { transform: none; box-shadow: 0 0 0 2.5px var(--color-surface), 0 0 0 4px var(--color-ink); }
+  .choice:has(:focus-visible) { outline: 2px solid var(--color-accent); outline-offset: -1px; }
+
+  /* The chosen color: a solid dot */
+  .dot--on, .choice:has(:checked) .dot { background: var(--color-mark); border-color: var(--color-accent); }
+  :global([data-theme="night"]) .dot--on,
+  :global([data-theme="night"]) .choice:has(:checked) .dot { background: var(--color-accent); border-color: var(--color-mark); }
+</style>

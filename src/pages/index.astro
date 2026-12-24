@@ -8,6 +8,7 @@ import Panel from "../components/Panel.astro";
 import Tag from "../components/Tag.astro";
 import ArrowLink from "../components/ArrowLink.astro";
 import FunFacts from "../components/fun-facts/FunFacts.astro";
+import ColorChanger from "../components/ColorChanger.astro";
 import CaseCard from "../components/CaseCard.astro";
 import SectionHeading from "../components/SectionHeading.astro";
 import { getPosts, getProjects } from "../lib/content";
@@ -59,8 +60,9 @@ const method = [
       <!-- Now panel. On phones it follows the intro, per the design review. -->
       <Panel title="Latest projects" href="/blog/" linkLabel={hasPosts ? "Explore the blog" : undefined} class="lg:w-[340px] lg:shrink-0 lg:self-start">
         <div class="md:max-lg:grid md:max-lg:grid-cols-2 md:max-lg:gap-x-6">
-          <MetaItem label="This site" value="Rebuilt in Astro with HTML, CSS, and a little JavaScript, to add a bit of whimsy, but you can peruse the site without it." rule="top" />
+          <MetaItem label="This site" value="Rebuilt in Astro with HTML, CSS, and a dash of JavaScript to add a bit of whimsy, but you can peruse the site without it." rule="top" />
           <FunFacts />
+          <ColorChanger class="md:max-lg:col-span-2" />
         </div>
         {hasPosts && <MetaItem label="Writing" value="Queer data stories" rule="top" />}
       </Panel>
