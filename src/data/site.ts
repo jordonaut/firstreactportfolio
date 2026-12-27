@@ -5,7 +5,7 @@ export const site = {
   tagline: "Product designer in Seattle",
   email: "jordan@smaragdine.net", // e.g. "hello@jordankgreen.com"
   linkedin: "https://www.linkedin.com/in/jordonaut", // full URL
-  github: "https://github.com/jordonaut",
+  github: "", // hidden for now; restore with "https://github.com/jordonaut"
   resume: "", // path to a PDF in /public, e.g. "/jordan-k-green-resume.pdf"
 };
 
