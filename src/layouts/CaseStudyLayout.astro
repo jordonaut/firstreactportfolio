@@ -54,6 +54,7 @@ const facts = [
             <DeviceMockup device={d.hero.device} image={d.hero.image} alt={d.hero.alt} position={d.hero.position} scale={0.78} eager class="md:hidden" />
           </div>
         )}
+        {d.hero.image && d.hero.caption && <p class="t-case-caption text-center text-muted">{d.hero.caption}</p>}
       </div>
     </header>
 
