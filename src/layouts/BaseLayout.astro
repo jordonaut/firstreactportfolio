@@ -11,7 +11,7 @@ interface Props {
   previewAlt?: string;
 }
 const { title, description = "Jordan K. Green, product designer in Seattle. AI features, design systems, and data visualization for education, training, and civic tech." } = Astro.props;
-const { preview = "/link-preview.png", previewAlt = "Jordan K. Green. A product designer for good. Specializing in education, training, and civic tech. Headshot of Jordan, smiling." } = Astro.props;
+const { preview = "/link-preview.png", previewAlt = "Jordan K. Green. I design for the moments when people need to get it right. Headshot of Jordan, smiling." } = Astro.props;
 const fullTitle = title === "Jordan K. Green" ? "Jordan K. Green, product designer" : `${title} · Jordan K. Green`;
 const hasPosts = (await getPosts()).length > 0;
 const canonical = new URL(Astro.url.pathname, Astro.site);
