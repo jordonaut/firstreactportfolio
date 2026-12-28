@@ -1,13 +1,10 @@
 ---
 // Figma: "04 · Home page" (desktop), "05 · Home page (mobile)",
-// "04.2 · Home page (night)". Sections: hero + side panel, Work
+// "04.2 · Home page (night)". Sections: hero + meta ribbon, Work
 // (case cards), About me + My method, Writing.
 import BaseLayout from "../layouts/BaseLayout.astro";
-import Panel from "../components/Panel.astro";
 import Tag from "../components/Tag.astro";
 import ArrowLink from "../components/ArrowLink.astro";
-import FunFacts from "../components/fun-facts/FunFacts.astro";
-import ColorChanger from "../components/ColorChanger.astro";
 import CaseCard from "../components/CaseCard.astro";
 import SectionHeading from "../components/SectionHeading.astro";
 import { getPosts, getProjects } from "../lib/content";
@@ -39,9 +36,9 @@ const method = [
 <BaseLayout title="Jordan K. Green">
   <div class="home">
   <!-- Hero -->
-  <section class="home__hero mx-auto w-full max-w-page px-5 md:px-8 xl:px-0">
-    <div class="home__hero-row flex flex-col gap-10 border-t border-rule pt-8 pb-14 lg:flex-row lg:gap-14 lg:pt-12">
-      <div class="home__intro flex min-w-0 flex-1 flex-col gap-4">
+  <section class="mx-auto w-full max-w-page px-5 md:px-8 xl:px-0">
+    <div class="flex flex-col gap-10 border-t border-rule pt-8 pb-14 lg:flex-row lg:gap-14 lg:pt-12">
+      <div class="flex min-w-0 flex-1 flex-col gap-4">
         <p class="t-lead text-ink-2">Hi, I’m Jordan! It’s nice to meet you.</p>
         <h1 class="home__title t-h1 max-w-[680px] text-balance text-ink"><span class="block">A product designer for good.</span> <span class="block">Specializing in education, training, and civic tech.</span></h1>
         <!-- Hand-drawn mark, exported from Figma -->
@@ -51,31 +48,24 @@ const method = [
         <p class="t-lead max-w-[680px] text-ink">
           Coming from a public health background, I spent the last 9 years designing products that help people. Most recently at Niche.com, where about 200 partner schools used the AI features I designed.
         </p>
-        <div class="grid grid-cols-2 gap-6 border-t border-rule pt-[18px] md:grid-cols-4 lg:max-[1180px]:grid-cols-2">
-          {highlights.filter((h) => ids.has(h.slug)).map((h) => (
-            <a href={`/projects/${h.slug}/`} class="group flex flex-col items-start gap-1">
-              <span class="t-result text-ink">{h.label}</span>
-              <span class="t-small text-ink-2">{h.value}</span>
-              <ArrowLink class="mt-auto pt-1.5">{h.cta}</ArrowLink>
-            </a>
-          ))}
-        </div>
       </div>
 
-      <!-- Side panel. On phones it comes after the case studies (Jordan, Dec 28, 2026). -->
-      <Panel title="Play with this site" class="home__play lg:w-[340px] lg:shrink-0 lg:self-start">
-        <!-- Side by side on tablets -->
-        <div class="md:max-lg:grid md:max-lg:grid-cols-2 md:max-lg:gap-x-6">
-          <FunFacts />
-          <ColorChanger />
-        </div>
-        <p class="border-t border-rule pt-3 t-small text-muted">Rebuilt in Astro with HTML, CSS, and a dash of JavaScript to add a bit of whimsy, but you can peruse the site without it.</p>
-      </Panel>
+      <!-- Meta ribbon: a row under the intro on phones and tablets, a list
+           on the right from 1024px (Jordan, Dec 28, 2026). -->
+      <div class="grid grid-cols-2 gap-6 border-t border-rule pt-[18px] max-lg:-mt-6 md:grid-cols-4 lg:block lg:w-[340px] lg:shrink-0 lg:self-end lg:border-t-0 lg:border-b lg:pt-0 xl:w-[400px]">
+        {highlights.filter((h) => ids.has(h.slug)).map((h) => (
+          <a href={`/projects/${h.slug}/`} class="group flex flex-col items-start gap-1 lg:grid lg:grid-cols-[1fr_auto] lg:items-baseline lg:gap-x-4 lg:border-t lg:border-rule lg:py-4">
+            <span class="t-result text-ink">{h.label}</span>
+            <span class="t-small text-ink-2 lg:order-last lg:col-span-2">{h.value}</span>
+            <ArrowLink class="mt-auto pt-1.5 lg:mt-0 lg:pt-0">{h.cta}</ArrowLink>
+          </a>
+        ))}
+      </div>
     </div>
   </section>
 
   <!-- Work -->
-  <section id="work" class="home__work bg-mint pt-14 pb-16" aria-label="Work">
+  <section id="work" class="bg-mint pt-14 pb-16" aria-label="Work">
     <h2 class="sr-only">Work</h2>
     <div class="mx-auto flex w-full max-w-page flex-col gap-8 px-5 md:px-8 xl:px-0">
       {cards.slice(0, 2).map((entry) => <CaseCard entry={entry} feature />)}
@@ -87,7 +77,7 @@ const method = [
   </section>
 
   <!-- About me -->
-  <section id="about" class="home__about mx-auto w-full max-w-page px-5 py-16 md:px-8 md:py-24 xl:px-0">
+  <section id="about" class="mx-auto w-full max-w-page px-5 py-16 md:px-8 md:py-24 xl:px-0">
     <div class="flex flex-col gap-12 lg:flex-row lg:gap-20">
       <div class="flex flex-1 flex-col gap-4">
         <SectionHeading>I learned research in clinics, coalitions, and community rooms.</SectionHeading>
@@ -134,21 +124,9 @@ const method = [
 </BaseLayout>
 
 <style>
-  /* Small desktops and iPads in landscape: the side panel narrows this
+  /* Small desktops and iPads in landscape: the meta ribbon narrows this
      column, so the headline shrinks to stay on three lines. */
   @media (min-width: 1024px) and (max-width: 1199px) {
     .home__title { font-size: min(52px, calc((100vw - 476px) / 13.2)); }
-  }
-
-  /* Phones: the hero box steps aside, so the side panel can move below
-     the case studies. There is still only one copy of the panel. */
-  @media (max-width: 767px) {
-    .home { display: flex; flex-direction: column; }
-    .home__hero, .home__hero-row { display: contents; }
-    .home__intro { margin-inline: 20px; padding-block: 32px 56px; border-top: 1px solid var(--color-rule); }
-    .home > :global(*) { order: 3; }
-    .home__intro { order: 0; }
-    .home__work { order: 1 !important; }
-    .home__hero-row > :global(.home__play) { order: 2; margin: 48px 20px 0; }
   }
 </style>
