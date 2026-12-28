@@ -21,6 +21,8 @@ const projects = defineCollection({
         device: z.enum(["desktop", "computer", "tablet", "mobile"]).default("desktop"),
         image: image().optional(),
         alt: z.string().default(""),
+        // Optional note under the hero image, e.g. "Sample data."
+        caption: z.string().optional(),
         position: z.string().default("top"),
       }),
       // Home page card. Leave out to keep a case off the home page.

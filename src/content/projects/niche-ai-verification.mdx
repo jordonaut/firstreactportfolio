@@ -7,19 +7,31 @@ timeline: "Spring 2026"
 outcome: "The royal N became Niche's mark for AI"
 hero:
   device: desktop
-  alt: ""
+  image: ../../assets/projects/niche-ai-verification/confirm-fields.png
+  alt: "Niche partner portal profile page with AI-sourced fields highlighted in royal, each with Confirm and Edit links"
+  caption: "This is not University of Pittsburgh real data."
 card:
   color: sky
   device: desktop
+  image: ../../assets/projects/niche-ai-verification/confirm-fields.png
   eyebrow: "Product design / AI / Niche"
   title: "Verifying AI-sourced school data"
   summary: "How I replaced the AI sparkle with a symbol and color that asked partners to check, not trust."
   result: "The royal N went into Niche's design system as the mark for AI."
   change: "Test partners' understanding of the N symbol."
   linkLabel: "See how partners confirm the data"
-order: 7
-draft: true
+order: 0
+draft: false
 ---
+import Figure from "../../components/Figure.astro";
+
+import IconOptions from "../../components/IconOptions.astro";
+
+import before from "../../assets/projects/niche-ai-verification/before-sparkle-green.png";
+import after from "../../assets/projects/niche-ai-verification/after-royal-n.png";
+import confirmed from "../../assets/projects/niche-ai-verification/all-confirmed.png";
+import panel from "../../assets/projects/niche-ai-verification/edit-panel.png";
+
 ## Context: AI was writing to school profiles
 
 Niche's partner portal is where schools manage their Niche profiles. AI pulled information about each school from public and internal sources, and that information could update the profile. Partners had to give permission before any AI-sourced update went live.
@@ -35,6 +47,11 @@ Niche marked AI features with the sparkle. It caused two problems:
 
 The first version also used green for anything that needed review.
 
+<Figure images={[
+  { src: before, alt: "Early profile page with green sparkle icons and green ribbons on AI-sourced sections", caption: "Early draft: the sparkle, in green. This is not University of Pittsburgh real data." },
+  { src: after, alt: "Final profile page with the Niche N in a circle and royal highlights on AI-sourced values", caption: "Shipped: the N and royal, with each value highlighted. This is not University of Pittsburgh real data." },
+]} />
+
 ## Partner input: Informal, and named that way
 
 The verification flow was not tested with partners. I shadowed the product manager in partner interviews already under way for another product and asked my own questions. I also gave the product manager questions to ask partners in other sessions.
@@ -49,6 +66,11 @@ That input shaped one key fact: partners work mostly in other systems and come t
 - After a partner confirms, the type returns to normal and the symbol and Confirm link disappear. The data now reads as theirs.
 - If a partner confirms by mistake, they can open the edit panel. The panel keeps a ribbon with the source and the date it was verified.
 - There is no reject action. Partners confirm or edit.
+
+<Figure images={[
+  { src: confirmed, alt: "Profile section after confirmation, with normal type and only Edit links", caption: "After every field is confirmed, the highlights, symbols, and Confirm links are gone. This is not University of Pittsburgh real data." },
+  { src: panel, alt: "Edit panel for the virtual tour URL, with a ribbon that names the AI source and verification date", caption: "The edit panel keeps the source and the verification date. This is not University of Pittsburgh real data." },
+]} />
 
 How deep to signal was a real question. I chose to signal at the section menu and at each row, so partners can reach every item fast without the whole page shouting.
 
@@ -67,6 +89,8 @@ Royal reads as "look here" and does not suggest the data is already approved.
 ### Why the N
 
 I explored a lightbulb, an information symbol, and a question mark in a circle. I rejected each one, because each already carries its own meaning in other systems.
+
+<IconOptions />
 
 The N made the most sense. Niche's brand already uses it, and it ties AI output back to Niche's own data. The longer-term plan was to link the N to another Niche product, Niche Market Intelligence. That link was a plan; I do not know that it shipped.
 
