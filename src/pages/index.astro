@@ -20,7 +20,6 @@ const ids = new Set(projects.map((p) => p.id));
 // A link only shows when that case study is published. Each block is
 // one link, and each has its own call to action.
 const highlights = [
-  { label: "User research", field: "Health", value: "Making it easier to book an HIV or STI test", cta: "Why testing came first", slug: "gay-city" },
   { label: "AI in practice", field: "Ed Tech", value: "Helping schools check what AI found about them", cta: "Why not a sparkle?", slug: "niche-ai-verification" },
   { label: "Design systems", field: "Aviation", value: "One table pattern for five Boeing products", cta: "See what we cut", slug: "design-systems" },
   { label: "Data visualization", field: "Ed Tech", value: "Charting what goes into a school’s rank", cta: "See the treemap", slug: "niche-rankings-insights" },
@@ -51,14 +50,14 @@ const method = [
         </p>
       </div>
 
-      <!-- Meta ribbon: a grid on phones with the first item full width, a list
-           from 768px, on the right from 1024px (Jordan, Dec 28, 2026). -->
-      <div class="grid grid-cols-2 gap-6 border-t border-rule pt-[18px] md:block md:border-t-0 md:border-b md:pt-0 lg:w-[360px] lg:shrink-0 lg:self-end xl:w-[400px]">
+      <!-- Meta ribbon: a row under the intro on phones and tablets, a list
+           on the right from 1024px (Jordan, Dec 28, 2026). -->
+      <div class="grid grid-cols-2 gap-6 border-t border-rule pt-[18px] max-lg:-mt-6 md:grid-cols-4 lg:block lg:border-t-0 lg:border-b lg:pt-0 lg:w-[360px] lg:shrink-0 lg:self-end xl:w-[400px]">
         {highlights.filter((h) => ids.has(h.slug)).map((h) => (
-          <a href={`/projects/${h.slug}/`} class="group flex flex-col items-start gap-1 max-md:first:col-span-2 md:grid md:grid-cols-[1fr_auto] md:items-baseline md:gap-x-4 md:border-t md:border-rule md:py-4">
-            <span class="t-result text-ink">{h.label} <span class="t-small text-ink-2"><span class="max-md:sr-only">- </span><span class="max-md:block">{h.field}</span></span></span>
-            <span class="t-small text-ink-2 md:order-last md:col-span-2">{h.value}</span>
-            <ArrowLink class="mt-auto pt-1.5 md:mt-0 md:pt-0">{h.cta}</ArrowLink>
+          <a href={`/projects/${h.slug}/`} class="group flex flex-col items-start gap-1 lg:grid lg:grid-cols-[1fr_auto] lg:items-baseline lg:gap-x-4 lg:border-t lg:border-rule lg:py-4">
+            <span class="t-result text-ink">{h.label} <span class="t-small text-ink-2"><span class="max-lg:sr-only">- </span><span class="max-lg:block">{h.field}</span></span></span>
+            <span class="t-small text-ink-2 lg:order-last lg:col-span-2">{h.value}</span>
+            <ArrowLink class="mt-auto pt-1.5 lg:mt-0 lg:pt-0">{h.cta}</ArrowLink>
           </a>
         ))}
       </div>
