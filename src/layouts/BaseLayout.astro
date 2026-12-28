@@ -7,9 +7,12 @@ import { getPosts } from "../lib/content";
 interface Props {
   title: string;
   description?: string;
+  preview?: string; // picture for shared links, 1200 x 630
+  previewAlt?: string;
 }
 const { title, description = "Jordan K. Green, product designer in Seattle. AI features, design systems, and data visualization for health, education, and civic tech." } = Astro.props;
-const fullTitle = title === "Jordan K. Green" ? title : `${title} · Jordan K. Green`;
+const { preview = "/link-preview.png", previewAlt = "Jordan K. Green. Product designer for health, education, and civic tech. Headshot of Jordan, smiling." } = Astro.props;
+const fullTitle = title === "Jordan K. Green" ? "Jordan K. Green, product designer" : `${title} · Jordan K. Green`;
 const hasPosts = (await getPosts()).length > 0;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
@@ -33,10 +36,10 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonical} />
     {/* The picture that LinkedIn, Slack, and others show for a shared link */}
-    <meta property="og:image" content={new URL("/link-preview.png", Astro.site)} />
+    <meta property="og:image" content={new URL(preview, Astro.site)} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Jordan K. Green. Product designer for health, education, and civic tech. Headshot of Jordan, smiling." />
+    <meta property="og:image:alt" content={previewAlt} />
     <meta name="twitter:card" content="summary_large_image" />
     {hasPosts && <link rel="alternate" type="application/rss+xml" title="Jordan K. Green · Writing" href="/rss.xml" />}
     <link rel="preload" href="/fonts/KitSans/KitSans-Regular.woff2" as="font" type="font/woff2" crossorigin />

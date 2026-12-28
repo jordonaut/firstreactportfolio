@@ -16,9 +16,13 @@ const projects = defineCollection({
       tools: z.string(),
       timeline: z.string().optional(),
       outcome: z.string().optional(),
+      // The case in ten seconds, under the title
+      short: z.object({ problem: z.string(), decision: z.string(), result: z.string() }).optional(),
+      // Picture for shared links, 1200 x 630, in public/link-previews/
+      preview: z.string().optional(),
       // Device shown in the mint hero band
       hero: z.object({
-        device: z.enum(["desktop", "computer", "tablet", "mobile"]).default("desktop"),
+        device: z.enum(["desktop", "computer", "tablet", "mobile", "photo"]).default("desktop"),
         image: image().optional(),
         alt: z.string().default(""),
         // Optional note under the hero image, e.g. "Sample data."
@@ -30,11 +34,13 @@ const projects = defineCollection({
         .object({
           // Not shown now: the cards have no color (Dec 23, 2026).
           color: z.enum(["yellow", "sky", "pink"]),
-          device: z.enum(["desktop", "computer", "tablet", "mobile"]),
+          device: z.enum(["desktop", "computer", "tablet", "mobile", "photo"]),
           image: image().optional(),
           imagePosition: z.string().default("top"),
           eyebrow: z.string(),
           title: z.string(),
+          // Plain job title for the card, if the full role is too long
+          role: z.string().optional(),
           summary: z.string(),
           result: z.string().optional(),
           change: z.string().optional(),

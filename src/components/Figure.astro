@@ -13,7 +13,7 @@ const { images, wide = images.length > 1 } = Astro.props;
 const full = await Promise.all(images.map((i) => getImage({ src: i.src, width: Math.min(i.src.width, 2400), format: "webp" })));
 const cols = images.length === 1 ? "" : images.length === 2 ? "sm:grid-cols-2" : "sm:grid-cols-3";
 ---
-<div class:list={["not-prose my-2 grid gap-6", cols, wide && "bleed-wide"]}>
+<div class:list={["figure not-prose grid gap-6", cols, wide && "bleed-wide"]}>
   {images.map((img, n) => (
     <figure class="flex flex-col gap-3">
       <a
@@ -29,7 +29,7 @@ const cols = images.length === 1 ? "" : images.length === 2 ? "sm:grid-cols-2" :
           class="h-auto w-full transition-transform duration-300 group-hover:scale-[1.02]"
         />
       </a>
-      {img.caption && <figcaption class="t-case-caption text-center text-muted">{img.caption}</figcaption>}
+      {img.caption && <figcaption class="t-case-caption text-muted">{img.caption}</figcaption>}
     </figure>
   ))}
 </div>

@@ -1,57 +1,95 @@
 ---
-title: "Virtual Airplane CDU"
-subtitle: "Designing the CDU for Virtual Airplane’s streaming, iPad-based pilot training"
-role: "Lead Product Designer"
-tools: "Figma, prototyping, design systems"
+title: "The Control Display Unit"
+subtitle: "How a prototype that instructors called “childlike” became a lesson that knows when to stay quiet"
+role: "Lead product designer, Boeing"
+tools: "Figma, prototyping"
+timeline: "Design work, April to June 2024"
+outcome: "Shipped as part of Virtual Airplane"
+short:
+  problem: "Student pilots needed to practice route entry on an iPad. My first prototype lit up every key, and instructors called it “childlike” and “condescending.”"
+  decision: "Light a key when there is one key to press. When the student has to type, light nothing, and speak up only if the entry does not match."
+  result: "It shipped as part of Virtual Airplane. Other parts of the platform took up its notifications."
+preview: "/link-previews/virtual-airplane-cdu.png"
 hero:
   device: tablet
+  image: ../../assets/projects/cdu/cdu-hero.png
+  alt: "The Control Display Unit on the flight deck, with a route page on its screen and a small lesson panel at the bottom left"
+  position: "left center"
 order: 6
 ---
-import Tradeoff from "../../components/Tradeoff.astro";
+import Figure from "../../components/Figure.astro";
 
-## Overview
+import first from "../../assets/projects/cdu/first-prototype.png";
+import flow from "../../assets/projects/cdu/flowchart.png";
+import stepType from "../../assets/projects/cdu/step-type.png";
+import stepLine from "../../assets/projects/cdu/step-line-key.png";
+import stepError from "../../assets/projects/cdu/step-error.png";
+import soundWords from "../../assets/projects/cdu/sound-words.png";
+import soundIcon from "../../assets/projects/cdu/sound-icon.png";
 
-The Virtual Airplane CDU (Control Display Unit) is a digital replica of the aircraft CDU used in Boeing's full simulator environments. I was brought on to design this feature from scratch as part of the Virtual Airplane platform, enabling student pilots to practice FMC interaction within a streaming, iPad-based system.
+## Context: A keypad with rules
 
-The challenge: different instructors taught different navigation paths, and pilots had multiple valid ways to enter the same data. The CDU needed to reflect that flexibility while providing helpful feedback without interrupting the learning experience.
+The Control Display Unit (CDU) is the keypad and small screen that pilots use to enter a route. In Boeing's full simulators, it is a physical part of the flight deck. I designed the version for Virtual Airplane, the iPad training tool that streams a 3D flight deck to student pilots.
 
-## Discovery
+Student pilots already knew the hardware, so it had to look and act like the real one. It also had to teach.
 
-### Context
+## The first prototype: Too much help
 
-Instructors used the CDU to walk students through critical FCOM-based operations. Pilots were already familiar with the hardware, so expectations for realism were high. However, because the CDU was accessed on an iPad and rendered remotely, interaction fidelity and guidance both required thoughtful handling.
+The first plan came out of a whiteboard session with the product team. Take an entry like KSEA, the code for Seattle's airport. The lesson would light the K, then the S, then the E, then the A.
 
-### Instructor variability
+<Figure wide images={[{ src: first, alt: "The first prototype. The A key is lit in blue, and the lesson panel says to enter KSEA into the scratchpad.", caption: "The first prototype lit one key at a time. Here, the A in KSEA." }]} />
 
-There was no single "correct" path to complete a task. Input sequences varied widely. The first prototype attempted to highlight every key step-by-step—only to be rejected as "childlike" and "condescending." Instructors wanted flexibility; trainees wanted clarity.
+Instructors turned it down. They called it "childlike" and "condescending." Student pilots already know how to find the letter K.
 
-### Design implications
+There was a second problem. Instructors did not all teach the same way through the CDU. They wanted flexibility, and student pilots wanted clarity.
 
-The CDU needed to support multiple workflows, validate input accuracy regardless of sequence, and provide error handling that was instructional—not punitive. Notification design also had to be screen-aware, especially considering streaming delays and sound issues.
+## Decision: Help only where help is needed
 
-## Design Decisions
+I split each step into one of two kinds.
 
-- **Flexible Input Recognition:** Any valid navigation path was accepted, mimicking how real CDUs work and allowing instructors to teach their preferred methods.
-- **Error Feedback:** Instead of modal interruptions, I created a lightweight notification system that offered corrections without halting flow.
-- **Sound Indicators:** We added a visual cue when sound played, in case iPad audio was muted—crucial in instructor-led environments.
-- **Notification Constraints:** Notifications were capped to half the screen height and positioned based on interaction context. This system was later adopted across other modules.
-- **Guided vs. Free Play:** Initial launch focused on guided scenarios; before handoff, I began prototyping a “free play mode” to support full instructor autonomy.
+- **One key to press.** The lesson lights that key. The panel is crowded, and one button is easy to miss.
+- **Something to type.** The lesson lights nothing. The student pilot reads the step, types the entry, and the lesson checks the text.
 
-## Design Tradeoffs
+I drew the logic as a flowchart, so the product manager, the engineers, and the subject matter experts could review the same picture.
 
-<Tradeoff title="Fidelity vs. Learnability">We preserved the CDU’s exact layout and screen logic—but minimized hand-holding. Feedback appeared only when inputs failed validation, maintaining realism.</Tradeoff>
+<Figure wide images={[{ src: flow, alt: "Flowchart of a CDU lesson step. If the step needs typing, nothing is highlighted and the text is checked. If it does not match, an error message stays until the student clears the screen. If the step needs one button, that button is highlighted.", caption: "The flow for one lesson step. Open it to read every box. This is the second version, which allows a button press and a typed entry in the same step." }]} />
 
-<Tradeoff title="Screen Space vs. Feedback">The CDU lives inside a constrained iPad viewport. Notification design had to be compact, non-blocking, and highly legible even in mirrored display setups.</Tradeoff>
+<Figure images={[
+  { src: stepType, alt: "The CDU with no keys lit. The lesson panel says to enter KSEA into the scratchpad.", caption: "1. The student types. No keys are lit." },
+  { src: stepLine, alt: "KSEA is in the scratchpad, and one line key at the top left of the screen is lit in blue.", caption: "2. One key to press, so that key lights up." },
+]} />
 
-<Tradeoff title="Error Correction vs. Confidence">We framed errors as gentle nudges, not mistakes. Inputs were allowed to fail without punishment—just like a training sim—with real-time suggestions instead of blocks.</Tradeoff>
+When the step is done, it gets a green check and the Next button turns on. That is the screen at the top of this page.
 
-## Outcome
+## Errors: Beside the instruction, not on top of the work
 
-The CDU launched successfully as a core part of the Virtual Airplane platform. Feedback from instructors and Boeing’s learning team was overwhelmingly positive, with many highlighting its flexibility, realism, and clarity.
+A wrong entry does not open a dialog. A small message appears above the lesson panel, next to the instruction the student needs to read again. It stays until they clear the screen and go back to where the step began.
 
-- Supported multiple instructor workflows by accepting diverse input sequences
-- Introduced a scalable notification system now used across the platform
-- Addressed auditory accessibility with streaming-aware design patterns
-- Set groundwork for an upcoming "free play mode" to enhance instructor control
+<Figure wide images={[{ src: stepError, alt: "The student has typed HEL. A yellow message above the lesson panel says: You deviated from instructions. To proceed, follow instructions below or restart lesson.", caption: "A wrong entry. The message sits beside the instruction, and the keypad stays in reach." }]} />
 
-This wasn’t just a UI—it was a behavioral training tool. The CDU brought human-centered design into one of aviation’s most rigid systems, without sacrificing the rigor pilots expect.
+Notifications could never cover more than half the height of the screen. The student still had to see the CDU to fix the mistake.
+
+## Sound: When the iPad is on mute
+
+Some steps ask the student pilot to listen for an alarm. iPads get muted, and streamed sound can fail. A student could miss the alarm. I designed a cue that shows when a sound is playing.
+
+The first draft said "Alarm is sounding." Then a review raised a good point: the sound is not always an alarm. It might be a clacker or a test. So I tried the cue as an icon, with no words.
+
+<Figure images={[
+  { src: soundWords, alt: "The fire panel with a yellow message above the lesson panel that says Alarm is sounding", caption: "In words. Clear, and sometimes wrong." },
+  { src: soundIcon, alt: "The same fire panel with a small speaker icon at the top left of the screen and no message", caption: "As an icon. True for any sound." },
+]} />
+
+## Tradeoffs: Real, and still a lesson
+
+- **Realism or guidance.** We kept the CDU's exact layout and screens. The guidance lives in the lesson panel, outside the hardware.
+- **Space or feedback.** An iPad shows a small part of the flight deck. Every message had to be short, stay out of the way, and still read well on a mirrored classroom display.
+- **Correction or confidence.** Student pilots can get an entry wrong, fix it, and go on. The lesson does not send them back to the start.
+
+## Outcome: Shipped with Virtual Airplane
+
+The CDU launched as a core part of Virtual Airplane. Instructors and Boeing's learning team responded well. They pointed to its realism, its clarity, and the room it left them to teach.
+
+- Other parts of the platform took up the notification pattern.
+- The sound cue gave student pilots something to see when they could not hear.
+- Before I handed the work off, I had started a "free play" mode, where an instructor could use the CDU with no lesson running.

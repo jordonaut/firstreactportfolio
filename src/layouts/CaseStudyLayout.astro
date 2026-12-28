@@ -9,6 +9,7 @@ import BaseLayout from "./BaseLayout.astro";
 import ArrowLink from "../components/ArrowLink.astro";
 import MetaItem from "../components/MetaItem.astro";
 import DeviceMockup from "../components/DeviceMockup.astro";
+import ShortVersion from "../components/ShortVersion.astro";
 import Panel from "../components/Panel.astro";
 
 interface Props {
@@ -28,10 +29,10 @@ const facts = [
   { label: "Role", value: d.role },
   { label: "Tools", value: d.tools },
   ...(d.timeline ? [{ label: "Timeline", value: d.timeline }] : []),
-  ...(d.outcome ? [{ label: "Outcome", value: d.outcome }] : []),
+  ...(d.outcome && !d.short ? [{ label: "Outcome", value: d.outcome }] : []),
 ];
 ---
-<BaseLayout title={d.title} description={d.subtitle}>
+<BaseLayout title={d.title} description={d.subtitle} preview={d.preview} previewAlt={`${d.title}. A case study by Jordan K. Green.`}>
   <article class="mx-auto w-full max-w-page px-5 md:px-8 xl:px-0">
     {d.draft && (
       <p class="mt-4 rounded-[12px] border border-rule bg-surface px-4 py-3 t-small text-ink-2">
@@ -43,23 +44,25 @@ const facts = [
     <header class="flex flex-col gap-7 pt-8 pb-14 md:pt-16">
       <ArrowLink href="/#work" back>All work</ArrowLink>
       <div class="flex flex-col gap-5">
-        <h1 class="t-case-title max-w-[1000px] text-ink">{d.title}</h1>
-        <p class="t-case-subtitle text-ink-2">{d.subtitle}</p>
-        <div class="grid grid-cols-2 gap-x-6 gap-y-4 border-t border-rule pt-4 md:grid-cols-4">
+        <h1 class="t-case-title max-w-[1000px] text-balance text-ink">{d.title}</h1>
+        <p class="t-case-subtitle max-w-[1000px] text-balance text-ink-2">{d.subtitle}</p>
+        <div class:list={["grid grid-cols-2 gap-x-6 gap-y-4 border-t border-rule pt-4", d.short ? "md:grid-cols-3" : "md:grid-cols-4"]}>
           {facts.map((f) => <MetaItem label={f.label} value={f.value} />)}
         </div>
+        {d.short && <ShortVersion {...d.short} />}
         {(d.hero.image || d.draft) && (
           <div class="flex justify-center overflow-hidden rounded-[16px] bg-mint py-6 md:py-12">
-            <DeviceMockup device={d.hero.device} image={d.hero.image} alt={d.hero.alt} position={d.hero.position} scale={d.hero.device === "tablet" ? 1.4 : 1.6} eager class="hidden md:block" />
+            <DeviceMockup device={d.hero.device} image={d.hero.image} alt={d.hero.alt} position={d.hero.position} scale={d.hero.device === "tablet" ? 1.4 : 1.6} eager class="hidden md:block lg:hidden" />
+            <DeviceMockup device={d.hero.device} image={d.hero.image} alt={d.hero.alt} position={d.hero.position} scale={d.hero.device === "tablet" ? 1.9 : 2.4} eager class="hidden lg:block" />
             <DeviceMockup device={d.hero.device} image={d.hero.image} alt={d.hero.alt} position={d.hero.position} scale={0.78} eager class="md:hidden" />
           </div>
         )}
-        {d.hero.image && d.hero.caption && <p class="t-case-caption text-center text-muted">{d.hero.caption}</p>}
+        {d.hero.image && d.hero.caption && <p class="t-case-caption text-muted">{d.hero.caption}</p>}
       </div>
     </header>
 
     <!-- Body -->
-    <div class="grid gap-10 pt-6 pb-24 lg:grid-cols-[232px_680px] lg:gap-20">
+    <div class="grid gap-10 pt-6 pb-24 lg:grid-cols-[232px_minmax(0,680px)] lg:gap-20">
       <aside class="lg:sticky lg:top-6 lg:self-start">
         <div class="flex flex-col gap-4">
           {sections.length > 0 && (
@@ -98,6 +101,10 @@ const facts = [
 
   <style>
     .toc-item--ruled { border-top: 1px solid var(--color-rule); }
+    /* Marks the section you are reading, with no script. Browsers
+       that do not know this rule keep the plain menu. */
+    .toc-list { scroll-target-group: auto; }
+    .toc-item:target-current { border-left-color: var(--color-accent); color: var(--color-ink); font-weight: 600; }
     @media (min-width: 768px) and (max-width: 1023px) {
       .toc-list { display: grid; grid-template-rows: repeat(var(--rows), auto); grid-auto-flow: column; grid-auto-columns: 1fr; column-gap: 24px; }
       .toc-item { border-top: 1px solid var(--color-rule); }

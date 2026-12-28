@@ -20,7 +20,7 @@ const title = c.title.replace(/-/g, "-\u2060");
 <a
   href={`/projects/${entry.id}/`}
   class:list={[
-    "case-card group overflow-hidden rounded-[24px] border border-rule bg-surface shadow-card transition-[box-shadow,transform] duration-200 hover:-translate-y-1 hover:shadow-card-hover",
+    "case-card group overflow-hidden rounded-[24px] border border-rule bg-surface shadow-card transition-colors duration-150 hover:border-accent",
     feature && "case-card--feature",
   ]}
 >
@@ -32,7 +32,7 @@ const title = c.title.replace(/-/g, "-\u2060");
     <h3 class:list={[feature ? "t-h2" : "t-h3", "text-balance text-ink"]}>{title}</h3>
     <p class:list={[feature ? "t-lead" : "t-body", "text-ink-2"]}>{c.summary}</p>
     {c.result && <p class="case-card__result t-body text-ink">{c.result}</p>}
-    <p class="t-small text-muted">{d.role}{d.timeline && <Fragment><br />{d.timeline}</Fragment>}</p>
+    <p class="t-small text-muted">{c.role ?? d.role}{d.timeline && <Fragment><br />{d.timeline}</Fragment>}</p>
     <ArrowLink class="mt-auto pt-2">{c.linkLabel}</ArrowLink>
   </div>
 </a>

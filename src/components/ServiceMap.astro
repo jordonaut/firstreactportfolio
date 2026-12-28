@@ -1,0 +1,45 @@
+---
+// The Connective: a short, readable version of the service blueprint.
+// Every note comes from "Service map 2.1 post event" (February 2020).
+const steps = [
+  { step: "Before joining", worry: "“Is there capacity funding?”", touch: "Word of mouth, from people and groups they already trust", idea: "A pooled fund to cover the gap before the first payment" },
+  { step: "Signing up", worry: "“How to quickly know if my business is the right fit?”", touch: "The website and pledge form", idea: "Two tracks: owners who want orders, and owners who want to grow" },
+  { step: "Onboarding", worry: "“I’m unsure of my capacity to meet orders.”", touch: "A call, an email, or a visit. Then an orientation guide", idea: "Clear vetting codes, so buyers can find the right business" },
+  { step: "First order", worry: "Funding, equipment, and deposits at the start of the project", touch: "", idea: "A liaison who checks in, answers questions, and solves problems" },
+  { step: "After the order", worry: "“What if I fail or the client doesn’t work out?”", touch: "", idea: "Check in, then review, extend, or coach" },
+];
+const heads = ["Step", "What worried the owner", "Where they meet The Connective", "Idea from the room"];
+---
+<figure class="smap bleed-wide">
+  <table>
+    <thead><tr>{heads.map((h) => <th scope="col">{h}</th>)}</tr></thead>
+    <tbody>
+      {steps.map((s) => (
+        <tr>
+          <th scope="row">{s.step}</th>
+          <td data-label={heads[1]}>{s.worry}</td>
+          <td data-label={heads[2]} class:list={[!s.touch && "is-gap"]}>{s.touch || "Nothing on the map yet"}</td>
+          <td data-label={heads[3]}>{s.idea}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+  <figcaption class="t-case-caption text-muted">The service map, shortened for this page. The words come from the blueprint after the February workshop.</figcaption>
+</figure>
+<style>
+  .smap { display: grid; gap: 12px; margin-top: 32px; }
+  .smap table { border-collapse: separate; border-spacing: 0; overflow: hidden; border: 1px solid var(--color-rule); border-radius: 12px; background: var(--color-surface); font-size: 15px; line-height: 1.45; }
+  .smap th, .smap td { padding: 14px 16px; border-top: 1px solid var(--color-rule); }
+  .smap thead th { border-top: 0; background: var(--color-mint); font-size: 14px; letter-spacing: 0; text-transform: none; font-weight: 600; color: var(--color-ink); }
+  .smap tbody th { width: 17%; font-size: 16px; letter-spacing: 0; text-transform: none; font-weight: 600; color: var(--color-ink); }
+  .smap td { width: 27%; }
+  .is-gap { color: var(--color-muted); font-style: italic; }
+  @media (max-width: 767px) {
+    .smap thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .smap table, .smap tbody, .smap tr, .smap tbody th, .smap td { display: block; width: auto; }
+    .smap tbody th { padding-bottom: 6px; font-size: 18px; }
+    .smap tr:first-child th { border-top: 0; }
+    .smap td { border-top: 0; padding-block: 0 12px; }
+    .smap td::before { content: attr(data-label); display: block; font-size: 14px; font-style: normal; color: var(--color-muted); }
+  }
+</style>

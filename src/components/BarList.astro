@@ -1,0 +1,31 @@
+---
+// A bar chart as a real list: each row reads "label, value" out loud.
+// One color, and one row in focus. Follows day, night, and every palette.
+interface Props { title: string; note?: string; caption?: string; max?: number; unit?: string; rows: [string, number][]; focus?: string[] }
+const { title, note, caption, max = 100, unit = "", rows, focus = [] } = Astro.props;
+---
+<figure class="bars">
+  <div class="bars__box">
+    <p class="bars__title">{title}</p>
+    {note && <p class="t-small text-muted">{note}</p>}
+    <ul class="bars__list">
+      {rows.map(([n, v]) => (
+        <li class:list={[focus.includes(n) && "is-focus"]}><span>{n}</span><span class="bar" aria-hidden="true"><i style={`width:${(v / max) * 100}%`} /></span><span class="val">{v}{unit}</span></li>
+      ))}
+    </ul>
+  </div>
+  {caption && <figcaption class="t-case-caption text-muted">{caption}</figcaption>}
+</figure>
+<style>
+  .bars { display: grid; gap: 12px; align-content: start; min-width: 0; }
+  .bars__box { border: 1px solid var(--color-rule); border-radius: 12px; background: var(--color-surface); padding: 20px 20px 22px; }
+  .bars__title { font-size: 19px; line-height: 1.3; font-weight: 600; text-wrap: balance; }
+  .bars .bars__list { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 9px; }
+  .bars .bars__list li { display: grid; grid-template-columns: minmax(92px, 124px) 1fr 44px; align-items: center; gap: 10px; margin: 0; padding: 0; font-size: 15px; line-height: 1.3; }
+  .bars .bars__list li::before { content: none; }
+  .bar { height: 14px; }
+  .bar i { display: block; height: 100%; border-radius: 0 4px 4px 0; background: color-mix(in srgb, var(--color-ink-2) 42%, var(--color-surface)); }
+  .is-focus { font-weight: 600; }
+  .is-focus .bar i { background: var(--color-mark); }
+  .val { text-align: right; font-variant-numeric: lining-nums tabular-nums; }
+</style>

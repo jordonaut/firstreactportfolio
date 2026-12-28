@@ -1,10 +1,15 @@
 ---
 title: "One design system for five Boeing training products"
 subtitle: "How a component audit, a weekly sync, and one shared table pattern brought five products together"
-role: "Product Designer and Design Systems Lead, Virtual Airplane"
+role: "Product designer and design systems lead, Boeing"
 tools: "Figma, GitLab, Storybook, Material UI"
 timeline: "2023 to 2024"
 outcome: "15% less development time across five products"
+short:
+  problem: "Five training products drew the same parts in different ways. Everyone wanted consistency, and nobody had time to coordinate it."
+  decision: "Start with a weekly sync and an audit, build one table and one chip, and delete a column that made a promise we could not keep."
+  result: "Development time fell 15%, and five products shared the new tables."
+preview: "/link-previews/design-systems.png"
 hero:
   device: desktop
   image: ../../assets/projects/design-systems/table-library.png
@@ -15,8 +20,9 @@ card:
   device: desktop
   image: ../../assets/projects/design-systems/table-library.png
   eyebrow: "Design systems / Governance / Boeing"
-  title: "One design system for five training products"
-  summary: "How we turned seven statuses into one chip and dozens of table versions into one pattern at Boeing."
+  title: "One design system for five Boeing training products"
+  role: "Product designer and design systems lead, Boeing"
+  summary: "Why we deleted a column from the student pilots’ lesson table, and how dozens of table versions became one pattern."
   result: "Development time fell 15% across five products."
   change: "Start with the people sooner, and ship in smaller pieces."
   linkLabel: "See how the system came together"
@@ -38,7 +44,7 @@ import darkMode from "../../assets/projects/design-systems/dark-mode-tokens.png"
 
 ## Problem: The same parts, drawn in different ways
 
-I joined Boeing in 2022 and worked on Virtual Airplane, a training tool for pilots. By 2023, my main feature was stable, and I kept seeing the same parts drawn in different ways. Virtual Airplane, Lesson Builder, and the student app each had their own set of status chips. Tables came in dozens of versions.
+I joined Boeing in 2022 and worked on Virtual Airplane, a training tool for student pilots. By 2023, my main feature was stable, and I kept seeing the same parts drawn in different ways. Virtual Airplane, Lesson Builder, and the student app each had their own set of status chips. Tables came in dozens of versions.
 
 <Figure images={[{ src: chipSets, alt: "Two sets of status chips from the component inventory. Lesson Builder has Draft, Published, and Unpublished. The student app has Not Started, Completed, and Attempted.", caption: "Before: Lesson Builder and the student app each had their own status chips." }]} />
 
@@ -64,7 +70,7 @@ I designed the structure in Figma: cell data sits in a cell, cells make a row, a
 
 ### Use one chip for seven statuses
 
-The old chips filled the whole shape with color. The new chip puts every label on the same quiet background and moves the color to a small dot. We made this change for accessibility. Pilots and instructors scan long lists, and we wanted to lower the effort of reading each one.
+The old chips filled the whole shape with color. The new chip puts every label on the same quiet background and moves the color to a small dot. We made this change for accessibility. Student pilots and instructors scan long lists, and we wanted to lower the effort of reading each one.
 
 <Figure wide images={[{ src: chipInventory, alt: "Every chip type and state, in filled and outlined styles. The bottom row shows seven statuses: Due Soon, Overdue, Published, In Progress, Not Started, Completed, and Attempted.", caption: "The chip inventory. The bottom row holds the seven statuses." }]} />
 
@@ -83,13 +89,13 @@ We used semantic tokens, such as "link color" and "table background." That let u
 
 I designed to WCAG 2.0 AA. We checked contrast, focus states, and keyboard use in Lesson Builder, because its users work at a desktop computer.
 
-## Tradeoff: A column we removed
+## Tradeoff: Why we deleted the column
 
-The student lesson table had a column called "Approximate Time To Complete." It told students how long to expect each lesson to take.
+The student lesson table had a column called "Approximate Time To Complete." It told student pilots how long to expect each lesson to take.
 
-The design team saw a risk. Learners work at different speeds, and some would need more time than the estimate. We made that case to Product, and Product agreed to remove the column.
+The design team saw a risk. Student pilots work at different speeds, and some would need more time than the estimate. We made that case to Product, and Product agreed to remove the column.
 
-The change had a cost. Students could no longer see at a glance whether a lesson was short or long. What remained was the lesson and its status, and the table stopped making a promise about time that it could not keep for everyone.
+The change had a cost. Student pilots could no longer see at a glance whether a lesson was short or long. What remained was the lesson and its status, and the table stopped making a promise about time that it could not keep for everyone.
 
 <Figure images={[
   { src: lessonBefore, alt: "Virtual Airplane student lesson table with columns for lesson name, approximate time to complete, and status", caption: "Before: Virtual Airplane, student lesson view, with a time estimate for each lesson." },
@@ -114,8 +120,8 @@ The 50% figure is an estimate. We did not track it as a metric.
 
 The team also saw shorter QA cycles as people caught pattern problems earlier. I do not have a figure for that.
 
-## Reflections: What I would change
+## Reflections: Governance is mostly coordination
 
-I learned that governance is mostly coordination. I would start with the people even sooner, and I would open our work to the rest of the organization from the beginning. The Virtual Airplane team was in a position to lead, and more visibility would have helped.
+I would ship in smaller pieces, so people had the new parts sooner. I would also open the work to the rest of the organization from the start. The Virtual Airplane team was in a position to lead, and more visibility would have helped.
 
-I would also ship in smaller pieces. We did good work, and we could have put it in people's hands faster.
+Most of all, I would start with the people even sooner. I came in to fix chips and tables. I learned that governance is mostly coordination.

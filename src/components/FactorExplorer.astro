@@ -1,0 +1,98 @@
+---
+// Interactive treemap for the Rankings and Insights reflections.
+// HTML and CSS only: the list is nine radio buttons, each tile is a
+// label for one of them, and :has() shows the matching details.
+// Weights come from the approved design. Scores are sample data.
+interface Factor { name: string; weight: number; box: number[]; you: number; peers: number; note: string }
+const factors: Factor[] = [
+  { name: "Academics", weight: 40, box: [0, 0, 40, 100], you: 88, peers: 79, note: "The largest factor. It counts for more than the seven smallest put together." },
+  { name: "Value", weight: 27.5, box: [40, 0, 47.14, 58.33], you: 71, peers: 76, note: "With Academics, this makes up about two thirds of the rank. This school trails its peers here, so it is the first place to look." },
+  { name: "Professors", weight: 7.5, box: [87.14, 0, 12.86, 58.33], you: 84, peers: 80, note: "Third on the list, at about a quarter of the weight of Value." },
+  { name: "Campus", weight: 5, box: [40, 58.33, 24, 20.83], you: 77, peers: 75, note: "One of four factors at 5%. Together, those four weigh half as much as Academics." },
+  { name: "Diversity", weight: 5, box: [40, 79.17, 24, 20.83], you: 81, peers: 74, note: "One of four factors at 5%. Together, those four weigh half as much as Academics." },
+  { name: "Student life", weight: 5, box: [64, 58.33, 18, 27.78], you: 73, peers: 78, note: "One of four factors at 5%. Together, those four weigh half as much as Academics." },
+  { name: "Overall experience", weight: 5, box: [82, 58.33, 18, 27.78], you: 86, peers: 82, note: "Comes from surveys. One of four factors at 5%." },
+  { name: "Local area", weight: 2.5, box: [64, 86.11, 18, 13.89], you: 69, peers: 70, note: "A small tile that is easy to miss. It takes 16 factors this size to equal Academics." },
+  { name: "Safety", weight: 2.5, box: [82, 86.11, 18, 13.89], you: 90, peers: 83, note: "This school’s best score, and it moves the rank very little. The map shows why." },
+];
+---
+<figure class="fx bleed-wide">
+  <div class="fx__box">
+    <p class="fx__title">What goes into this ranking?</p>
+    <p class="t-small text-muted">Choose a factor on the map or in the list.</p>
+    <div class="fx__grid">
+      <div class="fx__map" aria-hidden="true">
+        {factors.map((f, i) => (
+          <label for={`fx-${i}`} class="fx__tile" title={`${f.name}, ${f.weight}%`} style={`left:${f.box[0]}%;top:${f.box[1]}%;width:${f.box[2]}%;height:${f.box[3]}%`}>
+            {f.weight > 20 && <b>{f.name}<br />{f.weight}%</b>}
+          </label>
+        ))}
+      </div>
+      <div class="fx__details">
+        {factors.map((f) => (
+          <div class="fx__detail">
+            <div>
+              <p class="fx__name">{f.name}, {f.weight}% of the rank</p>
+              <p class="t-body text-ink-2">{f.note}</p>
+            </div>
+            <dl class="fx__scores">
+              {[["Your School", f.you, true], ["Peer average", f.peers, false]].map(([n, v, own]) => (
+                <div class:list={[own && "is-own"]}><dt>{n}</dt><dd><span class="fx__bar" aria-hidden="true"><i style={`width:${v}%`} /></span><span class="fx__val">{v}</span></dd></div>
+              ))}
+            </dl>
+          </div>
+        ))}
+      </div>
+      <fieldset class="fx__list">
+        <legend class="sr-only">Ranking factors by weight</legend>
+        {factors.map((f, i) => (
+          <label class="fx__row">
+            <input type="radio" name="fx" id={`fx-${i}`} checked={i === 0} autocomplete="off" />
+            <span>{f.name}</span>
+            <span class="fx__bar" aria-hidden="true"><i style={`width:${f.weight / 0.4}%`} /></span>
+            <span class="fx__val">{f.weight}%</span>
+          </label>
+        ))}
+      </fieldset>
+    </div>
+  </div>
+  <figcaption class="t-case-caption text-muted">My redraw of the approved treemap, built for this page. The weights are from the approved design. “Your School” and the peer scores are sample data, out of 100.</figcaption>
+</figure>
+<style>
+  .fx { display: grid; gap: 12px; margin-top: 32px; }
+  .fx__box { border: 1px solid var(--color-rule); border-radius: 16px; background: var(--color-surface); padding: 20px 16px; }
+  .fx__title { font-size: 21px; font-weight: 600; line-height: 1.3; }
+  .fx__grid { display: grid; gap: 24px; margin-top: 16px; }
+  .fx__map { position: relative; aspect-ratio: 1.5; }
+  .fx__tile { position: absolute; cursor: pointer; border: 2px solid var(--color-surface); background: color-mix(in srgb, var(--color-mark) 34%, var(--color-surface)); color: var(--color-ink); transition: background 140ms ease-out; }
+  .fx__tile b { position: absolute; left: 12px; top: 10px; font-size: 15px; line-height: 1.35; font-weight: 600; font-variant-numeric: lining-nums; }
+  .fx__list { display: grid; align-content: space-between; min-width: 0; margin: 0; padding: 0; border: 0; }
+  .fx__row { position: relative; display: grid; grid-template-columns: 134px 1fr 48px; align-items: center; gap: 10px; min-height: 34px; padding: 4px 8px; border-radius: 8px; font-size: 15px; line-height: 1.3; cursor: pointer; }
+  .fx__row input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+  .fx__row:has(input:checked) { background: var(--color-mint); font-weight: 600; }
+  .fx__row:has(input:focus-visible) { outline: 2px solid var(--color-accent); outline-offset: 1px; }
+  .fx__bar { display: block; height: 14px; }
+  .fx__bar i { display: block; height: 100%; border-radius: 0 4px 4px 0; background: color-mix(in srgb, var(--color-ink-2) 42%, var(--color-surface)); }
+  .fx__row:has(input:checked) .fx__bar i, .is-own .fx__bar i { background: var(--color-mark); }
+  .fx__val { text-align: right; font-variant-numeric: lining-nums tabular-nums; }
+  .fx__details { border-block: 1px solid var(--color-rule); padding-block: 16px; }
+  /* All nine details share one cell, so the box never changes height. */
+  .fx__details { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .fx__detail { grid-area: 1 / 1; display: grid; gap: 16px 32px; align-content: start; visibility: hidden; }
+  .fx__name { font-size: 18px; font-weight: 600; font-variant-numeric: lining-nums; }
+  .fx__scores { display: grid; gap: 8px; align-content: start; margin: 0; font-size: 15px; line-height: 1.3; }
+  .fx__scores > div { display: grid; grid-template-columns: 100px 1fr; gap: 10px; align-items: center; }
+  .fx__scores dd { display: grid; grid-template-columns: 1fr 34px; gap: 10px; align-items: center; margin: 0; }
+  .is-own { font-weight: 600; }
+  @media (hover: hover) { .fx__tile:hover { background: color-mix(in srgb, var(--color-mark) 55%, var(--color-surface)); } .fx__row:hover { background: var(--color-mint); } }
+  @media (min-width: 768px) { .fx__box { padding: 24px; } .fx__grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); } .fx__details { grid-column: 1 / -1; grid-row: 2; border-bottom: 0; padding-bottom: 0; } .fx__detail { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); } }
+  @media (prefers-reduced-motion: reduce) { .fx__tile { transition: none; } }
+
+  /* One pair of rules for each factor, in order. */
+  .fx:has(#fx-0:checked) .fx__tile:nth-child(1), .fx:has(#fx-1:checked) .fx__tile:nth-child(2), .fx:has(#fx-2:checked) .fx__tile:nth-child(3),
+  .fx:has(#fx-3:checked) .fx__tile:nth-child(4), .fx:has(#fx-4:checked) .fx__tile:nth-child(5), .fx:has(#fx-5:checked) .fx__tile:nth-child(6),
+  .fx:has(#fx-6:checked) .fx__tile:nth-child(7), .fx:has(#fx-7:checked) .fx__tile:nth-child(8), .fx:has(#fx-8:checked) .fx__tile:nth-child(9) { background: var(--color-accent); color: var(--color-paper); }
+  .fx:has(#fx-0:checked) .fx__detail:nth-child(1), .fx:has(#fx-1:checked) .fx__detail:nth-child(2), .fx:has(#fx-2:checked) .fx__detail:nth-child(3),
+  .fx:has(#fx-3:checked) .fx__detail:nth-child(4), .fx:has(#fx-4:checked) .fx__detail:nth-child(5), .fx:has(#fx-5:checked) .fx__detail:nth-child(6),
+  .fx:has(#fx-6:checked) .fx__detail:nth-child(7), .fx:has(#fx-7:checked) .fx__detail:nth-child(8), .fx:has(#fx-8:checked) .fx__detail:nth-child(9) { visibility: visible; }
+</style>
