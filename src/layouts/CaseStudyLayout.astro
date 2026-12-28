@@ -10,14 +10,15 @@ import ArrowLink from "../components/ArrowLink.astro";
 import MetaItem from "../components/MetaItem.astro";
 import DeviceMockup from "../components/DeviceMockup.astro";
 import ShortVersion from "../components/ShortVersion.astro";
-import Panel from "../components/Panel.astro";
+import CaseNav from "../components/CaseNav.astro";
 
 interface Props {
   entry: CollectionEntry<"projects">;
   headings: MarkdownHeading[];
   next?: CollectionEntry<"projects">;
+  prev?: CollectionEntry<"projects">;
 }
-const { entry, headings, next } = Astro.props;
+const { entry, headings, next, prev } = Astro.props;
 const d = entry.data;
 
 // Side menu labels: the eyebrow part of "## Eyebrow: Heading"
@@ -80,21 +81,13 @@ const facts = [
               </ol>
             </nav>
           )}
-          {next && (
-            <Panel title="Next case study" href={`/projects/${next.id}/`} linkLabel="Read the next case" class="hidden lg:flex">
-              <MetaItem label={next.data.card?.eyebrow ?? "Case study"} value={next.data.card?.title ?? next.data.title} rule="top" />
-            </Panel>
-          )}
+          {next && <CaseNav next={next} prev={prev} class="hidden lg:block" />}
         </div>
       </aside>
 
       <div class="case-prose min-w-0 max-w-[680px] md:max-lg:max-w-none">
         <slot />
-        {next && (
-          <Panel title="Next case study" href={`/projects/${next.id}/`} linkLabel="Read the next case" class="mt-16! lg:hidden">
-            <MetaItem label={next.data.card?.eyebrow ?? "Case study"} value={next.data.card?.title ?? next.data.title} rule="top" />
-          </Panel>
-        )}
+        {next && <CaseNav next={next} prev={prev} class="not-prose mt-16! lg:hidden" />}
       </div>
     </div>
   </article>

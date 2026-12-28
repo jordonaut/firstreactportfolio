@@ -1,0 +1,32 @@
+---
+// Case study side panel: the next and the previous case study.
+import type { CollectionEntry } from "astro:content";
+import ArrowLink from "./ArrowLink.astro";
+interface Props { next?: CollectionEntry<"projects">; prev?: CollectionEntry<"projects">; class?: string }
+const { next, prev, class: className } = Astro.props;
+const name = (e: CollectionEntry<"projects">) => e.data.card?.title ?? e.data.title;
+---
+<nav aria-label="More case studies" class:list={["cnav rounded-[12px] border border-rule bg-surface px-4", className]}>
+  {next && (
+    <div class="cnav__item">
+      <p class="t-label text-accent">Next case study</p>
+      <p class="t-small text-ink">{name(next)}</p>
+      <ArrowLink href={`/projects/${next.id}/`}>Read the next case</ArrowLink>
+    </div>
+  )}
+  {prev && (
+    <div class="cnav__item">
+      <p class="t-label text-accent">Previous case study</p>
+      <p class="t-small text-ink">{name(prev)}</p>
+      <ArrowLink href={`/projects/${prev.id}/`} back>Read the previous case</ArrowLink>
+    </div>
+  )}
+</nav>
+<style>
+  .cnav__item { display: grid; gap: 4px; justify-items: start; padding-block: 14px; }
+  .cnav__item + .cnav__item { border-top: 1px solid var(--color-rule); }
+  @media (min-width: 640px) and (max-width: 1023px) {
+    .cnav { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .cnav__item + .cnav__item { border-top: 0; }
+  }
+</style>
