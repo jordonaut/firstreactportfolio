@@ -43,7 +43,7 @@ const method = [
     <div class="home__hero-row flex flex-col gap-10 border-t border-rule pt-8 pb-14 lg:flex-row lg:gap-14 lg:pt-12">
       <div class="home__intro flex min-w-0 flex-1 flex-col gap-4">
         <p class="t-lead text-ink-2">Hi, I’m Jordan! It’s nice to meet you.</p>
-        <h1 class="t-h1 max-w-[680px] text-balance text-ink"><span class="block">A product designer for good.</span> <span class="block">Specializing in education, training, and civic tech.</span></h1>
+        <h1 class="home__title t-h1 max-w-[680px] text-balance text-ink"><span class="block">A product designer for good.</span> <span class="block">Specializing in education, training, and civic tech.</span></h1>
         <!-- Hand-drawn mark, exported from Figma -->
         <svg viewBox="0 0 340 14" class="h-[14px] w-[260px] md:w-[340px]" fill="none" aria-hidden="true">
           <path d="M2.42871 8.75001C40.4763 1.75001 76.9049 13.125 121.429 7.00001C165.953 0.875008 202.381 2.62501 242.857 7.87501C283.333 13.125 307.619 12.25 337.572 4.37501" stroke="var(--color-mark)" stroke-width="3.3665" stroke-linecap="round" />
@@ -134,6 +134,12 @@ const method = [
 </BaseLayout>
 
 <style>
+  /* Small desktops and iPads in landscape: the side panel narrows this
+     column, so the headline shrinks to stay on three lines. */
+  @media (min-width: 1024px) and (max-width: 1199px) {
+    .home__title { font-size: min(52px, calc((100vw - 476px) / 13.2)); }
+  }
+
   /* Phones: the hero box steps aside, so the side panel can move below
      the case studies. There is still only one copy of the panel. */
   @media (max-width: 767px) {
