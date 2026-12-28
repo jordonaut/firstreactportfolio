@@ -1,0 +1,52 @@
+---
+// Lesson Panel case study: press the button to turn the flight deck lights on.
+// HTML and CSS only. The button is a real checkbox, so it works with a
+// keyboard and with scripts off. :has() swaps the two pictures.
+import { Image } from "astro:assets";
+import off from "../assets/projects/virtual-airplane/lights-off.png";
+import on from "../assets/projects/virtual-airplane/lights-on.png";
+const widths = [480, 800, 1194];
+const sizes = "(min-width: 1200px) 888px, (min-width: 768px) 680px, 100vw";
+---
+<figure class="lights bleed-wide">
+  <div class="lights__stage">
+    <Image src={off} alt="The flight deck with All Lights On turned off." widths={widths} sizes={sizes} />
+    <Image src={on} alt="The same flight deck with All Lights On turned on. Indicator lights are lit across the panels." widths={widths} sizes={sizes} class="lights__on" />
+  </div>
+  <div class="lights__row">
+    <figcaption class="t-case-caption text-muted">While I can’t show you a live prototype, I made this button to show you how All Lights On worked.</figcaption>
+    <label class="lights__button">
+      <input type="checkbox" autocomplete="off" />
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path class="lights__bulb" d="M6 11.5c0-1.300-1.900-2.100-1.900-4.500a3.900 3.900 0 0 1 7.800 0c0 2.400-1.900 3.200-1.900 4.500z" />
+        <path d="M6.600 14h2.800" />
+      </svg>
+      All Lights On
+    </label>
+  </div>
+</figure>
+
+<style>
+  .lights { display: grid; gap: 12px; }
+  .lights__stage { position: relative; overflow: hidden; border-radius: 16px; box-shadow: var(--shadow-figure); }
+  .lights__stage :global(img) { display: block; width: 100%; height: auto; }
+  .lights__stage :global(.lights__on) { position: absolute; inset: 0; opacity: 0; transition: opacity 180ms ease-out; }
+  .lights:has(input:checked) :global(.lights__on) { opacity: 1; }
+
+  .lights__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; }
+  .lights__row figcaption { flex: 1 1 260px; }
+  .lights__button {
+    position: relative; display: inline-flex; align-items: center; gap: 6px;
+    padding: 7px 14px; border: 1px solid var(--color-accent); border-radius: 999px;
+    font-size: 15px; font-weight: 500; line-height: 1.4; color: var(--color-accent);
+    cursor: pointer; transition: transform 120ms ease-out;
+  }
+  .lights__button input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+  .lights__button:active { transform: scale(0.97); }
+  .lights__button:has(input:checked) { background: var(--color-accent); color: var(--color-paper); }
+  .lights__button:has(input:checked) .lights__bulb { fill: currentColor; }
+  .lights__button:has(input:focus-visible) { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) {
+    .lights__stage :global(.lights__on), .lights__button { transition: none; }
+  }
+</style>

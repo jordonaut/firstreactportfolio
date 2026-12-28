@@ -4,7 +4,7 @@ subtitle: "Designing a Lesson Interface to bolster Pilot Safety"
 role: "Product/UX Designer"
 tools: "Figma, React, Framer Motion"
 timeline: "MVP to release 6"
-outcome: "Adopted across the Learner Solutions platform"
+outcome: "Two other Boeing training products adopted the panel"
 hero:
   device: tablet
   image: ../../assets/projects/virtual-airplane/interface-design-two.png
@@ -18,22 +18,21 @@ card:
   eyebrow: "Product design / Training / Boeing"
   title: "The Lesson Panel"
   summary: "How I guided student pilots through a 3D flight deck streamed to iPad, from MVP to release 6."
-  result: "Other products in the program adopted the panel design."
+  result: "Two other Boeing training products adopted the panel."
   linkLabel: "See the panel in the flight deck"
 order: 5
 ---
+import AllLightsOn from "../../components/AllLightsOn.astro";
 import Figure from "../../components/Figure.astro";
 import PullQuote from "../../components/PullQuote.astro";
 import Tradeoff from "../../components/Tradeoff.astro";
 
 import chairFlyingExample from "../../assets/projects/virtual-airplane/chair-flying-example.jpg";
 import chairFlyingVid from "../../assets/projects/virtual-airplane/chair-flying-vid.jpeg";
-import interfaceDesignOne from "../../assets/projects/virtual-airplane/interface-design-one.png";
+import lessonPanelEarly from "../../assets/projects/virtual-airplane/lesson-panel-early.png";
 import interfaceDesignTwo from "../../assets/projects/virtual-airplane/interface-design-two.png";
 import lessonOverlayFeatures from "../../assets/projects/virtual-airplane/lesson-overlay-features.png";
 import lessonPanelDocumentation from "../../assets/projects/virtual-airplane/lesson-panel-documentation.png";
-import lightsOn from "../../assets/projects/virtual-airplane/lights-on.png";
-import lightsOff from "../../assets/projects/virtual-airplane/lights-off.png";
 import activePause from "../../assets/projects/virtual-airplane/active-pause.png";
 import gracefulError from "../../assets/projects/virtual-airplane/graceful-error-messages.png";
 import lessonPanelSizing from "../../assets/projects/virtual-airplane/lesson-panel-sizing.png";
@@ -57,7 +56,7 @@ The lesson interface needed to reflect this real-world multitasking, not flatten
 
 ## Designing the Lesson Overlay
 
-<Figure images={[{ src: interfaceDesignOne, alt: "Initial interface design of the Lesson Overlay", caption: "An early mockup of the redesigned Lesson Panel interface layered over the 3D Virtual Airplane simulation." }]} />
+<Figure images={[{ src: lessonPanelEarly, alt: "An early Lesson Panel over the 3D flight deck, shown on an iPad", caption: "An early mockup of the redesigned Lesson Panel interface layered over the 3D Virtual Airplane simulation." }]} />
 
 The Lesson Overlay wasn’t just another interface—it was the **core entry point** to the entire Virtual Airplane experience. Sitting on top of a real-time 3D flight simulation, the Lesson Panel guided pilots through training modules, procedural walkthroughs, and instructor-led lessons.
 
@@ -67,7 +66,7 @@ Getting the Lesson Panel right meant creating a layer that felt as immediate, gr
 
 Early UET sessions revealed critical usability friction. Some pilots mistook the Verify arrow for a progression button, bypassing verification entirely. Others overlooked supplemental attachments in the Lesson Panel. We redesigned affordances, added clear attachment indicators, and iterated on the verify interaction—reducing mis-clicks and improving completion fidelity in subsequent test cycles.
 
-<Figure images={[{ src: interfaceDesignTwo, alt: "Second Iteration design of the Lesson Overlay", caption: "Iterating on the Lesson Panel Design. This version was released with version 2.0 of the Virtual Airplane Experience." }]} />
+<Figure images={[{ src: interfaceDesignTwo, alt: "Second Iteration design of the Lesson Overlay", caption: "Iterating on the Lesson Panel Design. This version shipped in version 2.0 of Virtual Airplane." }]} />
 
 Because this was a **streaming experience**, we needed a way for users to toggle out of full immersion. I added a theater mode button next to the close icon—offering flexibility to instructors without compromising flow.
 
@@ -90,14 +89,11 @@ Each decision reflected ongoing collaboration between product, engineering, and 
 
 ## Key Features
 
-<Figure images={[
-  { src: lightsOff, alt: "Lights off in the cockpit simulator", caption: "The simulator was difficult to read in low light. I proposed a feature to simulate cockpit floodlights, which instantly improved legibility." },
-  { src: lightsOn, alt: "Lights on in the cockpit simulator", caption: "All Lights On feature dramatically improved cockpit legibility for training sessions." },
-]} />
+<AllLightsOn />
 
 ### All Lights On
 
-SMEs and customers said they couldn’t read the simulator. I proposed a feature to simulate cockpit floodlights. It required dev tradeoffs due to streaming constraints, but it was a small fix with big impact—instantly improving legibility.
+SMEs and customers said they couldn’t read the simulator. I proposed a feature that turns on the cockpit floodlights and the indicator lights together. It required dev tradeoffs due to streaming constraints, but it was a small fix with big impact—instantly improving legibility.
 
 <Figure images={[{ src: activePause, alt: "Active Pause feature in the Virtual Airplane interface", caption: "The Active Pause feature allowed instructors to pause the simulation without freezing all features, enabling continued exploration and interaction." }]} />
 
@@ -127,11 +123,10 @@ I designed the Lesson Panel to handle errors gracefully, providing clear feedbac
 
 ## Outcome
 
-The redesign launched with Release 5.2 and was adopted across the Learner Solutions platform:
+I worked on the Lesson Panel from the MVP to release 6. The redesign launched along the way, in release 5.2. Two other Boeing training products adopted the panel.
 
 - Reduced user confusion through standardization and clear focus tools
 - Improved instructional flexibility via role-aware controls
 - Increased trainee engagement by integrating the FCOM contextually
-- Adopted as a model by other Boeing design teams
 
 Sometimes good design is invisible. Sometimes it’s a button that just says “Lights On.”
