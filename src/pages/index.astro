@@ -1,9 +1,8 @@
 ---
 // Figma: "04 · Home page" (desktop), "05 · Home page (mobile)",
-// "04.2 · Home page (night)". Sections: hero + Now panel, Work
+// "04.2 · Home page (night)". Sections: hero + side panel, Work
 // (case cards), About me + My method, Writing.
 import BaseLayout from "../layouts/BaseLayout.astro";
-import MetaItem from "../components/MetaItem.astro";
 import Panel from "../components/Panel.astro";
 import Tag from "../components/Tag.astro";
 import ArrowLink from "../components/ArrowLink.astro";
@@ -21,12 +20,13 @@ const cards = projects.filter((p) => p.data.card);
 const ids = new Set(projects.map((p) => p.id));
 
 // Hero meta strip: leads to case studies first (design review rule).
-// A link only shows when that case study is published.
+// A link only shows when that case study is published. Each block is
+// one link, and each has its own call to action.
 const highlights = [
-  { label: "AI in practice", value: "Helping schools check AI-sourced data at Niche", slug: "niche-ai-verification" },
-  { label: "Data visualization", value: "Turning rankings PDFs into a self-serve report at Niche", slug: "niche-rankings-insights" },
-  { label: "Design systems", value: "Setting governance for Boeing’s Virtual Airplane", slug: "design-systems" },
-  { label: "Service design", value: "Turning a Seattle business directory into a service", slug: "the-connective" },
+  { label: "AI in practice", value: "Helping schools check what AI found about them", cta: "Meet the royal N", slug: "niche-ai-verification" },
+  { label: "Data visualization", value: "Charting what goes into a school’s rank", cta: "See the treemap", slug: "niche-rankings-insights" },
+  { label: "Design systems", value: "One table pattern for five Boeing products", cta: "See what we cut", slug: "design-systems" },
+  { label: "Service design", value: "Turning a Seattle business directory into a service", cta: "Why we said no", slug: "the-connective" },
 ];
 
 const method = [
@@ -50,23 +50,25 @@ const method = [
         <p class="t-lead max-w-[680px] text-ink">
           Nine years in product and UX design, built on 17 years in public health and community organizing. Most recently at Niche.com, where about 200 partner schools used the AI features I designed.
         </p>
-        <div class="grid grid-cols-2 gap-6 border-t border-rule pt-[18px] md:grid-cols-4">
-          {highlights.map((h) => (
-            <MetaItem label={h.label} value={h.value} href={ids.has(h.slug) ? `/projects/${h.slug}/` : undefined} />
+        <div class="grid grid-cols-2 gap-6 border-t border-rule pt-[18px] md:grid-cols-4 lg:max-[1180px]:grid-cols-2">
+          {highlights.filter((h) => ids.has(h.slug)).map((h) => (
+            <a href={`/projects/${h.slug}/`} class="group flex flex-col items-start gap-1">
+              <span class="t-result text-ink">{h.label}</span>
+              <span class="t-small text-ink-2">{h.value}</span>
+              <ArrowLink class="mt-auto pt-1.5">{h.cta}</ArrowLink>
+            </a>
           ))}
         </div>
       </div>
 
-      <!-- Now panel. On phones it follows the intro, per the design review. -->
-      <Panel title="Latest projects" href="/blog/" linkLabel={hasPosts ? "Explore the blog" : undefined} class="lg:w-[340px] lg:shrink-0 lg:self-start">
-        <MetaItem label="This site" value="Rebuilt in Astro with HTML, CSS, and a dash of JavaScript to add a bit of whimsy, but you can peruse the site without it." rule="top" />
-        <!-- Same heading style as the panel title. Side by side on tablets. -->
-        <p class="pt-3 pb-2 t-label text-accent">The Whimsy</p>
+      <!-- Side panel. On phones it follows the intro, per the design review. -->
+      <Panel title="Play with this site" class="lg:w-[340px] lg:shrink-0 lg:self-start">
+        <!-- Side by side on tablets -->
         <div class="md:max-lg:grid md:max-lg:grid-cols-2 md:max-lg:gap-x-6">
           <FunFacts />
           <ColorChanger />
         </div>
-        {hasPosts && <MetaItem label="Writing" value="Queer data stories" rule="top" />}
+        <p class="border-t border-rule pt-3 t-small text-muted">Rebuilt in Astro with HTML, CSS, and a dash of JavaScript to add a bit of whimsy, but you can peruse the site without it.</p>
       </Panel>
     </div>
   </section>
@@ -75,7 +77,10 @@ const method = [
   <section id="work" class="bg-mint pt-14 pb-16" aria-label="Work">
     <h2 class="sr-only">Work</h2>
     <div class="mx-auto flex w-full max-w-page flex-col gap-8 px-5 md:px-8 xl:px-0">
-      {cards.map((entry) => <CaseCard entry={entry} />)}
+      {cards.slice(0, 2).map((entry) => <CaseCard entry={entry} feature />)}
+      <div class="grid gap-8 md:grid-cols-2 md:max-lg:gap-6">
+        {cards.slice(2).map((entry) => <CaseCard entry={entry} />)}
+      </div>
     </div>
   </section>
 
