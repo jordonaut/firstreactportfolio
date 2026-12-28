@@ -6,7 +6,7 @@ export const site = {
   email: "jordan@smaragdine.net", // e.g. "hello@jordankgreen.com"
   linkedin: "https://www.linkedin.com/in/jordonaut", // full URL
   github: "", // hidden for now; restore with "https://github.com/jordonaut"
-  resume: "", // path to a PDF in /public, e.g. "/jordan-k-green-resume.pdf"
+  resume: "/jordan-k-green-resume.pdf", // path to a PDF in /public, e.g. "/jordan-k-green-resume.pdf"
 };
 
 export const nav = [

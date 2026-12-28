@@ -8,7 +8,7 @@ interface Props {
   title: string;
   description?: string;
 }
-const { title, description = "Jordan K. Green, product designer in Seattle. Design systems, training tools, and research for people under pressure." } = Astro.props;
+const { title, description = "Jordan K. Green, product designer in Seattle. AI features, design systems, and data visualization for health, education, and civic tech." } = Astro.props;
 const fullTitle = title === "Jordan K. Green" ? title : `${title} · Jordan K. Green`;
 const hasPosts = (await getPosts()).length > 0;
 const canonical = new URL(Astro.url.pathname, Astro.site);
