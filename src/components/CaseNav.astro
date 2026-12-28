@@ -23,11 +23,10 @@ const name = (e: CollectionEntry<"projects">) => e.data.card?.title ?? e.data.ti
 </nav>
 <style>
   .cnav__item { display: grid; gap: 4px; justify-items: start; padding-block: 14px; }
-  /* Long names wrap, and the arrow stays with the last word. */
-  .cnav :global(.arrow-link) { display: inline; color: var(--color-ink); text-decoration: none; }
-  .cnav :global(.arrow-link__arrow) { display: inline-block; }
-  .cnav :global(.arrow-link__arrow:first-child) { margin-right: 6px; }
-  .cnav :global(.arrow-link__arrow:last-child) { margin-left: 6px; }
+  /* Long names wrap. The back arrow sits by the first line, and the
+     next arrow sits by the last line. */
+  .cnav :global(.arrow-link) { align-items: flex-end; color: var(--color-ink); text-decoration: none; }
+  .cnav :global(.arrow-link--back) { align-items: flex-start; }
   .cnav__item + .cnav__item { border-top: 1px solid var(--color-rule); }
   @media (min-width: 640px) and (max-width: 1023px) {
     /* :not(.hidden) keeps the copy that is hidden at this size hidden. */
