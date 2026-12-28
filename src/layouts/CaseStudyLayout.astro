@@ -67,14 +67,14 @@ const facts = [
       <aside class="lg:sticky lg:top-6 lg:self-start">
         <div class="flex flex-col gap-4">
           {sections.length > 0 && (
-            <nav aria-label="On this page" class="rounded-[12px] border border-rule bg-surface px-4 pt-4 pb-3.5">
+            <nav data-section-menu aria-label="On this page" class="rounded-[12px] border border-rule bg-surface px-4 pt-4 pb-3.5">
               <p class="pb-2 t-label text-muted">On this page</p>
               <ol class="toc-list" style={`--rows:${Math.ceil(sections.length / 2)}`}>
                 {sections.map((s, i) => (
                   <li>
                     <a
                       href={`#${s.slug}`}
-                      class:list={["toc-item block border-l-[3px] border-transparent px-3 py-2 t-toc text-ink-2 hover:text-ink", i > 0 && "toc-item--ruled"]}
+                      class:list={["toc-item block px-3 py-2 t-toc text-ink-2 hover:text-ink", i > 0 && "toc-item--ruled"]}
                     >{s.label}</a>
                   </li>
                 ))}
@@ -92,12 +92,14 @@ const facts = [
     </div>
   </article>
 
+  <script is:inline src="/js/section-menu.js" defer></script>
   <style>
     .toc-item--ruled { border-top: 1px solid var(--color-rule); }
-    /* Marks the section you are reading, with no script. Browsers
-       that do not know this rule keep the plain menu. */
-    .toc-list { scroll-target-group: auto; }
-    .toc-item:target-current { border-left-color: var(--color-accent); color: var(--color-ink); font-weight: 600; }
+    /* The section you are reading. public/js/section-menu.js sets
+       aria-current. Only where the menu stays on screen (1024px and up). */
+    @media (min-width: 1024px) {
+      .toc-item[aria-current] { background: var(--color-mint); color: var(--color-ink); font-weight: 600; }
+    }
     @media (min-width: 768px) and (max-width: 1023px) {
       .toc-list { display: grid; grid-template-rows: repeat(var(--rows), auto); grid-auto-flow: column; grid-auto-columns: 1fr; column-gap: 24px; }
       .toc-item { border-top: 1px solid var(--color-rule); }
