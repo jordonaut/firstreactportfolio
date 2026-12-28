@@ -31,6 +31,9 @@
     document.querySelectorAll("[data-color-changer] input").forEach(function (input) {
       input.checked = input.value === root.dataset[input.dataset.sets];
     });
+    document.querySelectorAll("[data-theme-toggle]").forEach(function (button) {
+      button.setAttribute("aria-pressed", root.dataset.theme === "night");
+    });
     showName(root.dataset.color);
   }
 
@@ -75,7 +78,12 @@
     menu.querySelector("summary").focus();
   });
 
-  // The color changer: a dot, or the sun and moon
+  // The day/night button in the header
+  document.addEventListener("click", function (event) {
+    if (event.target.closest("[data-theme-toggle]")) set("theme", root.dataset.theme === "night" ? "day" : "night");
+  });
+
+  // The color changer: a dot
   document.addEventListener("change", function (event) {
     var key = event.target.dataset.sets;
     if (key) set(key, event.target.value);
