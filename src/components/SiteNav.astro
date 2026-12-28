@@ -1,8 +1,8 @@
 ---
 // Figma: "17.1 · Site menu (JKG Edits)".
-// One header at every size: the name, "Email me", and a hamburger menu.
-// The menu has the links first. The color changer and fun facts are at
-// the bottom, as a surprise (Jordan, Dec 28, 2026).
+// From 768px: Work, About, Résumé, and "Email me" are plain text links in
+// the bar. The menu button holds the fun things: the color changer and fun
+// facts. Phones: the links are in the menu too, above the fun things.
 // <details> opens and closes the panel, so it works without JavaScript.
 // theme.js also closes it with Escape, a click outside, or a link.
 import ColorChanger from "./ColorChanger.astro";
@@ -22,16 +22,27 @@ const links = [
   ...nav.filter((item) => hasPosts || item.href !== "/blog/"),
   ...(site.resume ? [{ href: site.resume, label: "Résumé" }] : []),
 ];
+
+// Every link looks the same: plain text, then green and underlined on hover.
+const look = "t-nav text-ink decoration-accent underline-offset-8 hover:text-accent hover:underline aria-[current]:font-semibold aria-[current]:underline aria-[current]:decoration-2";
+const bar = `inline-block py-2.5 ${look}`;
+const row = `block py-3 ${look}`;
 ---
 <header class="mx-auto w-full max-w-page px-5 md:px-8 xl:px-0">
-  <nav class="flex items-center justify-between py-4 md:py-6" aria-label="Main">
-    <a href="/" class="flex items-baseline gap-3.5 whitespace-nowrap">
-      <span class="t-h3 text-ink text-[16px]! min-[360px]:text-[20px]! md:text-[24px]!">{site.name}</span>
-      <span class="t-small hidden text-muted lg:inline">{site.tagline}</span>
+  <nav class="flex items-center justify-between py-4 md:py-5" aria-label="Main">
+    <a href="/" class="flex flex-col whitespace-nowrap">
+      <span class="t-h3 text-ink">{site.name}</span>
+      <span class="t-small text-muted">{site.tagline}</span>
     </a>
 
-    <div class="flex items-center gap-2 md:gap-3">
-      {site.email && <Fragment set:html={`<a href="${encode(`mailto:${site.email}`)}" class="press inline-flex min-h-11 items-center whitespace-nowrap rounded-full border border-accent bg-accent px-4 py-2 t-nav text-paper max-[359px]:px-3 underline-offset-4 hover:underline md:px-5">Email me</a>`} />}
+    <div class="flex items-center gap-7">
+      <!-- Links in the bar, tablet and desktop -->
+      <ul class="hidden items-center gap-7 md:flex">
+        {links.map(({ href, label }) => (
+          <li><a href={href} aria-current={current(href)} class={bar}>{label}</a></li>
+        ))}
+        {site.email && <li><Fragment set:html={`<a href="${encode(`mailto:${site.email}`)}" class="${bar}">Email me</a>`} /></li>}
+      </ul>
 
       <details data-menu class="relative">
         <summary class="press grid size-11 cursor-pointer list-none place-items-center rounded-full border border-rule text-ink hover:border-accent hover:text-accent [&::-webkit-details-marker]:hidden">
@@ -41,16 +52,15 @@ const links = [
           </svg>
         </summary>
         <div class="absolute top-full right-0 z-40 mt-2 w-[min(80vw,320px)] rounded-[12px] border border-rule bg-surface px-4 py-2 shadow-card">
-          <ul>
+          <!-- Links, phones only -->
+          <ul class="md:hidden">
             {links.map(({ href, label }) => (
-              <li class="border-b border-rule last:border-b-0">
-                <a href={href} aria-current={current(href)} class="block py-3 t-nav text-ink decoration-accent underline-offset-8 hover:text-accent aria-[current]:font-semibold aria-[current]:underline aria-[current]:decoration-2">{label}</a>
-              </li>
+              <li class="border-b border-rule"><a href={href} aria-current={current(href)} class={row}>{label}</a></li>
             ))}
+            {site.email && <li><Fragment set:html={`<a href="${encode(`mailto:${site.email}`)}" class="${row}">Email me</a>`} /></li>}
           </ul>
-          <ColorChanger inMenu />
+          <ColorChanger inMenu class="md:border-t-0" />
           <FunFacts inMenu />
-          <p class="border-t border-rule py-3 t-small text-muted">Rebuilt in Astro with HTML, CSS, and a dash of JavaScript to add a bit of whimsy, but you can peruse the site without it.</p>
         </div>
       </details>
     </div>

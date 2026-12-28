@@ -53,6 +53,9 @@ if (facts.length === 0) {
   @media (width < 48rem) {
     .in-menu:not(.on) li:nth-child(n + 2) { display: none; }
   }
+  @media (width >= 48rem) {
+    .in-menu:not(.on) { border-top-width: 0; } /* first in the menu, so no line above */
+  }
   li + li { margin-top: 0.5rem; }
 
   /* Script on: every fact shares one grid cell. The hidden list keeps the
