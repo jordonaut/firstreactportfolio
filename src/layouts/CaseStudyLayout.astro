@@ -21,7 +21,7 @@ interface Props {
 const { entry, headings, next, prev } = Astro.props;
 const d = entry.data;
 
-// Side menu labels: the eyebrow part of "## Eyebrow: Heading"
+// Side menu labels: the label part of "## Label: Heading"
 const sections = headings
   .filter((h) => h.depth === 2)
   .map((h) => ({ slug: h.slug, label: h.text.includes(": ") ? h.text.split(": ")[0] : h.text }));

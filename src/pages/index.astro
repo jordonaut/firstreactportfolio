@@ -37,10 +37,11 @@ const method = [
 ];
 ---
 <BaseLayout title="Jordan K. Green">
+  <div class="home">
   <!-- Hero -->
-  <section class="mx-auto w-full max-w-page px-5 md:px-8 xl:px-0">
-    <div class="flex flex-col gap-10 border-t border-rule pt-8 pb-14 lg:flex-row lg:gap-14 lg:pt-12">
-      <div class="flex min-w-0 flex-1 flex-col gap-4">
+  <section class="home__hero mx-auto w-full max-w-page px-5 md:px-8 xl:px-0">
+    <div class="home__hero-row flex flex-col gap-10 border-t border-rule pt-8 pb-14 lg:flex-row lg:gap-14 lg:pt-12">
+      <div class="home__intro flex min-w-0 flex-1 flex-col gap-4">
         <p class="t-lead text-ink-2">Hi, I’m Jordan. I help people do good.</p>
         <h1 class="t-h1 max-w-[680px] text-balance text-ink">Product designer for health, education, and civic tech.</h1>
         <!-- Hand-drawn mark, exported from Figma -->
@@ -61,8 +62,8 @@ const method = [
         </div>
       </div>
 
-      <!-- Side panel. On phones it follows the intro, per the design review. -->
-      <Panel title="Play with this site" class="lg:w-[340px] lg:shrink-0 lg:self-start">
+      <!-- Side panel. On phones it comes after the case studies (Jordan, Dec 28, 2026). -->
+      <Panel title="Play with this site" class="home__play lg:w-[340px] lg:shrink-0 lg:self-start">
         <!-- Side by side on tablets -->
         <div class="md:max-lg:grid md:max-lg:grid-cols-2 md:max-lg:gap-x-6">
           <FunFacts />
@@ -74,7 +75,7 @@ const method = [
   </section>
 
   <!-- Work -->
-  <section id="work" class="bg-mint pt-14 pb-16" aria-label="Work">
+  <section id="work" class="home__work bg-mint pt-14 pb-16" aria-label="Work">
     <h2 class="sr-only">Work</h2>
     <div class="mx-auto flex w-full max-w-page flex-col gap-8 px-5 md:px-8 xl:px-0">
       {cards.slice(0, 2).map((entry) => <CaseCard entry={entry} feature />)}
@@ -86,10 +87,10 @@ const method = [
   </section>
 
   <!-- About me -->
-  <section id="about" class="mx-auto w-full max-w-page px-5 py-16 md:px-8 md:py-24 xl:px-0">
+  <section id="about" class="home__about mx-auto w-full max-w-page px-5 py-16 md:px-8 md:py-24 xl:px-0">
     <div class="flex flex-col gap-12 lg:flex-row lg:gap-20">
       <div class="flex flex-1 flex-col gap-4">
-        <SectionHeading eyebrow="About me">I learned research in clinics, coalitions, and community rooms.</SectionHeading>
+        <SectionHeading>I learned research in clinics, coalitions, and community rooms.</SectionHeading>
         <p class="t-case-prose text-ink">
           I worked in health equity and organizing with LGBTQ and BIPOC communities, including public health work in Oregon and Multnomah County. I co-owned a worker-owned design cooperative and have brought that practice to Boeing, Niche, and the City of Seattle.
         </p>
@@ -100,7 +101,7 @@ const method = [
         <ol class="md:max-lg:grid md:max-lg:grid-cols-2 md:max-lg:gap-x-6">
           {method.map((m) => (
             <li class="flex gap-[18px] border-t border-rule py-3.5">
-              <span class="t-result text-accent">{m.n}</span>
+              <span class="t-result w-5 shrink-0 text-accent [font-variant-numeric:lining-nums_tabular-nums]">{m.n}</span>
               <div class="flex flex-col gap-0.5">
                 <p class="t-body text-ink">{m.title}</p>
                 <p class="t-small text-ink-2">{m.body}</p>
@@ -119,7 +120,7 @@ const method = [
     <section class="bg-surface py-16 md:py-[88px]">
       <div class="mx-auto w-full max-w-page px-5 md:px-8 xl:px-0">
         <div class="flex max-w-[680px] flex-col gap-4">
-          <SectionHeading eyebrow="Writing">Charts in the spirit of W.E.B. Du Bois, built in code.</SectionHeading>
+          <SectionHeading>Charts in the spirit of W.E.B. Du Bois, built in code.</SectionHeading>
           <p class="t-case-prose text-ink">Data visualization on queer issues, with original research from community surveys.</p>
           <div class="flex flex-wrap gap-x-4 gap-y-1.5">
             <Tag>Data viz</Tag><Tag>Queer data</Tag><Tag>Design systems</Tag><Tag>Astro</Tag>
@@ -129,4 +130,19 @@ const method = [
       </div>
     </section>
   )}
+  </div>
 </BaseLayout>
+
+<style>
+  /* Phones: the hero box steps aside, so the side panel can move below
+     the case studies. There is still only one copy of the panel. */
+  @media (max-width: 767px) {
+    .home { display: flex; flex-direction: column; }
+    .home__hero, .home__hero-row { display: contents; }
+    .home__intro { margin-inline: 20px; padding-block: 32px 56px; border-top: 1px solid var(--color-rule); }
+    .home > :global(*) { order: 3; }
+    .home__intro { order: 0; }
+    .home__work { order: 1 !important; }
+    .home__hero-row > :global(.home__play) { order: 2; margin: 48px 20px 0; }
+  }
+</style>

@@ -7,11 +7,16 @@
 // theme.js also closes it with Escape, a click outside, or a link.
 import ColorChanger from "./ColorChanger.astro";
 import FunFacts from "./fun-facts/FunFacts.astro";
-import { site, nav } from "../data/site";
+import { site, nav, encode } from "../data/site";
 import { getPosts } from "../lib/content";
 
 // The Writing link stays hidden until the first post is published.
 const hasPosts = (await getPosts()).some((p) => !p.data.draft);
+
+// "page" is the page itself. "true" is a page inside that section.
+const path = Astro.url.pathname;
+const current = (href: string) =>
+  href === path ? "page" : href === "/#work" && path.startsWith("/projects/") ? "true" : undefined;
 
 const links = [
   ...nav.filter((item) => hasPosts || item.href !== "/blog/"),
@@ -29,10 +34,10 @@ const links = [
     <!-- Links in the bar, tablet and desktop -->
     <ul class="hidden items-center gap-7 md:flex">
       {links.map(({ href, label }) => (
-        <li><a href={href} class="t-nav text-ink underline-offset-4 hover:underline">{label}</a></li>
+        <li><a href={href} aria-current={current(href)} class="t-nav text-ink decoration-accent underline-offset-8 hover:underline aria-[current]:font-semibold aria-[current]:underline aria-[current]:decoration-2">{label}</a></li>
       ))}
       {site.email && (
-        <li class="-mr-3.5"><a href={`mailto:${site.email}`} class="press inline-flex rounded-full border border-accent bg-accent px-4 py-2 t-nav text-paper underline-offset-4 hover:underline">Email me</a></li>
+        <li class="-mr-3.5"><Fragment set:html={`<a href="${encode(`mailto:${site.email}`)}" class="press inline-flex rounded-full border border-accent bg-accent px-4 py-2 t-nav text-paper underline-offset-4 hover:underline">Email me</a>`} /></li>
       )}
     </ul>
 
@@ -52,11 +57,11 @@ const links = [
         <ul class="border-t border-rule md:hidden">
           {links.map(({ href, label }) => (
             <li class="border-b border-rule last:border-b-0">
-              <a href={href} class="block py-3 t-nav text-ink hover:text-accent">{label}</a>
+              <a href={href} aria-current={current(href)} class="block py-3 t-nav text-ink decoration-accent underline-offset-8 hover:text-accent aria-[current]:font-semibold aria-[current]:underline aria-[current]:decoration-2">{label}</a>
             </li>
           ))}
           {site.email && (
-            <li class="py-3"><a href={`mailto:${site.email}`} class="flex justify-center rounded-full border border-rule px-3 py-2 t-nav text-ink hover:border-accent hover:text-accent">Email me</a></li>
+            <li class="py-3"><Fragment set:html={`<a href="${encode(`mailto:${site.email}`)}" class="flex justify-center rounded-full border border-rule px-3 py-2 t-nav text-ink hover:border-accent hover:text-accent">Email me</a>`} /></li>
           )}
         </ul>
       </div>

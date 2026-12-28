@@ -14,3 +14,8 @@ export const nav = [
   { href: "/blog/", label: "Writing" },
   { href: "/about/", label: "About" },
 ];
+
+// Writes text as HTML codes. People and screen readers get the normal
+// address. Many spam bots only look for plain text and skip it.
+export const encode = (text: string) =>
+  Array.from(text, (c) => `&#${c.codePointAt(0)};`).join("");

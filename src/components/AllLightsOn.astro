@@ -10,7 +10,7 @@ const sizes = "(min-width: 1200px) 888px, (min-width: 768px) 680px, 100vw";
 ---
 <figure class="lights bleed-wide">
   <div class="lights__stage">
-    <Image src={off} alt="The flight deck with All Lights On turned off." widths={widths} sizes={sizes} />
+    <Image src={off} alt="The flight deck with All Lights On turned off." widths={widths} sizes={sizes} class="lights__off" />
     <Image src={on} alt="The same flight deck with All Lights On turned on. Indicator lights are lit across the panels." widths={widths} sizes={sizes} class="lights__on" />
   </div>
   <div class="lights__row">
@@ -30,8 +30,10 @@ const sizes = "(min-width: 1200px) 888px, (min-width: 768px) 680px, 100vw";
   .lights { display: grid; gap: 12px; }
   .lights__stage { position: relative; overflow: hidden; border-radius: 16px; box-shadow: var(--shadow-figure); }
   .lights__stage :global(img) { display: block; width: 100%; height: auto; }
-  .lights__stage :global(.lights__on) { position: absolute; inset: 0; opacity: 0; transition: opacity 180ms ease-out; }
-  .lights:has(input:checked) :global(.lights__on) { opacity: 1; }
+  /* visibility hides the picture that is not showing from screen readers too. */
+  .lights__stage :global(.lights__on) { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity 180ms ease-out, visibility 180ms; }
+  .lights:has(input:checked) :global(.lights__on) { opacity: 1; visibility: visible; }
+  .lights:has(input:checked) :global(.lights__off) { visibility: hidden; transition: visibility 0s 180ms; }
 
   .lights__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; }
   .lights__row figcaption { flex: 1 1 260px; }
@@ -47,6 +49,6 @@ const sizes = "(min-width: 1200px) 888px, (min-width: 768px) 680px, 100vw";
   .lights__button:has(input:checked) .lights__bulb { fill: currentColor; }
   .lights__button:has(input:focus-visible) { outline: 2px solid var(--color-accent); outline-offset: 3px; }
   @media (prefers-reduced-motion: reduce) {
-    .lights__stage :global(.lights__on), .lights__button { transition: none; }
+    .lights__stage :global(img), .lights__button { transition: none !important; }
   }
 </style>

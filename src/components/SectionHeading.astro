@@ -1,16 +1,14 @@
 ---
-// Figma: "Section heading". Eyebrow (Label style, accent) over a
-// heading. Eyebrows are labels, never tags.
+// Figma: "Section heading". One heading. An optional label starts the
+// same line in a light weight ("Problem: The same parts, ..."), so it
+// reads as part of the heading and not as a small line above it.
 interface Props {
-  eyebrow?: string;
+  label?: string;
   id?: string;
   as?: "h1" | "h2" | "h3";
   size?: "case" | "h2"; // case = Case/H2 (30px), h2 = H2 (36px)
   class?: string;
 }
-const { eyebrow, id, as: Heading = "h2", size = "case", class: className } = Astro.props;
+const { label, id, as: Heading = "h2", size = "case", class: className } = Astro.props;
 ---
-<div class:list={["flex flex-col gap-2", className]}>
-  {eyebrow && <p class="t-label text-accent">{eyebrow}</p>}
-  <Heading id={id} class:list={[size === "case" ? "t-case-h2" : "t-h2", "text-ink"]}><slot /></Heading>
-</div>
+<Heading id={id} class:list={[size === "case" ? "t-case-h2" : "t-h2", "text-balance text-ink", className]}>{label && <Fragment><span class="font-light text-accent">{label}:</span>{" "}</Fragment>}<slot /></Heading>

@@ -28,8 +28,10 @@ const title = c.title.replace(/-/g, "-\u2060");
     <DeviceMockup device={c.device} image={c.image} position={c.imagePosition} />
   </div>
   <div class="case-card__text">
-    <p class="t-label text-ink-2">{c.eyebrow}</p>
-    <h3 class:list={[feature ? "t-h2" : "t-h3", "text-balance text-ink"]}>{title}</h3>
+    <div class="flex flex-col gap-1">
+      <h3 class:list={[feature ? "t-h2" : "t-h3", "text-balance text-ink"]}>{title}</h3>
+      <p class="t-small text-muted">{c.eyebrow}</p>
+    </div>
     <p class:list={[feature ? "t-lead" : "t-body", "text-ink-2"]}>{c.summary}</p>
     {c.result && <p class="case-card__result t-body text-ink">{c.result}</p>}
     <p class="t-small text-muted">{c.role ?? d.role}{d.timeline && <Fragment><br />{d.timeline}</Fragment>}</p>
