@@ -1,0 +1,32 @@
+---
+// Lesson Panel: the three heights the team discussed, on one iPad screen.
+// Small and half are drawn to scale from the release screens (1194 x 834).
+const options = [
+  { h: 204, label: "Small", note: "The team lead’s choice" },
+  { h: 818, label: "Entire left side", note: "The head designer’s choice" },
+  { h: 409, label: "Half the screen", note: "What we shipped", shipped: true },
+];
+---
+<figure class="heights not-prose">
+  <div class="heights__row">
+    {options.map((o) => (
+      <div class="heights__item">
+        <svg viewBox="0 0 1194 834" role="img" aria-label={`${o.label}. ${o.note}.`}>
+          <rect x="6" y="6" width="1182" height="822" rx="44" class="screen" />
+          <rect x="26" y={808 - o.h * 0.955} width="360" height={o.h * 0.955} rx="18" class:list={["panel", o.shipped && "panel--shipped"]} />
+        </svg>
+        <p class="t-result text-ink">{o.label}</p>
+        <p class="t-case-caption text-muted">{o.note}</p>
+      </div>
+    ))}
+  </div>
+  <figcaption class="t-case-caption text-muted">Three heights, one iPad. This is a diagram, not the original mockups.</figcaption>
+</figure>
+<style>
+  .heights { display: grid; gap: 16px; }
+  .heights__row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  svg { display: block; width: 100%; height: auto; margin-bottom: 10px; }
+  .screen { fill: var(--color-surface); stroke: var(--color-ink-2); stroke-width: 8; }
+  .panel { fill: var(--color-mint); stroke: var(--color-accent); stroke-width: 6; }
+  .panel--shipped { fill: var(--color-accent); }
+</style>

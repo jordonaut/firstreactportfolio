@@ -1,0 +1,29 @@
+---
+// "Go deeper" panel for case studies: the process detail stays on the page,
+// closed until a reader asks for it. Native <details>, so no JavaScript.
+interface Props { title: string }
+const { title } = Astro.props;
+---
+<details class="deeper">
+  <summary>
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+      <path d="M2.500 8h11" /><path class="deeper__v" d="M8 2.500v11" />
+    </svg>
+    <span><span class="deeper__cue">Go deeper:</span> {title}</span>
+  </summary>
+  <div class="deeper__body"><slot /></div>
+</details>
+
+<style>
+  .deeper { max-width: 680px; border-block: 1px solid var(--color-rule); }
+  .deeper + .deeper { margin-top: 0; border-top: 0; }
+  summary { display: flex; align-items: flex-start; gap: 12px; padding: 14px 0; cursor: pointer; list-style: none; font-size: 17px; font-weight: 600; line-height: 1.4; color: var(--color-ink); }
+  summary::-webkit-details-marker { display: none; }
+  summary svg { flex: none; margin-top: 4px; color: var(--color-accent); }
+  .deeper__cue { font-weight: 400; color: var(--color-accent); }
+  summary:hover span { text-decoration: underline; text-underline-offset: 4px; }
+  summary:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; border-radius: 4px; }
+  .deeper[open] .deeper__v { display: none; }
+  .deeper__body { max-width: 620px; padding: 2px 0 22px 28px; font-size: 17px; line-height: 1.6; }
+  .deeper__body > :global(* + *) { margin-top: 14px; }
+</style>

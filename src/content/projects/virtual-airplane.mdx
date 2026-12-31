@@ -1,137 +1,169 @@
 ---
-title: "The Lesson Panel"
-subtitle: "Six weeks on a light switch, and other small controls that helped student pilots find their place in a 3D flight deck"
+title: "Redesigning the Lesson Panel"
+subtitle: "From a small MVP to the main control for a 3D flight deck"
 role: "Product designer, Boeing"
-tools: "Figma, React, Framer Motion"
+tools: "Figma"
 timeline: "MVP to release 6"
-outcome: "Two other Boeing training products adopted the panel"
-short:
-  problem: "Student pilots learned procedures by pointing at paper posters of a cockpit. On an iPad, they had to follow a lesson and work a 3D flight deck at the same time."
-  decision: "Keep the panel quiet. Make “verify” hard to mistake for “next,” and add controls only where testing or instructors showed a need."
-  result: "I worked on it from the MVP to release 6. Two other Boeing training products adopted the panel."
+outcome: "Two other Boeing training products adopted the design"
 preview: "/link-previews/virtual-airplane.png"
 hero:
   device: tablet
-  image: ../../assets/projects/virtual-airplane/interface-design-two.png
-  alt: "The Lesson Panel over the 3D flight deck"
+  image: ../../assets/projects/virtual-airplane/redesign-after.png
+  alt: "The redesigned Lesson Panel over the 3D flight deck. It fills half the height of the screen."
   position: "left center"
 card:
   color: sky
   device: tablet
-  image: ../../assets/projects/virtual-airplane/interface-design-two.png
+  image: ../../assets/projects/virtual-airplane/redesign-after.png
   imagePosition: "left center"
   eyebrow: "Product design / Training / Boeing"
-  title: "The Lesson Panel"
+  title: "Redesigning the Lesson Panel"
   role: "Product designer, Boeing"
-  summary: "How I guided student pilots through a 3D flight deck streamed to iPad, from MVP to release 6."
-  result: "Two other Boeing training products adopted the panel."
+  summary: "How I led the Lesson Panel from a small MVP to the main control for a 3D flight deck."
+  result: "Two other Boeing training products adopted the design."
   linkLabel: "See the panel in the flight deck"
 order: 5
 ---
 import AllLightsOn from "../../components/AllLightsOn.astro";
 import Figure from "../../components/Figure.astro";
-import Tradeoff from "../../components/Tradeoff.astro";
+import GoDeeper from "../../components/GoDeeper.astro";
+import PanelHeights from "../../components/PanelHeights.astro";
+import original from "../../assets/projects/virtual-airplane/redesign-original.png";
+import full from "../../assets/projects/virtual-airplane/redesign-after-full.png";
+import upcoming from "../../assets/projects/virtual-airplane/redesign-state-upcoming.png";
+import active from "../../assets/projects/virtual-airplane/redesign-state-active.png";
+import completed from "../../assets/projects/virtual-airplane/redesign-state-completed.png";
+import noteYellow from "../../assets/projects/virtual-airplane/redesign-note-yellow.png";
+import noteBlue from "../../assets/projects/virtual-airplane/redesign-note-blue.png";
+import noteShipped from "../../assets/projects/virtual-airplane/redesign-note-shipped.png";
+import placement from "../../assets/projects/virtual-airplane/redesign-placement.png";
+import before from "../../assets/projects/virtual-airplane/redesign-before.png";
+import after from "../../assets/projects/virtual-airplane/redesign-after.png";
+import docHeight from "../../assets/projects/virtual-airplane/redesign-doc-height.png";
+import docBehavior from "../../assets/projects/virtual-airplane/redesign-doc-behavior.png";
+import pause from "../../assets/projects/virtual-airplane/redesign-pause.png";
+import chair from "../../assets/projects/virtual-airplane/chair-flying-example.jpg";
 
-import chairFlyingExample from "../../assets/projects/virtual-airplane/chair-flying-example.jpg";
-import chairFlyingVid from "../../assets/projects/virtual-airplane/chair-flying-vid.jpeg";
-import lessonPanelEarly from "../../assets/projects/virtual-airplane/lesson-panel-early.png";
-import interfaceDesignTwo from "../../assets/projects/virtual-airplane/interface-design-two.png";
-import lessonOverlayFeatures from "../../assets/projects/virtual-airplane/lesson-overlay-features.png";
-import lessonPanelDocumentation from "../../assets/projects/virtual-airplane/lesson-panel-documentation.png";
-import activePause from "../../assets/projects/virtual-airplane/active-pause.png";
-import gracefulError from "../../assets/projects/virtual-airplane/graceful-error-messages.png";
-import lessonPanelSizing from "../../assets/projects/virtual-airplane/lesson-panel-sizing.png";
+I led the redesign of the Lesson Panel, which guides student pilots through a procedure on a 3D flight deck. By release 6, it filled half the height of an iPad, reserved blue for interaction, and held the simulation controls in one row.
 
-## Context: Practice before the simulator
-
-After the 737 MAX crashes, Boeing made pilot training a pillar of its safety commitments. Virtual Airplane came out of that work. It puts a flight deck on an iPad, so student pilots can practice procedures before they step into a simulator.
-
-Every aircraft model has its own procedures, and pilots need to know them almost by instinct. To practice outside class, many of them "chair fly." They sit in front of a poster of the cockpit and point at each control in order.
+The MVP had a few lines of instruction, a text size button, and Next. It needed to do more, but the panel covers what it teaches. So how much of the flight deck should it take?
 
 <Figure images={[
-  { src: chairFlyingExample, alt: "A pilot in a chair, pointing at a printed cockpit poster", caption: "Chair flying: rehearsing a procedure in front of a printed cockpit." },
-  { src: chairFlyingVid, alt: "A homemade cockpit setup from a chair flying video", caption: "Some setups get elaborate, and a little funny." },
+  { src: original, alt: "The original Lesson Panel: two lines of a step, a text size button, and Next", caption: "Before: the original panel, at the same scale." },
+  { src: full, alt: "The redesigned Lesson Panel with a full step, a caution, the next step, four controls, and three notices above it: sound, simulation paused, and an error message", caption: "After: the redesigned panel, with every control and notice showing." },
 ]} />
 
-Our team watched classes, interviewed student pilots, and worked closely with Boeing's instructors. Student pilots split their attention between the controls, the lesson, and the flight crew operations manual (FCOM). The Lesson Panel had to hold that lesson without covering the flight deck.
+## Color: Blue means you can act
 
-## Finding: Some pilots skipped the safety step
+A blue arrow marked the current step, and the Verify button was also blue. In testing, one participant chose the arrow and missed the actual button.
 
-In early user testing, some pilots mistook the Verify arrow for a "next" button. They moved on without checking the control they had just set. In a procedure, that check is the point.
+I changed the arrow to dark gray and reserved blue for interaction. Later I saw fewer mistaken taps, but did not measure them.
 
-Others missed the attachments that came with a step.
+**The trade-off:** a gray arrow is easier to overlook, so every state has its own icon: a dot, an arrow, or a green check.
 
-I redesigned the Verify control so it no longer looked like a way forward, and I added a clear sign that a step has an attachment. In later rounds, we saw fewer mistaken taps, and more pilots finished the verify step.
+<Figure images={[
+  { src: upcoming, alt: "An upcoming step in light gray, with a small gray dot", caption: "Upcoming" },
+  { src: active, alt: "The active step in dark text, with a dark gray arrow", caption: "Active" },
+  { src: completed, alt: "A completed step in light gray, with a green check", caption: "Completed" },
+]} />
 
-<Figure wide images={[{ src: interfaceDesignTwo, alt: "The second version of the Lesson Panel over the flight deck", caption: "The second version. It shipped in Virtual Airplane." }]} />
+<GoDeeper title="finding the attachments">
 
-## The panel: Quiet on purpose
+In testing, a participant scrolled through the panel and saw no sign that the lesson had attachments. They were in the menu. I added a blue dot to the menu icon, so it appears only when a lesson has something to open.
 
-The Lesson Panel is how a student pilot moves through Virtual Airplane. It sits on top of a live 3D flight deck and carries the lesson, step by step.
+</GoDeeper>
 
-The flight deck streams to the iPad, so nobody needs expensive hardware to run it. The panel on top had to feel as steady and predictable as the flight deck itself. Any friction in it would pull a student pilot out of the lesson.
+## Notes: A workshop changed the pattern
 
-<Figure wide images={[{ src: lessonPanelEarly, alt: "An early Lesson Panel over the 3D flight deck, shown on an iPad", caption: "An early mockup of the redesigned panel." }]} />
+Notes got buried inside a step. I tried a yellow note, like a real sticky note, and a blue one from the pilots' handbook. Then a reviewer pointed out that colors carry specific meanings at different airlines.
 
-I also added a theater mode button beside the close icon. It let people step out of full immersion without closing the lesson.
+I facilitated a workshop in November 2023, and notes became a step of their own.
 
-## Controls: Small parts that did real work
+**The trade-off:** we kept the yellow, so a label and an icon carry the meaning too.
 
-### All Lights On
+<Figure images={[
+  { src: noteYellow, alt: "A panel with a yellow note inside the current step", caption: "Explored: a yellow note inside the step." },
+  { src: noteBlue, alt: "A panel with a light blue note inside the current step", caption: "Explored: a blue note, from the pilots’ handbook." },
+  { src: noteShipped, alt: "The release 6 panel with a yellow caution as a separate step", caption: "Shipped: a step of its own, with a label and an icon." },
+]} />
 
-Subject matter experts and customers told us they could not read the flight deck. I proposed one control that turns on the cockpit floodlights and the indicator lights together. Streaming limits meant tradeoffs with the developers. I spent six weeks on what is, in the end, a light switch.
+## Lights: Press and hold became a tap
+
+People could not read the flight deck labels, so I proposed an All Lights On button. The panel was an overlay on a streaming service, which made press and hold difficult to build, so we chose a toggle. The lights responded slowly, so the icon had to indicate their state. I negotiated its spacing from 16 pixels to 24, to protect the touch area.
+
+**The trade-off:** a toggle can stay on, and the lights disabled the control highlights. It took six weeks to design a light switch.
 
 <AllLightsOn />
 
-### Active Pause
+## Placement: Keep the flight deck clear
 
-Instructors needed to stop the lesson and keep talking about the flight deck. Active Pause holds the lesson in place and still lets the class look around and try controls.
+Student pilots got lost in the 3D view, so I proposed a button to refocus the camera. I explored moving the controls onto the flight deck, but reviewers questioned the placement. So the controls returned to the panel, which now needed more room.
 
-<Figure wide images={[{ src: activePause, alt: "Active Pause in the Virtual Airplane interface", caption: "Active Pause, with the simulation on hold." }]} />
-
-### Lesson panel sizing
-
-I set standard sizes for the panel, so a lesson looked the same across training teams and devices.
-
-<Figure wide images={[{ src: lessonPanelSizing, alt: "Lesson Panel sizes in the Virtual Airplane interface", caption: "Standard sizes for the panel." }]} />
-
-### Error messages
-
-When a lesson went off track, the panel said what happened and what to do next, so nobody lost their place.
-
-<Figure wide images={[{ src: gracefulError, alt: "An error message in the Virtual Airplane interface", caption: "An error message that keeps the student pilot in the lesson." }]} />
-
-## Priorities: What shipped first, and what waited
-
-Active Pause and the Focus button came first, because testing showed that instructors needed them. All Lights On followed, after strong feedback from subject matter experts. Advanced skins and themes waited. They did less for learning.
-
-As the list grew, I built a sandbox to try features together. I also wrote one document that recorded what each part was for, how it behaved, and what it meant for the engineers.
-
-<Figure images={[
-  { src: lessonOverlayFeatures, alt: "A sandbox view of the Lesson Panel features", caption: "The sandbox, as the list of features grew." },
-  { src: lessonPanelDocumentation, alt: "Documentation for the Lesson Panel system", caption: "The document that design and engineering both worked from." },
+<Figure wide images={[
+  { src: placement, alt: "An explored design with labeled buttons for Lights On, Re-focus, EFIS Control, and Panel Lighting in the lower right corner of the flight deck", caption: "Explored, not shipped: labeled controls on the flight deck." },
 ]} />
 
-## Tradeoffs: What I chose
+**The trade-off:** we removed the labels to save space, because pilots already knew the icons. Text size moved to the settings menu, because testing showed that pilots did not use it.
 
-<Tradeoff title="Realism or clarity">I used the structure and vocabulary of aviation, and did not draw the panel to look like a piece of the airplane.</Tradeoff>
+## Height: One entire step, half the screen
 
-<Tradeoff title="The manual or the flight deck">A split view lets student pilots read the FCOM procedure beside the lesson.</Tradeoff>
+People kept scrolling to finish a step. The head designer wanted to cover the entire left side. The team lead wanted it small, at least until we could test on an iPad.
 
-<Tradeoff title="Student or instructor">The panel knows who is using it. Student pilots can explore, and instructors can guide.</Tradeoff>
+<PanelHeights />
 
-## Outcome: From MVP to release 6
+Then people tested my Figma prototypes on an iPad. The height of an iPad is not trivial. I designed a compromise of half the screen.
 
-I worked on the Lesson Panel from the MVP to release 6. The redesign launched along the way, in release 5.2. Two other Boeing training products adopted the panel.
+**The trade-off:** a fixed height covers more of the flight deck, even for a short step.
 
-This is what we observed as the work went out:
+<Figure images={[
+  { src: before, alt: "The full iPad screen with the small panel in the lower left corner", caption: "Before: the small panel, through release 5.1." },
+  { src: after, alt: "The full iPad screen with the panel at half the height", caption: "After: half the screen, in release 6." },
+]} />
 
-- Student pilots were less confused, once the panel was standard and its focus tools were clear.
-- Instructors had more room to teach, with controls made for their role.
-- Student pilots were more engaged when the FCOM sat inside the lesson.
+<GoDeeper title="how we tested">
 
-The [Control Display Unit](/projects/virtual-airplane-cdu/) was the next hard control I took on, and the first version did not go well.
+Pilot training is highly regulated, so we could not test often. In 2023 I ran four sessions, with participants who already knew the procedures. Every session was on a computer, so the team lead wanted to wait for an iPad before we changed the size.
 
-## Reflections: Let student pilots move it
+</GoDeeper>
 
-I would not change the version we shipped. In later versions, I would want to know how much control student pilots want over the panel. Would they move it around the screen? Would they shrink it even more than we did? I would put both in front of them and watch what they do.
+## Pause: Explain what stopped
+
+Instructors wanted to stop and talk, but the simulation kept running, so I proposed Active Pause.
+
+**The trade-off:** a paused student pilot cannot continue, so a small notice explains why. It first said "Airplane paused," which confused instructors, so we changed it to "Simulation paused."
+
+<Figure wide images={[
+  { src: pause, alt: "The Lesson Panel with a notice above it that says Simulation paused", caption: "Active Pause. The notice sits above the panel, out of the way." },
+]} />
+
+## Documentation: The same numbers for every team
+
+Several engineering teams built parts of the panel, including our offshore engineers. I wrote one specification for its height, spacing, and behavior, so every team worked from the same numbers.
+
+<Figure wide images={[
+  { src: docHeight, alt: "A page from the specification. Labels say the panel is half the viewport, the transparency is 90 percent, and the gutter is 8 pixels", caption: "The height is half the viewport, with an 8 pixel gutter." },
+]} />
+
+<Figure wide images={[
+  { src: docBehavior, alt: "A page from the specification. Labels say long titles span two lines, and each step has one attachment", caption: "Rules for long titles and attachments." },
+]} />
+
+## Outcome: Two other products adopted the panel
+
+Two other Boeing training products adopted my design. We observed less confusion for student pilots, and more flexibility for instructors.
+
+<GoDeeper title="practice before the simulator">
+
+Many pilots practice by "chair flying": they sit in front of a poster of the cockpit and point at each control in order. Virtual Airplane streams a flight deck to an iPad, which is standard equipment on Boeing flight decks.
+
+<Figure images={[
+  { src: chair, alt: "A pilot in a chair, pointing at a printed cockpit poster", caption: "Chair flying: rehearsing a procedure in front of a printed cockpit." },
+]} />
+
+</GoDeeper>
+
+## Reflections: User feedback is better
+
+Opinion is great, but user feedback is better. In tiny, important moments, user behavior should guide our decisions. Industry restrictions made that impossible for a long time, but persistence paid off, and we made a product Boeing was proud of.
+
+So how much should the panel take? Enough to read one entire step. The rest belongs to the flight deck.
