@@ -1,14 +1,14 @@
 ---
 title: "Rankings and Insights Report"
-subtitle: "Turning rankings PDFs into a self-serve report that partner schools can read, build, and share"
+subtitle: "A zero-to-one report for partner schools and Niche account managers"
 role: "Product designer, Niche, on the Data Driven Products team"
 tools: "Figma, Google Analytics, Snowflake"
 timeline: "Late March to August 2026"
 outcome: "Launched to every college partner account, about 200"
 short:
-  problem: "Schools got their rankings as a PDF. Clients with contracts under $10K had no account manager to explain it."
-  decision: "Lead with the grade, open detail one step at a time, and give each chart one question to answer."
-  result: "The first launch was for colleges. Every college partner account, about 200, had the self-serve report in August 2026."
+  problem: "Printing rankings insights took up a lot of the account managers' time, and schools didn't use it often. Niche wanted a way to keep users on platform and show them reports that made sense."
+  decision: "A new product that would give schools insights into their rankings, let schools build their own report, and serve as a conversation piece for account managers."
+  result: "Self-serve replaced manual PDF delivery. In August 2026 it launched to every college partner account, about 200."
 preview: "/link-previews/niche-rankings-insights.png"
 hero:
   device: desktop
@@ -22,162 +22,134 @@ card:
   eyebrow: "Product design / Data / Niche"
   title: "Rankings and Insights Report"
   role: "Product designer, Niche"
-  summary: "How I turned rankings PDFs that needed an account manager into a self-serve report partner schools could read on their own."
+  summary: "How I took a rankings report from zero to one, so partner schools could read and build it themselves."
   result: "Launched in August 2026 to every college partner account, about 200."
   linkLabel: "See how the report came together"
 order: 2
 draft: false
 ---
-import Stat from "../../components/Stat.astro";
-import StatRow from "../../components/StatRow.astro";
 import FactorExplorer from "../../components/FactorExplorer.astro";
 import Figure from "../../components/Figure.astro";
-
+import GoDeeper from "../../components/GoDeeper.astro";
+import pdfOverview from "../../assets/projects/niche-rankings-insights/pdf-overview.png";
+import pdfCard from "../../assets/projects/niche-rankings-insights/pdf-report-card.png";
 import wire from "../../assets/projects/niche-rankings-insights/wireframe-first-pass.png";
 import structure from "../../assets/projects/niche-rankings-insights/wireframe-structure.png";
 import pie from "../../assets/projects/niche-rankings-insights/factors-pie.png";
 import treemap from "../../assets/projects/niche-rankings-insights/factors-treemap.png";
 import peers from "../../assets/projects/niche-rankings-insights/peer-comparison.png";
-import wizard from "../../assets/projects/niche-rankings-insights/create-report.png";
-import promote from "../../assets/projects/niche-rankings-insights/promote-ranking.png";
-import early from "../../assets/projects/niche-rankings-insights/early-access.png";
-import pdfOverview from "../../assets/projects/niche-rankings-insights/pdf-overview.png";
-import pdfCard from "../../assets/projects/niche-rankings-insights/pdf-report-card.png";
-import formWires from "../../assets/projects/niche-rankings-insights/report-form-wireframes.png";
-import noteligible from "../../assets/projects/niche-rankings-insights/not-eligible.png";
 
-## Context: Rankings arrived as PDFs
+I took this product from zero to one and co-owned its roadmap with the product manager. Could one report make sense to a school and still start a conversation?
 
-Niche is a school and college discovery platform for students, families, and more than 3,000 partner institutions. Partner schools received their rankings insights as PDFs. Account managers then walked them through what the numbers meant.
+## Working with AI: From days, to hours, to self-serve
 
-That model had a gap. Clients with contracts under $10K have no account manager. For them, the PDF had to explain itself, and it could not.
+The initial concept came from the product manager, who used Lovable, an AI app builder, to prototype a dashboard. While wonderful, the first result lacked context that made sense for our users and our products.
 
-I joined the Data Driven Products team as its embedded product designer and took the Rankings and Insights Report from zero to one, through launch. I co-owned its roadmap with the product manager from planning through launch.
+Before the dashboard existed, I built custom AI workflows that cut one report from several days to hours. With the product, partners choose their rankings, AI writes the report, and they export it.
 
-## The problem: Rankings, grades, and badges look alike
+The early plan let partners type their own focus areas for the AI. We cut that text field from the first release.
 
-Rankings are dense. A K-12 school has 12 to 14 rankings. A college can have about 70. More than 1,000 colleges appear in 50 or more lists, and the most for a single school ran from 65 to 77.
-
-Three terms sit close together, and partners had to tell them apart:
-
-- **Ranking:** a list with one methodology, such as Best Public High Schools.
-- **Grade:** comes from a ranking and appears on the school's profile.
-- **Badge:** more precise, judged on the numbers.
-
-The data rules add another layer. A badge needs 80% of a ranking's data. A grade needs 50%. A school without enough data has no Z-score, so it can appear on a list without a rank. The design had to show each of these states without making a school feel it had failed.
-
-## Research: Five sessions with school administrators
-
-In April 2026 I ran five live usability sessions with administrators from colleges that already partnered with Niche. I paired them with desk research across more than 100 partner accounts.
-
-The findings reworked the report's layout and its progressive disclosure before the first full design.
+**The trade-off:** partners had less say in what the AI wrote about. In return, set options let the team check its output with less risk.
 
 <Figure images={[
-  { src: wire, alt: "First wireframe with a large grade, a message from the account manager, and ranking factors", caption: "Early wireframe: one page tried to hold everything." },
-  { src: structure, alt: "Later wireframe with a grade card on the left and a report card of rankings on the right", caption: "Later wireframe: the grade and the report card lead, and detail comes after." },
+  { src: pdfOverview, alt: "PDF page titled Ranking overview, with the scope of each ranking, a five-year national percentile chart, and a table of ranks by year", caption: "The export, ranking overview page. Sample data." },
+  { src: pdfCard, alt: "PDF page with a survey score, a table of grades by category and year, and a key insights box labeled Generated by Niche AI", caption: "The export, report card page. Sample data." },
 ]} />
 
-The questions I kept in the file guided later rounds:
+<GoDeeper title="what the design critique asked about AI">
+
+The May critique raised questions a prototype could not settle. Do people trust a report if AI wrote it? How do its errors differ from the old way of making reports? How much context does the AI need?
+
+The plan was for the model to add data and copy to components we had designed, so the layout stays the same from one report to the next.
+
+</GoDeeper>
+
+## Zero to one: One product, two customers
+
+We started with no product. Launch took an AI prototype, wireframes, and five sessions. The external customer was the partner school. The internal one was the account manager who built each report by hand.
+
+With such rich data, high fidelity screens gave us too much to focus on. So I took it down to basic black and white wireframes to figure out information hierarchy and typography. I also looked at our other product pages to get a sense of what users see on platform.
+
+<Figure images={[
+  { src: wire, alt: "Black and white wireframe with a message from the account manager, a large B minus grade, two rankings, ranking factors, and a box that calls peer comparison a premium feature", caption: "Early wireframe: one page tried to hold everything, including a message from the account manager." },
+  { src: structure, alt: "Black and white wireframe with the overall grade on the left, a report card of rankings on the right, and one ranking's methodology, factors, and badges below", caption: "Later wireframe: the grade and the report card lead, and detail comes after." },
+]} />
+
+I ran five usability sessions with administrators at partner colleges. The main finding: the report came second to their relationship with an account manager.
+
+<GoDeeper title="the prototype notes and research questions">
+
+The product manager's notes asked for four things: a place for rankings insights in the partner portal, a preview of new rankings, an insights dashboard, and a way to generate reports.
+
+The sessions took place in April 2026. I paired them with desk research across more than 100 partner accounts. Together they reworked the layout and the order in which detail opens. These questions guided later rounds:
 
 - Do users prioritize benchmark comparisons or year-over-year changes?
 - Does this visualization support user needs?
 - What would compel a school to fill out more information?
 
-## Data visualization: Charts partners can read
+</GoDeeper>
 
-For a school with no account manager, the charts had to do the explaining. I designed each one around a question a partner would ask about their ranking.
+## Treemap: Nine factors in one view
 
-### What goes into this ranking?
-
-The product manager and I first thought a pie chart would be enough, and my draft showed five factors. Then we saw how many factors go into a ranking, and we needed a better way to show parts of a whole. That led us to the treemap. The approved version holds nine factors, sized by weight, from Academics at 40% to Safety at 2.5%, and it leaves room to group factors later.
+The product manager and I first thought a pie chart with five factors would be enough. Then we saw how many factors a ranking can have. We moved to a treemap, which holds nine, sized by weight.
 
 <Figure images={[
-  { src: pie, alt: "Draft pie chart of five ranking factors", caption: "Draft: a pie chart of ranking factors." },
-  { src: treemap, alt: "Treemap of nine ranking factors sized by weight, from Academics at 40 percent to Safety at 2.5 percent", caption: "Approved: a treemap that holds nine factors and their weights." },
+  { src: pie, alt: "Draft pie chart with five placeholder factors, from 3.3 to 36.7 percent", caption: "Draft: a pie chart with five factors." },
+  { src: treemap, alt: "Treemap of nine ranking factors sized by weight, from Academics at 40 percent to Safety at 2.5 percent", caption: "Approved: a treemap with nine factors and their weights." },
 ]} />
 
-### How do we compare?
-
-Peer comparison uses columns: dark green for peers, bright green for the partner's own school. National and state averages appear as lines a partner can turn on and off. Tabs switch the view by geography: National, State, Metro, and County.
-
-<Figure images={[{ src: peers, alt: "Column chart that compares one school with ten sample peers, with the partner school in bright green", caption: "Peer comparison with sample data. The partner's school is the bright column." }]} />
-
-### Is this good or bad?
-
-The red-to-green performance scale always pairs color with numbers and labels, so color is never the only signal. Reviews from students and families needed their own format: one row with a star rating, response count, and change year over year.
-
-## Working with AI: The first screens came from a prompt
-
-Our product manager built the first version of this product with AI. Before design started, he used Lovable, an AI app builder, to make screens of the flow he had in mind. His notes asked for four things: a place for rankings insights in the partner portal, a preview of new rankings, an insights dashboard, and a way to generate reports.
-
-The prototype gave us a flow to react to. The design work was deciding what to keep, what to cut, and what a partner needed to see first.
-
-### What changed after the prototype
-
-- **A wizard became one page.** The requirements called for a multi-step wizard. The final form fits on one page, with a summary that updates as partners choose.
-- **The open text field went away.** Partners would have typed their own focus areas for the AI. We cut it from the first release, because set options let the team check the AI's output with less risk.
-- **The AI fills a template.** The plan was for the model to add data and copy to components we had designed, so the layout stays the same from one report to the next.
-
-<Figure images={[{ src: formWires, alt: "Three wireframes of a report form, with a summary box that fills in as sections, audience, and rankings are chosen", caption: "Wireframes of the report form. The summary on the right grows as partners choose." }]} />
-
-### What AI could not answer
-
-The May design critique raised questions a prototype could not settle: Do people trust a report if AI wrote it? How do its errors differ from the old way of making reports? How much context does the AI need?
-
-## What we built: The parts that took a decision
-
-The product has a dashboard, ranking and factor pages, a report builder, an eight-page PDF export, an embargo preview, and a way to share badges. Three parts held the real decisions.
-
-### The report builder: One page, not a wizard
-
-Partners name a report, choose an audience and sections, and watch a summary fill in as they go. AI writes the report from there.
-
-<Figure wide images={[{ src: wizard, alt: "Create a Report form with name, description, audience, rankings, and content sections beside a live summary", caption: "The report builder, with a live summary on the right." }]} />
-
-<Figure images={[
-  { src: pdfOverview, alt: "PDF page with the scope of each ranking, a five-year percentile chart, and a table of ranks by year", caption: "The export, ranking overview page. Sample data." },
-  { src: pdfCard, alt: "PDF page with survey results, a table of grades by category and year, and an AI-generated insights box marked with the royal N", caption: "The export, report card page. Sample data." },
-]} />
-
-### The embargo preview: Next year's rankings, early
-
-Partners could see the coming year's rankings before the public did. I kept the word "Preview" in the title, so no one mistook it for live data. Partners agree to keep the rankings confidential before they enter.
-
-### Empty states: Say why, then what next
-
-Some schools have no badges, do not have enough data, or do not meet the minimum qualifications. Each case gets its own message, with a reason and a next step. With the product manager, I left out a "submit data" button during the embargo, because partners cannot change data then.
-
-<Figure images={[
-  { src: early, alt: "Dialog that asks partners to agree to keep preview rankings confidential", caption: "Partners agree to confidentiality before the preview opens." },
-  { src: promote, alt: "Promote Your Ranking dialog with badge, theme, and link options and code to copy", caption: "Schools choose a badge, a theme, and a link, then copy the code." },
-  { src: noteligible, alt: "Empty state that explains why a school is not eligible for rankings", caption: "An empty state that gives the reason and a next step." },
-]} />
-
-## Measuring success: New baselines
-
-No one had measured this before. I defined click-through-rate success metrics from Google Analytics and Snowflake data, and all of them were new baselines.
-
-I also helped write the PRDs, groomed my own backlog, ran QA reviews with our QA engineer, and presented the work to the Design and Product directors.
-
-## Outcome: Launched in August 2026
-
-<StatRow>
-  <Stat number="~200" label="college partner accounts with the report" />
-</StatRow>
-
-- The report replaced manual PDF delivery with a self-serve dashboard, report builder, and PDF export.
-- The first launch was for colleges. Every college partner account, about 200, had it.
-- It was built to WCAG 2.2, for desktop.
-- Initial adoption reached 98% of college partner accounts. I left Niche that month, before longer-term metrics came in.
-- Before the dashboard existed, custom AI workflows I built cut printed report production from several days to hours.
-
-## Reflections: What should come next
-
-The first release gave partners a report they could read on their own. The next one should help them trust it and explore it.
-
-- **Show where AI did the writing.** AI writes the reports, so partners should be able to see which parts came from AI and how to check them.
-- **Move the partner's label onto the column.** "Your School" now sits in the slanted axis text beside ten peers, so color does most of the work. A label on the column would hold up in grayscale and for color-blind readers.
-- **Test the finished charts.** I would ask partners to explain each chart back to me, then change the ones they misread.
-- **Make the treemap the most interactive part of the report.** I wanted the experience to feel more immersive, with the treemap at its center. We planned that as a fast follow to the first release. Here is how I would design it: choose a factor, and the report tells you what it is worth and how your school compares. A sorted list sits beside the map, because areas are hard to compare by eye and a 2.5% factor gets a very small tile.
+**The trade-off:** areas are hard to compare by eye, and a 2.5% factor gets a very small tile. We planned an interactive treemap as a fast follow. I would add a sorted list beside the map.
 
 <FactorExplorer />
+
+<GoDeeper title="how rankings, grades, and badges differ">
+
+A K-12 school has 12 to 14 rankings. A college can have about 70. Three terms sit close together:
+
+- **Ranking:** a list with one methodology, such as Best Public High Schools.
+- **Grade:** comes from a ranking and appears on the school's profile. It needs 50% of the ranking's data.
+- **Badge:** more precise, judged on the numbers. It needs 80% of the data.
+
+A school without enough data can appear on a list without a rank. The design had to show each of these states without making a school feel it had failed.
+
+</GoDeeper>
+
+## Peer comparison: From a fixed page to a live view
+
+A PDF shows one fixed view. Here, partners answer "How do we compare?" for themselves. They can add national and state averages, or switch between National, State, Metro, and County. It was designed as a premium feature.
+
+**The trade-off:** "Your School" sits in the slanted axis text, so color does most of the work.
+
+<Figure wide images={[
+  { src: peers, alt: "Column chart that compares one school with ten sample peers, with the partner school in bright green and labeled Your School", caption: "Peer comparison with sample data. The partner's school is the bright column." },
+]} />
+
+<GoDeeper title="performance colors and reviews">
+
+The red-to-green performance scale always pairs color with numbers and labels.
+
+Reviews from students and families needed their own format: one row with a star rating, response count, and change year over year.
+
+</GoDeeper>
+
+## Outcome: Self-serve replaced manual PDFs
+
+The product was built to WCAG 2.2, for desktop.
+
+Initial adoption reached 98% of college partner accounts. I left Niche that month, before longer-term metrics came in.
+
+<GoDeeper title="my work beyond the screens">
+
+I helped write the PRDs, groomed my own backlog, ran QA reviews with our QA engineer, and presented the work to the Design and Product directors.
+
+I defined the click-through metrics from Google Analytics and Snowflake data, and all of them were new baselines.
+
+</GoDeeper>
+
+## Reflections: Better for both customers
+
+We planned later versions that both account managers and schools would find intuitive and engaging. Next, partners should be able to see where AI did the writing and how to check it.
+
+I would ask partners to explain each chart back to me, starting with the peer chart.
+
+So could one report do both? It was designed to. For a school with no account manager, it has to make sense alone. For the rest, the person comes first, and the report is there to give them something to talk about.

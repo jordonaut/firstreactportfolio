@@ -1,14 +1,10 @@
 ---
 title: "Verifying AI-sourced school data"
-subtitle: "Designing how partner schools review and confirm what AI adds to their Niche profiles"
+subtitle: "How partner schools stay in control of what AI finds"
 role: "Product designer, Niche, on the Data Driven Products team"
 tools: "Figma"
 timeline: "Spring 2026"
-outcome: "The royal N became Niche's mark for AI"
-short:
-  problem: "AI added facts to school profiles, and a green sparkle marked them. It asked partners to admire the data when they needed to check it."
-  decision: "Mark each AI-sourced value in royal with the Niche N, and let partners confirm or edit one field at a time."
-  result: "The N went into Niche's design system as its mark for AI. About 200 partner schools used the features that carried it."
+outcome: "The N became Niche's mark for AI"
 preview: "/link-previews/niche-ai-verification.png"
 hero:
   device: desktop
@@ -22,7 +18,7 @@ card:
   eyebrow: "Product design / AI / Niche"
   title: "Verifying AI-sourced school data"
   role: "Product designer, Niche"
-  summary: "How I replaced the AI sparkle with a symbol and color that asked partners to check, not trust."
+  summary: "How I replaced the AI sparkle with a symbol and color, and kept partner schools in control of their data."
   result: "My symbol for AI became part of Niche's design system."
   change: "Test partners' understanding of the N symbol."
   linkLabel: "See how partners confirm the data"
@@ -30,94 +26,89 @@ order: 1
 draft: false
 ---
 import Figure from "../../components/Figure.astro";
-
+import GoDeeper from "../../components/GoDeeper.astro";
 import IconOptions from "../../components/IconOptions.astro";
-
 import before from "../../assets/projects/niche-ai-verification/before-sparkle-green.png";
 import after from "../../assets/projects/niche-ai-verification/after-royal-n.png";
 import confirmed from "../../assets/projects/niche-ai-verification/all-confirmed.png";
-import panel from "../../assets/projects/niche-ai-verification/edit-panel.png";
+import panel from "../../assets/projects/niche-ai-verification/edit-panel-sample.png";
 
-## Context: AI was writing to school profiles
+I designed how partner schools verify the information that AI collects for their Niche profiles. Each AI value is highlighted in royal, an indigo-like color, and marked with the Niche N in a circle. The school confirms or edits each individual value, and no AI update publishes without its permission.
 
-Niche's partner portal is where schools manage their Niche profiles. AI pulled information about each school from public and internal sources, and that information could update the profile. Partners had to give permission before any AI-sourced update went live.
+The original version used a green sparkle. It made information that nobody had checked look finished. So how do you build trust with AI?
 
-I owned all design outcomes for the Data Driven Products team. I worked with a product manager, a QA engineer, three data engineers, and software engineers. This was my first project on the team, and it came right before the Rankings and Insights Report.
+## Critique: The team questioned the sparkle
 
-## The problem: The sparkle implied magic
+At a design critique in May, the team questioned the sparkle and the green. A sparkle is an industry standard for AI, but maybe not for this job. The team said to look at the action a partner has to take.
 
-Niche marked AI features with the sparkle. It caused two problems:
+I proposed royal and the Niche N, which connects AI information to Niche's own data. The design team was not fully satisfied with the N. We went ahead because it was better than the sparkle, and nobody had another symbol.
 
-1. **AI is not magic,** even when it feels like it. Partners were being asked to check the data, not admire it.
-2. **The sparkle took credit away from Niche's own data.** Niche's proprietary dataset trained its in-house model. A generic sparkle hid that.
-
-The first version also used green for anything that needed review.
-
-<Figure images={[
-  { src: before, alt: "Early profile page with green sparkle icons and green ribbons on AI-sourced sections", caption: "Early draft: the sparkle, in green." },
-  { src: after, alt: "Final profile page with the Niche N in a circle and royal highlights on AI-sourced values", caption: "Shipped: the N and royal, with each value highlighted." },
-]} />
-
-## Partner input: Questions in other people's interviews
-
-I shadowed the product manager in partner interviews already under way for another product and asked my own questions. I also gave the product manager questions to ask partners in other sessions.
-
-That input shaped one key fact: partners work mostly in other systems and come to Niche to verify information. Whatever symbol we chose could not mean something else in the tools they used every day.
-
-## The flow: Confirm or edit, field by field
-
-- A ribbon sits at the top of each section that holds AI-sourced data: "This information was sourced with AI assistance. Please confirm its accuracy."
-- Each AI-sourced row shows the AI symbol beside the label, a royal highlight behind the value, italic type, and two links: **Confirm** and **Edit**.
-- Small royal dots in the section menu show partners where to look. A dot stays until every field in that section is confirmed.
-- After a partner confirms, the type returns to normal and the symbol and Confirm link disappear. The data now reads as theirs.
-- If a partner confirms by mistake, they can open the edit panel. The panel keeps a ribbon with the source and the date it was verified.
-- There is no reject action. Partners confirm or edit.
-
-<Figure images={[
-  { src: confirmed, alt: "Profile section after confirmation, with normal type and only Edit links", caption: "After every field is confirmed, the highlights, symbols, and Confirm links are gone." },
-  { src: panel, alt: "Edit panel for the virtual tour URL, with a ribbon that names the AI source and verification date", caption: "The edit panel keeps the source and the verification date." },
-]} />
-
-How deep to signal was a real question. I chose to signal at the section menu and at each row, so partners can reach every item fast without the whole page shouting.
-
-## Color and symbol: Why royal, why the N
-
-At the May 7, 2026 design critique, the design team questioned both the sparkle and the green. I proposed royal, an indigo-like color, and the Niche N in a circle.
-
-### Why not green
-
-- Niche uses green across its brand, so green did not stand out.
-- Green signals success in most design systems.
-- With a circle icon, a quick scan could make green rows look ready to go when they still needed attention.
-
-Royal reads as "look here" and does not suggest the data is already approved.
-
-### Why the N
-
-I explored a lightbulb, an information symbol, and a question mark in a circle. I rejected each one, because each already carries its own meaning in other systems.
+**The trade-off:** a partner may not read the N as "AI." So a note at the top of each AI section explains it in words.
 
 <IconOptions />
 
-The N made the most sense. Niche's brand already uses it, and it ties AI output back to Niche's own data. The longer-term plan was to link the N to another Niche product, Niche Market Intelligence. That link was a plan; I do not know that it shipped.
+<GoDeeper title="the symbols I rejected">
 
-## Accessibility: Checking the royal palette
+I explored a lightbulb, an information symbol, and a question mark in a circle. Each one already means something in other systems, where partners mostly work. Niche's brand already uses the N.
 
-I checked the approved design against WCAG 2.2 AA.
+</GoDeeper>
 
-| Pair | Ratio | Result |
-|---|---|---|
-| AI value text #3442B9 on Royal-100 #DCE0FF | 6.15:1 | Pass |
-| Ribbon text #4A4A4A on #DCE0FF | 6.82:1 | Pass |
-| Confirm and Edit links #346DC2 on white | 5.11:1 | Pass |
-| Field labels #4A4A4A on white | 8.86:1 | Pass |
-| Royal-100 highlight against white | 1.30:1 | Below 3:1 |
+## Sparkle: Magic is the wrong message
 
-All text passes. The highlight alone is faint against white, but it never works alone: the symbol, the italic type, the Confirm link, and the ribbon text all carry the same meaning. The symbol never appears without a text label.
+Partners needed to evaluate the information, not admire it. AI is not magic, even when it feels like it. A generic sparkle also concealed that Niche's own data trained its in-house model.
 
-## Outcome: The N became the standard
+Green had a similar problem. In most design systems, green means success, so someone scanning the page could think those rows were ready. Royal says "look here" without saying "approved."
 
-I pitched the N to the whole design team. It went into the design system as Niche's mark for AI, and about 200 partner schools used the features that carried it. As far as I know, Niche adopted it for AI across its products.
+**The trade-off:** the royal highlight is faint against white. So it is never the only signal.
 
-## Reflections: Test the symbol with partners
+<Figure images={[
+  { src: before, alt: "Early profile page with green sparkle icons and green notes above two groups of fields", caption: "Before: green, with a sparkle. Sample data, not the University of Pittsburgh's real records." },
+  { src: after, alt: "Final profile page with a royal note at the top, the Niche N in a circle, and royal highlights on three AI-sourced values", caption: "After: royal, with the N. Sample data, not the University of Pittsburgh's real records." },
+]} />
 
-We shipped without testing the N with partners, and I left before I could. My first test would be simple: show the symbol alone and ask what it means. If the N proved confusing, I would test another symbol.
+<GoDeeper title="the contrast check">
+
+I checked the approved design against WCAG 2.2 AA. All the text passes. The royal highlight measures 1.30:1 against white, below the 3:1 mark for non-text contrast. Italic type, the N, and the Confirm link communicate the same meaning.
+
+</GoDeeper>
+
+## Flow: The school has the last word
+
+Partners needed to locate unverified items quickly. A royal dot in the section menu indicates where to look. Each individual row then offers two actions: Confirm or Edit.
+
+After a partner confirms, the highlight, the N, and the Confirm link disappear. The information now reads as the partner's own. The note at the top of the section stays, by design, and still explains that AI helped.
+
+<Figure images={[
+  { src: confirmed, alt: "Profile section after confirmation: the royal AI note stays at the top, and every row has plain type and only an Edit link", caption: "Confirmed: the row marks are gone, and the note remains. Sample data, not the University of Pittsburgh's real records." },
+  { src: panel, alt: "Edit panel for a virtual tour web address, with a note that names the AI source and the date it was verified", caption: "The edit panel keeps the AI source and the date. Sample data." },
+]} />
+
+<GoDeeper title="every state in the flow">
+
+The note at the top of the section says the information was sourced with AI assistance and asks the partner to confirm it. The menu dot stays until every field in that section is confirmed. If a partner confirms by mistake, they can open the edit panel and change the value. There is no reject button.
+
+</GoDeeper>
+
+## Outcome: The N became the mark for AI
+
+The N went into Niche's design system, with guidelines, as the mark for AI. About 200 partner schools used the features that carried it.
+
+I left without partner feedback on trust or clarity, so I cannot say the design improved either one.
+
+<GoDeeper title="what we knew about partners">
+
+We did not test this flow with partners. I shadowed the product manager in partner interviews for another product and asked my own questions. I also gave the product manager questions to ask in other sessions.
+
+</GoDeeper>
+
+<GoDeeper title="my role">
+
+I owned the design outcomes for the Data Driven Products team. I worked with a product manager, a QA engineer, three data engineers, and software engineers.
+
+</GoDeeper>
+
+## Reflections: Test the symbol alone
+
+I wish I had tested the N with partners. My first test would be simple: show the symbol alone and ask what it means. If it proved confusing, I would test an alternative.
+
+So how do you build trust with AI? Keep users in control: show them what AI found, and let them confirm it or change it. Whether partners trusted it more is still a question for them.

@@ -1,14 +1,10 @@
 ---
 title: "Making sexual health testing easier to book"
-subtitle: "How I rebuilt the website of Gay City, Seattle's LGBTQ center, with the people who used it and the staff who ran it"
+subtitle: "A new website for Seattle's LGBTQ center, built to work on a phone"
 role: "Communications designer, then project lead and front-end developer"
 tools: "Sketch, WordPress, HTML, CSS"
 timeline: "2017"
 outcome: "40% more online bookings"
-short:
-  problem: "Most people came to the website for HIV and STI testing, and most used a phone or a tablet. The site had 328 pages, and it was not built for small screens."
-  decision: "Get every department to agree on one sitemap, put testing first, and build pages that staff could edit themselves."
-  result: "Online appointment bookings rose 40%, and online wellness donations rose 45%."
 preview: "/link-previews/gay-city.png"
 hero:
   device: desktop
@@ -22,7 +18,7 @@ card:
   eyebrow: "Health / Web / Gay City"
   title: "Making sexual health testing easier to book"
   role: "Communications designer, then project lead and front-end developer"
-  summary: "People came to Gay City for HIV and STI testing, and most visitors used a phone or tablet. The old site was not built for that. I led the redesign and built the front end."
+  summary: "Most people surveyed came to Gay City's site for HIV and STD testing, and most used a phone or tablet. The old site was not built for that. I led the redesign and finished its front end."
   result: "Online appointment bookings rose 40%, and online wellness donations rose 45%."
   change: "I would work with each department on copy, and push for an ongoing relationship with a developer."
   linkLabel: "See how the site was rebuilt"
@@ -30,56 +26,61 @@ order: 7
 ---
 import BarList from "../../components/BarList.astro";
 import Figure from "../../components/Figure.astro";
+import GoDeeper from "../../components/GoDeeper.astro";
 import InterviewQuote from "../../components/InterviewQuote.astro";
-import Stat from "../../components/Stat.astro";
-import StatRow from "../../components/StatRow.astro";
 
+import oldMobile from "../../assets/projects/gay-city/old-mobile.png";
+import newMobile from "../../assets/projects/gay-city/new-mobile.png";
 import q1 from "../../assets/projects/gay-city/survey-data-q1.png";
 import q3 from "../../assets/projects/gay-city/survey-data-q3.png";
 import notes from "../../assets/projects/gay-city/facilitation-notes.jpg";
 import iaSketch from "../../assets/projects/gay-city/ia-sketch.jpg";
 import sitemap from "../../assets/projects/gay-city/sitemap.png";
+import tech from "../../assets/projects/gay-city/testing-tech.png";
 import staging1 from "../../assets/projects/gay-city/staging-1.png";
 import staging3 from "../../assets/projects/gay-city/staging-3.png";
-import splash from "../../assets/projects/gay-city/testing-splash.png";
-import tech from "../../assets/projects/gay-city/testing-tech.png";
 
-## Context: A website nobody could update
+I led the redesign of the Gay City website and finished its front end. The new site put HIV and STI testing first, worked on a phone, and let staff edit their own pages.
 
-Gay City hired me to make flyers, event banners, and newsletters. The bigger communication problem was the website. It had 328 pages, and nobody on staff knew how to update it.
+The old site had 328 pages, it did not fit small screens, and nobody on staff knew how to update it. Gay City had hired me to make flyers, event banners, and newsletters. I asked if I could fix the website. Every department also needed room on it, so what should come first?
 
-Hundreds of people used it every week to find health services, youth programs, and events. I asked if I could fix it.
+<Figure images={[
+  { src: oldMobile, alt: "The old Gay City site on a phone. The header, menu, and headings are cut off at the right edge of the screen", caption: "Before: the old site on a phone, running off the screen." },
+  { src: newMobile, alt: "The new Gay City Wellness page on a phone. The text fits the screen, above a large Get Tested button", caption: "After: the new Wellness page fits the screen, with testing one tap away." },
+]} />
 
-## Research: Who came, and what for
+## Research: Most people came to get tested
 
-One survey went to more than 10,000 past visitors, and more than 600 of them finished it. Two answers stood out:
+I designed a survey, deployed it to the site, and looked over the results. Gay City had 10,354 contacts, and 623 completed surveys came back. Of those, 87% used the site mainly to get to HIV and STD testing, and 63% used a phone or tablet. So I designed for phones first and made testing and health services the front door.
 
-- **87%** of them used the site mainly to reach HIV and STD testing.
-- **63%** of them visited on a phone or a tablet.
+The old site had no Google Analytics, so I installed it there to gather data for a before and after comparison.
 
-A second, smaller survey asked 39 people about the website in more depth. Each pair below shows the chart as the survey tool made it, then the same data redrawn for this page.
-
-<div class="figure bleed-wide grid items-start gap-6 sm:grid-cols-2">
-  <Figure images={[{ src: q1, alt: "The survey tool's bar chart of how people first heard about Gay City, with five colors and a scale to 100 percent", caption: "Original chart." }]} />
-  <BarList title="Nearly half found Gay City through someone they know" note="How did you first hear about Gay City?" unit="%" max={50} focus={["Word of mouth"]} rows={[["Word of mouth", 46], ["Other", 33], ["Google search", 15], ["At an event", 10], ["Kaladi Brothers", 8]]} caption="Redrawn. 39 people answered and could pick more than one, so the total passes 100%." />
-</div>
+A second, smaller survey asked 39 people about the website in more depth. Of the 32 who rated it, 13 gave it 5 out of 10 or lower (41%). Still, people kept coming back.
 
 <div class="figure bleed-wide grid items-start gap-6 sm:grid-cols-2">
-  <Figure images={[{ src: q3, alt: "The survey tool's bar chart of how often people use the website, with a scale to 100 percent", caption: "Original chart." }]} />
-  <BarList title="Three in four came back every month or more often" note="How often do you use the Gay City website?" unit="%" max={50} focus={["Many times a day", "Weekly", "Monthly"]} rows={[["Many times a day", 3], ["Daily", 0], ["Weekly", 38], ["Monthly", 36], ["Yearly", 18], ["Never", 5]]} caption="Redrawn. 39 people answered. The green rows add up to 77%." />
+  <Figure images={[{ src: q3, alt: "The survey tool's bar chart of how often people use the website. Weekly and monthly are the longest bars", caption: "Original chart." }]} />
+  <BarList title="Three in four came back every month or more often" note="How often do you use the Gay City website?" unit="%" max={50} focus={["Multiple times a day", "Weekly", "Monthly"]} rows={[["Multiple times a day", 3], ["Daily", 0], ["Weekly", 38], ["Monthly", 36], ["Yearly", 18], ["Never", 5]]} caption="Redrawn. 39 people answered. The highlighted rows add up to 77%." />
 </div>
-
-People came back often, and they were not happy with what they found. Of the people who rated the site, 41% gave it 5 out of 10 or lower.
 
 <InterviewQuote source="Community member, interview">I just wanted to know if they were still open. I ended up messaging a friend to ask.</InterviewQuote>
 
+<GoDeeper title="how people found Gay City">
+
+In interviews, people described Gay City as a hub for what was happening in gay Seattle, beyond bars and nightlife. In the smaller survey, word of mouth was the top way people first heard about it.
+
+<Figure images={[{ src: q1, alt: "The survey tool's bar chart of how people first heard about Gay City. Word of mouth is the longest bar", caption: "Original chart." }]} />
+
+<BarList title="Nearly half found Gay City through someone they know" note="How did you first hear about Gay City?" unit="%" max={50} focus={["Word of mouth"]} rows={[["Word of mouth", 46], ["Other", 33], ["Google search", 15], ["At an event", 10], ["Kaladi Brothers", 8]]} caption="Redrawn. 39 people answered and could pick more than one, so the total passes 100%." />
+
+</GoDeeper>
+
+## Sitemap: Every department at one whiteboard
+
+Youth, testing, arts, and administration each had different goals for the site. I met with department leads one at a time and asked what they were tired of explaining. Then I led them in drawing the sitemap on a whiteboard. Wellness, Arts, and Resources each got their own section.
+
 <InterviewQuote source="Program staff, interview">We were sending people to a broken website because we didn’t know where else to point them.</InterviewQuote>
 
-## Workshop: One sitemap, every department
-
-Youth services, testing, arts, and administration each had their own goals for the site, and their own complaints about it. Before I drew a screen, I met with every department lead, one at a time. I asked what they were tired of explaining.
-
-Then I brought them together to draw the sitemap on a whiteboard. For some of those teams, it was the first time in years they had sat down to talk about the website. They did not agree on everything. They did agree that people had to be able to trust it.
+**The trade-off:** staff changes brought new ideas about program pages. We had to conduct new interviews, and the schedule slipped.
 
 <Figure images={[
   { src: notes, alt: "A whiteboard of handwritten notes in four columns, from Gay City Now to Gay City Soon", caption: "Notes from the workshop, from “now” to “soon.”" },
@@ -87,43 +88,52 @@ Then I brought them together to draw the sitemap on a whiteboard. For some of th
 ]} />
 
 <Figure wide images={[
-  { src: sitemap, alt: "The finished sitemap for the redesigned website", caption: "The finished sitemap." },
+  { src: sitemap, alt: "The finished sitemap. A landing page branches into Resources, Arts, and Wellness sections, each with its own pages", caption: "The finished sitemap." },
 ]} />
 
-## Design: Testing first, phones first
+## Brand: Three colors, same logo
 
-I designed for phones first, in Sketch. Testing and health services became the front door. Youth and arts programs moved out of the back pages and into sections of their own.
+Gay City had its green, but Arts was popular and had no look of its own. I gave Wellness a deeper emerald, Arts a crimson, and Resources a navy. Consistent fonts unified all three.
+
+I also saw a chance to update the logo. The executive director disagreed: "Don't touch the logo." The logo stayed.
+
+## Booking: Keep what people bookmarked
+
+We were locked into the testing scheduler, and it was the most bookmarked part of the site. So I kept it and restyled it to match the new brand, instead of rebuilding it.
+
+<Figure wide images={[
+  { src: tech, alt: "The booking page for HIV and STI testing in green, with three steps across the top and an appointment choice below", caption: "The booking page for HIV and STI testing, restyled to match the new brand." },
+]} />
 
 ## Build: I learned to finish it
 
-We had planned for a developer to build the site. They quit the project. So I opened WordPress and did it myself.
+We planned on outside development. It stopped before the site was ready, so I took on the rest and spent a month on the build. I learned the Divi theme from its documentation and message boards, and I picked up a bit of PHP. I wrote custom CSS to fix layouts on phones, match the brand, and make pages more accessible.
 
-I learned the Divi page builder from its documentation and from message boards. I wrote custom HTML and CSS to fix the layouts on phones, bring the brand back into line, and make the pages more accessible. I did not touch the PHP.
+Then I wrote instructions for staff, so the site would not depend on one person again, including me. We had aimed to launch for Pride in June, and we launched in October.
 
-Staff could edit every page I built. I wrote instructions for them, so the site would not depend on one person again, including me.
+**The trade-off:** the site went live without a long-term developer behind it.
 
 <Figure images={[
   { src: staging1, alt: "The new home page on the staging site, with a survey banner and a welcome section", caption: "The new home page on the staging site." },
-  { src: staging3, alt: "The new ticket page on the staging site, with a banner for a Gay City Arts show", caption: "The new ticket page for Gay City Arts, on the staging site." },
+  { src: staging3, alt: "The new ticket page on the staging site, with a banner for a Gay City Arts show and a Purchase Tickets button", caption: "The new ticket page for Gay City Arts, on the staging site." },
 ]} />
 
-## Outcome: More people booked
+<GoDeeper title="a new payment system">
 
-<StatRow>
-  <Stat number="40%" label="more appointments booked online" />
-  <Stat number="45%" label="more online wellness donations" />
-</StatRow>
+Partway through, the executive director changed the payment processor and the ticket vendor. That changed how the donate and arts pages worked. I had to rethink both flows, and I made the major changes myself over one weekend.
 
-- Fewer people called to ask how to book a test.
-- Program teams could edit their own pages.
+</GoDeeper>
 
-<Figure images={[
-  { src: splash, alt: "The Testing page of the redesigned site", caption: "The Testing page." },
-  { src: tech, alt: "The booking page for HIV and STI testing, with three steps across the top", caption: "The booking page, restyled to match the new brand." },
-]} />
+## Outcome: More people booked online
 
-## Reflections: What I would change
+After the redesign, online appointment bookings rose 40%, and online wellness donations rose 45%.
 
-I would work with each department on copy. I would also push for an ongoing relationship with a developer.
+The Wellness Center director at the time reported that fewer people called to ask how to book a test. Program teams could edit their own pages.
 
 Gay City is now the Seattle LGBTQ+ Center, and the site is still online.
+
+## Reflections: A website needs people after launch
+
+I would work with each department on its copy. I would also push for an ongoing relationship with a developer. Staff can change the words, but someone has to look after the rest.
+
+So what should come first? The test someone came to book, on the phone in their hand. Then every department, on pages its own team can edit.

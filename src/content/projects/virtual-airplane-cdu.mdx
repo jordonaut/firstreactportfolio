@@ -1,14 +1,10 @@
 ---
 title: "The Control Display Unit"
-subtitle: "How a prototype that instructors called “childlike” became a lesson that knows when to stay quiet"
+subtitle: "A keypad lesson that knows when to stay quiet"
 role: "Product designer, Boeing"
 tools: "Figma, prototyping"
-timeline: "Design work, April to June 2024"
+timeline: "April to June 2024"
 outcome: "Shipped as part of Virtual Airplane"
-short:
-  problem: "Student pilots needed to practice route entry on an iPad. My first prototype lit up every key, and instructors called it “childlike” and “condescending.”"
-  decision: "Light a key when there is one key to press. When the student has to type, light nothing, and speak up only if the entry does not match."
-  result: "It shipped as part of Virtual Airplane. Other parts of the platform took up its notifications."
 preview: "/link-previews/virtual-airplane-cdu.png"
 hero:
   device: tablet
@@ -29,78 +25,104 @@ card:
 order: 6
 ---
 import Figure from "../../components/Figure.astro";
-
+import GoDeeper from "../../components/GoDeeper.astro";
 import first from "../../assets/projects/cdu/first-prototype.png";
 import flow from "../../assets/projects/cdu/flowchart.png";
+import sandboxCdu from "../../assets/projects/cdu/sandbox-cdu.png";
 import stepType from "../../assets/projects/cdu/step-type.png";
 import stepLine from "../../assets/projects/cdu/step-line-key.png";
 import stepError from "../../assets/projects/cdu/step-error.png";
 import soundWords from "../../assets/projects/cdu/sound-words.png";
 import soundIcon from "../../assets/projects/cdu/sound-icon.png";
+import sandboxSound from "../../assets/projects/cdu/sandbox-sound.png";
 
-## Context: A keypad with rules
+I designed the Control Display Unit (CDU) lesson for Virtual Airplane, an iPad training tool. When a step requires one particular button, the lesson highlights it. When student pilots have to type information, the keys stay dark and the lesson checks their entry. An incorrect entry produces a short message above the lesson panel.
 
-The Control Display Unit (CDU) is the keypad and small screen that pilots use to enter a route. In Boeing's full simulators, it is a physical part of the flight deck. I designed the version for Virtual Airplane, the iPad training tool that streams a 3D flight deck to student pilots.
+The first prototype highlighted one key at a time. To enter KSEA, the code for Seattle's airport, it lit the K, then the S, the E, and the A. Instructors called that version "childlike" and "condescending." So when should a lesson light a key?
 
-Student pilots already knew the hardware, so it had to look and act like the real one. It also had to teach.
+## First prototype: Too much help
 
-## The first prototype: Too much help
+The original plan came out of a whiteboard session with the product team. The CDU is the keypad and small screen that pilots use to enter a flight route. Student pilots already knew this equipment before they opened the lesson. They did not need help to find the letter K.
 
-The first plan came out of a whiteboard session with the product team. Take an entry like KSEA, the code for Seattle's airport. The lesson would light the K, then the S, then the E, then the A.
-
-<Figure wide images={[{ src: first, alt: "The first prototype. The A key is lit in blue, and the lesson panel says to enter KSEA into the scratchpad.", caption: "The first prototype lit one key at a time. Here, the A in KSEA." }]} />
-
-Instructors turned it down. They called it "childlike" and "condescending." Student pilots already know how to find the letter K.
-
-There was a second problem. Instructors did not all teach the same way through the CDU. They wanted flexibility, and student pilots wanted clarity.
-
-## Decision: Help only where help is needed
-
-I split each step into one of two kinds.
-
-- **One key to press.** The lesson lights that key. The panel is crowded, and one button is easy to miss.
-- **Something to type.** The lesson lights nothing. The student pilot reads the step, types the entry, and the lesson checks the text.
-
-I drew the logic as a flowchart, so the product manager, the engineers, and the subject matter experts could review the same picture.
-
-<Figure wide images={[{ src: flow, alt: "Flowchart of a CDU lesson step. If the step needs typing, nothing is highlighted and the text is checked. If it does not match, an error message stays until the student clears the screen. If the step needs one button, that button is highlighted.", caption: "The flow for one lesson step. Open it to read every box. This is the second version, which allows a button press and a typed entry in the same step." }]} />
-
-<Figure images={[
-  { src: stepType, alt: "The CDU with no keys lit. The lesson panel says to enter KSEA into the scratchpad.", caption: "1. The student types. No keys are lit." },
-  { src: stepLine, alt: "KSEA is in the scratchpad, and one line key at the top left of the screen is lit in blue.", caption: "2. One key to press, so that key lights up." },
+<Figure wide images={[
+  { src: first, alt: "The first prototype. The A key is lit in blue, and the lesson panel says to enter KSEA into the scratchpad.", caption: "The first prototype lit one key at a time. Here, the A in KSEA." },
 ]} />
 
-When the step is done, it gets a green check and the Next button turns on. That is the screen at the top of this page.
+## Logic: One picture for every reviewer
 
-## Errors: Beside the instruction, not on top of the work
+The product team had asked for lit keys, and instructors wanted the letter keys left alone. I could not design past that until the product manager for all of Virtual Airplane and the experts agreed.
 
-A wrong entry does not open a dialog. A small message appears above the lesson panel, next to the instruction the student needs to read again. It stays until they clear the screen and go back to where the step began.
+Instructors also did not all teach the CDU the same way, and they wanted flexibility. So I drew the lesson logic as a flowchart, which gave the product manager, the engineers, and the subject matter experts one picture to review.
 
-<Figure wide images={[{ src: stepError, alt: "The student has typed HEL. A yellow message above the lesson panel says: You deviated from instructions. To proceed, follow instructions below or restart lesson.", caption: "A wrong entry. The message sits beside the instruction, and the keypad stays in reach." }]} />
-
-Notifications could never cover more than half the height of the screen. The student still had to see the CDU to fix the mistake.
-
-## Sound: When the iPad is on mute
-
-Some steps ask the student pilot to listen for an alarm. iPads get muted, and streamed sound can fail. A student could miss the alarm. I designed a cue that shows when a sound is playing.
-
-The first draft said "Alarm is sounding." Then a review raised a good point: the sound is not always an alarm. It might be a clacker or a test. So I tried the cue as an icon, with no words.
-
-<Figure images={[
-  { src: soundWords, alt: "The fire panel with a yellow message above the lesson panel that says Alarm is sounding", caption: "In words. Clear, and sometimes wrong." },
-  { src: soundIcon, alt: "The same fire panel with a small speaker icon at the top left of the screen and no message", caption: "As an icon. True for any sound." },
+<Figure wide images={[
+  { src: flow, alt: "Flowchart of a CDU lesson step. If the step needs typing, nothing is highlighted and the text is checked. If it does not match, an error message stays until the student clears the screen. If the step needs one button, that button is highlighted.", caption: "The logic for one lesson step. This version allows a button press and a typed entry in the same step." },
 ]} />
 
-## Tradeoffs: Real, and still a lesson
+<Figure wide images={[
+  { src: sandboxCdu, alt: "Part of the CDU design board: an early flowchart that highlights one key at a time, three photos of a whiteboard, and dated sticky notes from April and May 2024. Colleague names are blurred.", caption: "Sticky notes on the design board are how the team worked through it. Names are blurred." },
+]} />
 
-- **Realism or guidance.** We kept the CDU's exact layout and screens. The guidance lives in the lesson panel, outside the hardware.
-- **Space or feedback.** An iPad shows a small part of the flight deck. Every message had to be short, stay out of the way, and still read well on a mirrored classroom display.
-- **Correction or confidence.** Student pilots can get an entry wrong, fix it, and go on. The lesson does not send them back to the start.
+<GoDeeper title="from whiteboard to change list">
+
+The whiteboard session was on April 24, 2024. By May 2, instructors had said they preferred the letter keys unlit, and the team still had to align. By May 21, hiding the keyboard highlight was on the list of changes to make.
+
+</GoDeeper>
+
+## Keys: Light one, or light none
+
+I split each lesson step into one of two types.
+
+- **One key to press.** The lesson highlights that key, because the panel is crowded and a single button is easy to miss.
+- **Something to type.** The lesson highlights nothing. The student pilot types the information, and the lesson checks the entry.
+
+**The trade-off:** a student pilot who cannot find a letter gets no extra hint.
+
+<Figure images={[
+  { src: stepType, alt: "The CDU with no keys lit. The lesson panel says to enter KSEA into the scratchpad.", caption: "Type. No keys are lit." },
+  { src: stepLine, alt: "KSEA is in the scratchpad, and the top left line key is lit in blue. The lesson panel says to hit the L1 select key.", caption: "Press one key, so that key lights up." },
+]} />
+
+## Errors: Next to the instruction
+
+An incorrect entry does not open a separate window. A small message appears above the lesson panel, next to the instruction the student pilot needs to read again. The keypad remains available for the correction.
+
+<Figure wide images={[
+  { src: stepError, alt: "The scratchpad reads HEL. A pale yellow message above the lesson panel says: You deviated from instructions. To proceed, follow instructions below or restart lesson.", caption: "A wrong entry. The message sits beside the instruction." },
+]} />
+
+<GoDeeper title="errors on a small screen">
+
+Notifications could never cover more than half the height of the screen, because the student pilot still had to see the CDU to fix the mistake. The message stays until they clear the screen and go back to where the step began.
+
+</GoDeeper>
+
+## Sound: Words that were sometimes wrong
+
+Certain steps ask student pilots to listen for an alarm. Because iPads get muted and streamed sound can fail, I designed a visual cue that shows when a sound is playing.
+
+My first version displayed the message "Alarm is sounding." A June review raised an important point: the sound is not always an alarm, and it might be a clacker or a test. So I tried an icon without any written explanation.
+
+**The trade-off:** the written message was clearer, but the icon remains accurate for any sound.
+
+<Figure images={[
+  { src: soundWords, alt: "The fire protection panel, with a yellow message above the lesson panel that says Alarm is sounding.", caption: "In words. Clear, and sometimes wrong." },
+  { src: soundIcon, alt: "The same fire protection panel, with a small speaker icon at the top left of the screen and no written message.", caption: "As an icon. True for any sound." },
+]} />
+
+<Figure wide images={[
+  { src: sandboxSound, alt: "Two versions of the sound cue on the fire protection panel, a written message and a speaker icon, with two review notes from June 12. One suggests an icon only, and one suggests the word alert. A colleague name is blurred.", caption: "The sticky notes are how the team worked through the sound cue. Names are blurred." },
+]} />
+
+## Free play: The CDU with no lesson
+
+Before I handed the work off, I had started a "free play" mode. In it, an instructor could use the CDU with no lesson running.
 
 ## Outcome: Shipped with Virtual Airplane
 
-The CDU launched as a core part of Virtual Airplane. Instructors and Boeing's learning team responded well. They pointed to its realism, its clarity, and the room it left them to teach.
+The CDU launched as a core part of Virtual Airplane. Instructors and Boeing's learning team responded positively, and they pointed to its realism, its clarity, and the room it left them to teach. Other parts of the platform adopted the same notification pattern.
 
-- Other parts of the platform took up the notification pattern.
-- The sound cue gave student pilots something to see when they could not hear.
-- Before I handed the work off, I had started a "free play" mode, where an instructor could use the CDU with no lesson running.
+## Reflections: Better as tennis partners
+
+In highly technical fields, it is better when designers and subject matter experts work together, like tennis partners. This design got better as instructors and I worked together toward a common goal: ease of teaching.
+
+So when should a lesson light a key? When there is one key to press. The rest of the time, it should stay quiet and leave instructors room to teach.
