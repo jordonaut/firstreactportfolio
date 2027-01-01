@@ -67,8 +67,8 @@ const facts = [
       <aside class="lg:sticky lg:top-6 lg:self-start">
         <div class="flex flex-col gap-4">
           {sections.length > 0 && (
-            <nav data-section-menu aria-label="On this page" class="rounded-[12px] border border-rule bg-surface px-4 pt-4 pb-3.5">
-              <p class="pb-2 t-label text-muted">On this page</p>
+            <nav data-section-menu aria-labelledby="section-menu-title" class="rounded-[12px] border border-rule bg-surface px-4 pt-4 pb-3.5">
+              <p id="section-menu-title" class="pb-2 t-label text-muted"><span class="max-lg:hidden">On this page</span><span class="lg:hidden">Jump to Section</span></p>
               <ol class="toc-list" style={`--rows:${Math.ceil(sections.length / 2)}`}>
                 {sections.map((s, i) => (
                   <li>

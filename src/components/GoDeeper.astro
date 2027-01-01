@@ -1,5 +1,5 @@
 ---
-// "Go deeper" panel for case studies: the process detail stays on the page,
+// "Go Deeper" panel for case studies: the process detail stays on the page,
 // closed until a reader asks for it. Native <details>, so no JavaScript.
 interface Props { title: string }
 const { title } = Astro.props;
@@ -9,7 +9,7 @@ const { title } = Astro.props;
     <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
       <path d="M2.500 8h11" /><path class="deeper__v" d="M8 2.500v11" />
     </svg>
-    <span><span class="deeper__cue">Go deeper:</span> {title}</span>
+    <span><span class="deeper__cue">Go Deeper:</span> {title}</span>
   </summary>
   <div class="deeper__body"><slot /></div>
 </details>

@@ -241,6 +241,11 @@ html:not(.js) .needs-js { display: none; }
   .group:hover .arrow-link .arrow-link__arrow { transform: translateX(4px); }
   a.arrow-link--back:hover .arrow-link__arrow { transform: translateX(-4px); }
 
+  /* Small callouts: a mint row with a thin rule below, like the current row
+     in the case study menu. Never use a colored bar on the side
+     (Jordan, Dec 31, 2026). */
+  .callout { padding: 12px 16px; background: var(--color-mint); border-bottom: 1px solid var(--color-rule); }
+
   /* Pill buttons in the header: a small press, so a click feels real. */
   .press { transition: transform 150ms ease-out; }
   .press:active { transform: scale(0.97); }

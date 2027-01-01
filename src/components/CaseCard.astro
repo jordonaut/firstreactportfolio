@@ -33,7 +33,7 @@ const title = c.title.replace(/-/g, "-\u2060");
       <p class="t-small text-muted">{c.eyebrow}</p>
     </div>
     <p class:list={[feature ? "t-lead" : "t-body", "text-ink-2"]}>{c.summary}</p>
-    {c.result && <p class="case-card__result t-body text-ink">{c.result}</p>}
+    {c.result && <p class="case-card__result callout t-body text-ink">{c.result}</p>}
     <p class="t-small text-muted">{c.role ?? d.role}{d.timeline && <Fragment><br />{d.timeline}</Fragment>}</p>
     <ArrowLink class="mt-auto pt-2">{c.linkLabel}</ArrowLink>
   </div>
@@ -43,7 +43,7 @@ const title = c.title.replace(/-/g, "-\u2060");
   .case-card { display: flex; flex-direction: column; }
   .case-card__shot { display: flex; flex-shrink: 0; align-items: center; justify-content: center; overflow: hidden; height: 236px; padding-inline: 20px; background: var(--color-paper); --s: 0.78; }
   .case-card__text { display: flex; flex: 1; flex-direction: column; gap: 12px; padding: 24px 20px 22px; }
-  .case-card__result { margin-block: 4px; border-left: 3px solid var(--color-mark); padding-left: 12px; font-weight: 500; font-variant-numeric: lining-nums; }
+  .case-card__result { margin-block: 4px; font-weight: 600; font-variant-numeric: lining-nums; }
 
   /* Taller devices scale down so the whole device shows. The monitor stands on the edge. */
   .case-card__shot--tablet { --s: 0.66; }
