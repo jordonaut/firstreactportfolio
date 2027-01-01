@@ -42,19 +42,19 @@ import docBehavior from "../../assets/projects/virtual-airplane/redesign-doc-beh
 import pause from "../../assets/projects/virtual-airplane/redesign-pause.png";
 import chair from "../../assets/projects/virtual-airplane/chair-flying-example.jpg";
 
-I led the redesign of the Lesson Panel, which guides student pilots through a procedure on a 3D flight deck. It fills half the height of an iPad, and we did not start in agreement. People kept scrolling to finish a step. The head designer wanted the panel to cover the entire left side. The team lead wanted it small, at least until we could test on an iPad. So we tested on an iPad, and I designed a compromise: half the screen, which shipped in release 6.
+The head designer wanted the Lesson Panel to cover the entire left side of the screen. The team lead wanted it small, at least until we could test on an iPad. I was the product designer in the middle.
 
-The panel covers what it teaches. So how much of the flight deck should it take?
+The panel guides student pilots through a procedure on a 3D flight deck, and people kept scrolling to finish a step. I led its redesign. We tested on an iPad, and I designed a compromise: half the screen, which shipped in release 6.
 
 ## Height: One entire step, half the screen
 
-The original panel had two lines of a step, a text size button, and Next. It needed to do more, and both sizes had a point. A bigger panel could hold a whole step. A smaller one left more flight deck in view, and we had only tested on computers, while the product ran on an iPad.
+Both sizes came from somewhere. The head designer had worked on another app, the Virtual Procedures Trainer (VPT), where the panel ran the full height, and still favored that design. The product design team had chosen a smaller panel, to keep more of the streamed flight deck in view.
 
-At first, I held to the product design team's decision. After working with the head designer, I began to question our rationale, and testing was the way to answer it.
+At first, I held to my team's decision. After working with the head designer, I began to question our rationale. We had only tested on computers, and the product ran on an iPad.
 
 <PanelHeights />
 
-About five people tested my Figma prototypes on an iPad: instructors, and designers who were not on the team. The height of an iPad is not trivial. Half the screen was the compromise.
+About five people clicked through the flow of my Figma prototype on an iPad: instructors, and designers who were not on the team. The height of an iPad is not trivial. Half the screen was the compromise.
 
 **The trade-off:** a fixed height covers more of the flight deck, even for a short step.
 
@@ -75,7 +75,7 @@ A blue mark showed the current step, and the Verify button was also blue. In tes
 
 I changed the mark to dark gray and reserved blue for interaction. Later I saw fewer mistaken taps, but did not measure them.
 
-**The trade-off:** a gray mark is easier to overlook, so every state has its own icon: a dot, an arrow, or a green check.
+A gray mark is easier to overlook, so every state has its own icon: a dot, an arrow, or a green check.
 
 <Figure images={[
   { src: upcoming, alt: "An upcoming step in light gray, with a small gray dot", caption: "Upcoming" },
@@ -95,7 +95,7 @@ Notes got buried inside a step. I tried a yellow note, like a real sticky note, 
 
 I facilitated a workshop in November 2023, and notes became a step of their own.
 
-**The trade-off:** we kept the yellow, so a label and an icon carry the meaning too.
+We kept the yellow, so a label and an icon carry the meaning too.
 
 <Figure images={[
   { src: noteYellow, alt: "A panel with a yellow note inside the current step", caption: "Explored: a yellow note inside the step." },
@@ -107,7 +107,7 @@ I facilitated a workshop in November 2023, and notes became a step of their own.
 
 The flight deck had its own problem: people could not read its labels. I proposed an All Lights On button. The panel overlaid a streaming service, which made press and hold difficult to build, so we chose a toggle. The lights responded slowly, so the icon had to indicate their state. I negotiated its spacing from 16 pixels to 24, to protect the touch area.
 
-**The trade-off:** a toggle can stay on, and the lights disabled the control highlights. It took six weeks to design a light switch.
+The toggle had costs: it can stay on, and the lights disabled the control highlights. It took six weeks to design a light switch.
 
 <AllLightsOn />
 
@@ -119,13 +119,13 @@ Student pilots got lost in the 3D view, so I proposed a button to refocus the ca
   { src: placement, alt: "An explored design with labeled buttons for Lights On, Re-focus, EFIS Control, and Panel Lighting in the lower right corner of the flight deck", caption: "Explored, not shipped: labeled controls on the flight deck." },
 ]} />
 
-**The trade-off:** we removed the labels to save space, because pilots already knew the icons. Text size moved to the settings menu, because testing showed that pilots did not use it.
+We removed the labels to save space, because pilots already knew the icons. Text size moved to the settings menu, because testing showed that pilots did not use it.
 
 ## Pause: Explain what stopped
 
 Instructors wanted to stop and talk, but the simulation kept running, so I proposed Active Pause.
 
-**The trade-off:** a paused student pilot cannot continue, so a small notice explains why. It first said "Airplane paused," which confused instructors, so we changed it to "Simulation paused."
+A paused student pilot cannot continue, so a small notice explains why. It first said "Airplane paused," which confused instructors, so we changed it to "Simulation paused."
 
 <Figure wide images={[
   { src: pause, alt: "The Lesson Panel with a notice above it that says Simulation paused", caption: "Active Pause. The notice sits above the panel, out of the way." },
@@ -161,4 +161,4 @@ Many pilots practice by "chair flying": they sit in front of a poster of the coc
 
 In disagreements, stop and listen for objections you can actually test. As designers, it is so easy to get trapped in our own expertise, our own egos. We must realize when the user is actually the expert, especially in these highly regulated fields. Our job is to translate the user's expertise into functional (and sometimes delightful) designs.
 
-So how much should the panel take? Enough to read one entire step. The rest belongs to the flight deck.
+In highly technical fields, it is better when designers and subject matter experts work together, like tennis partners.

@@ -14,7 +14,7 @@ hero:
   device: desktop
   image: ../../assets/projects/niche-rankings-insights/report-card-sample.png
   alt: "Rankings and Insights Report home page with an overall grade, top badges, and a report card of grades by category"
-  caption: "Sample data. We started with K-8, then priorities shifted and colleges came first. I filled in this early screen with college categories for this page."
+  caption: "The shipped design, with sample college data. We started with K-8, then priorities shifted and colleges came first."
 card:
   color: yellow
   device: desktop
@@ -39,15 +39,15 @@ import pie from "../../assets/projects/niche-rankings-insights/factors-pie.png";
 import treemap from "../../assets/projects/niche-rankings-insights/factors-treemap-sample.png";
 import peers from "../../assets/projects/niche-rankings-insights/peer-comparison.png";
 
-I owned the design outcomes for the Data Driven Products team, took this product from zero to one, and co-owned its roadmap with the product manager. I helped write the PRDs, defined click-through metrics from Google Analytics and Snowflake data (all new baselines), and presented the work to the Design and Product directors.
+Account managers used to build each rankings report by hand, and one report took several days.
 
-Could one report make sense to a school and still start a conversation?
+I owned the design outcomes for the Data Driven Products team, took this product from zero to one, and co-owned its roadmap with the product manager. I helped write the PRDs, defined click-through metrics from Google Analytics and Snowflake data (all new baselines), and presented the work to the Design and Product directors.
 
 ## Working with AI: From days, to hours, to self-serve
 
 The initial concept came from the product manager, who used Lovable, an AI app builder, to prototype a dashboard. While wonderful, the first result lacked context that made sense for our users and our products.
 
-Before the dashboard existed, I built custom AI workflows that cut one report from several days to hours. With the product, partners choose their rankings, AI writes the report, and they export it.
+Before the dashboard existed, I built custom AI workflows that cut one report to hours. With the product, partners choose their rankings and AI writes the report. The partner checks the writing, then exports it.
 
 The early plan let partners type their own focus areas for the AI. We cut that text field from the first release.
 
@@ -100,7 +100,7 @@ The product manager and I first thought a pie chart with five factors would be e
   { src: treemap, alt: "Treemap of nine ranking factors sized by weight, from Academics at 40 percent to Safety at 2.5 percent", caption: "Approved: a treemap with nine factors and their weights. Sample school name." },
 ]} />
 
-**The trade-off:** areas are hard to compare by eye, and a 2.5% factor gets a very small tile. We planned an interactive treemap as a fast follow. I would add a sorted list beside the map.
+Areas are hard to compare by eye, and a 2.5% factor gets a very small tile. We planned an interactive treemap as a fast follow. I would add a sorted list beside the map.
 
 <FactorExplorer />
 
@@ -120,7 +120,7 @@ A school without enough data can appear on a list without a rank. The design had
 
 A PDF shows one fixed view. Here, partners answer "How do we compare?" for themselves. They can add national and state averages, or switch between National, State, Metro, and County. It was designed as a premium feature.
 
-**The trade-off:** "Your School" sits in the slanted axis text, so color does most of the work.
+"Your School" sits in the slanted axis text, so color does most of the work.
 
 <Figure wide images={[
   { src: peers, alt: "Column chart that compares one school with ten sample peers, with the partner school in bright green and labeled Your School", caption: "Peer comparison with sample data. The partner's school is the bright column." },
@@ -142,8 +142,6 @@ Initial adoption reached 98% of college partner accounts, counted by accounts th
 
 ## Reflections: Better for both customers
 
-We planned later versions that both account managers and schools would find intuitive and engaging. Next, partners should be able to see where AI did the writing and how to check it.
+For a school with no account manager, the report has to make sense alone. For the rest, the person comes first, and the report gives them something to talk about. We planned later versions that both would find intuitive and engaging.
 
-I would ask partners to explain each chart back to me, starting with the peer chart.
-
-So could one report do both? It was designed to. For a school with no account manager, it has to make sense alone. For the rest, the person comes first, and the report is there to give them something to talk about.
+I would ask partners to explain each chart back to me, starting with the peer chart. Then I would build a way for them to see where AI did the writing, and how to check it.

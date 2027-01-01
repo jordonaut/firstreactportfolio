@@ -4,7 +4,7 @@ subtitle: "How one table, one chip, and a weekly meeting brought five products t
 role: "Product designer and design systems lead, Boeing"
 tools: "Figma, GitLab, Storybook, Material UI"
 timeline: "2023 to 2024"
-outcome: "15% less development time across five products"
+outcome: "15% less development time, according to our lead engineer"
 preview: "/link-previews/design-systems.png"
 hero:
   device: desktop
@@ -30,13 +30,15 @@ import tablesInFigma from "../../assets/projects/design-systems/tables-before-af
 import chipInventory from "../../assets/projects/design-systems/chip-inventory.png";
 import chipsBefore from "../../assets/projects/design-systems/status-chips-before.png";
 import chipsAfter from "../../assets/projects/design-systems/status-chips-after.png";
-import darkMode from "../../assets/projects/design-systems/dark-mode-tokens-sample.png";
+import darkMode from "../../assets/projects/design-systems/dark-mode-color-map.png";
 import chipSets from "../../assets/projects/design-systems/chip-sets-by-product.png";
 import componentAudit from "../../assets/projects/design-systems/component-audit-table.png";
 import lessonBefore from "../../assets/projects/design-systems/lesson-table-before.png";
 import lessonAfter from "../../assets/projects/design-systems/lesson-table-after-sample.png";
 
-I led the design system for Boeing training products. Virtual Airplane, Lesson Builder, VPT, AVT, and MST ended up sharing one table pattern, built from the cell up for as many as nine columns. We also made one status chip for seven statuses. So what did these products need to share?
+My biggest design system project began with one small chip. By the end, five Boeing training products shared one status chip for seven statuses, and one table pattern built from the cell up for as many as nine columns.
+
+I led that system for Virtual Airplane, Lesson Builder, the Virtual Procedures Trainer (VPT), AVT, and MST.
 
 ## Problem: Everyone agreed, and nobody had time
 
@@ -82,7 +84,7 @@ Chips were the other shared part. The old ones filled the whole shape with color
 Where we could, we named colors by role, such as "link color" and "table background." That let us support dark mode before any product needed it. I met with our lead engineer every week to link the Figma tokens to the Storybook repo.
 
 <Figure images={[
-  { src: darkMode, alt: "A dark mode downloads table, with labels naming each color’s job or palette value", caption: "Dark mode color map. Most labels name a job, then the color that fills it. Lesson names are sample text." },
+  { src: darkMode, alt: "A dark mode downloads table with 17 numbered markers, and a legend below that names each color’s job, palette name, and hex value", caption: "Dark mode color map, redrawn for this page. Each number names a job, then the color that fills it. Lesson names are sample text." },
 ]} />
 
 </GoDeeper>
@@ -103,7 +105,7 @@ So our meeting about sharing parts began by sharing another meeting.
 
 The student lesson table told student pilots how long to expect each lesson to take. The design team saw a risk, because people could take longer than the expected time. I made the case to Product, with help from the design team lead, and the Time to Complete column came out.
 
-**The trade-off:** in a 2023 test, one participant looked at the time to complete and the status before starting. We removed the column anyway.
+In a 2023 test, one participant looked at the time to complete and the status before starting. We removed the column anyway.
 
 <Figure images={[
   { src: lessonBefore, alt: "The student lesson table with columns for lesson name, approximate time to complete, and status", caption: "Before: a time estimate for each lesson." },
@@ -130,4 +132,4 @@ I came in to fix chips and tables. I learned that governance is more about coord
 
 Next time, I would start with the people. I would run the project more like open source, so more teams could see it. I would also work in smaller cycles and ship faster.
 
-So what did these products need to share? A table and a chip, yes. Also half an hour a week, to keep agreeing on them.
+A table and a chip did not hold five products together by themselves. We also needed half an hour a week, to keep agreeing on them.
