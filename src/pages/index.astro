@@ -1,7 +1,7 @@
 ---
 // Figma: "04 · Home page" (desktop), "05 · Home page (mobile)",
 // "04.2 · Home page (night)". Sections: hero + meta ribbon, Work
-// (case cards), About me + My method, Writing.
+// (case cards), About me, Writing.
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Tag from "../components/Tag.astro";
 import ArrowLink from "../components/ArrowLink.astro";
@@ -25,13 +25,6 @@ const highlights = [
   { label: "Data visualization", field: "Ed Tech", value: "Charting what goes into a school’s rank", cta: "See the treemap", slug: "niche-rankings-insights", section: "#treemap-nine-factors-in-one-view" },
   { label: "Service design", field: "Civic Tech", value: "Turning a Seattle business directory into a service", cta: "Why we said no", slug: "the-connective", section: "#scope-a-directory-could-come-later" },
 ];
-
-const method = [
-  { n: "01", title: "Identify the mess", body: "Who is in it, and where it hurts." },
-  { n: "02", title: "State the intent", body: "What good looks like, in plain words." },
-  { n: "03", title: "Chart the route", body: "Structure, tested with the people it is for." },
-  { n: "04", title: "Adjust course", body: "Ship, measure, and change direction." },
-];
 ---
 <BaseLayout title="Jordan K. Green">
   <div class="home">
@@ -40,11 +33,8 @@ const method = [
     <div class="flex flex-col gap-10 border-t border-rule pt-8 pb-14 lg:flex-row lg:gap-14 lg:pt-12">
       <div class="flex min-w-0 flex-1 flex-col gap-4">
         <p class="t-lead text-ink-2">Hi, I’m Jordan! It’s nice to meet you.</p>
-        <h1 class="t-h1 max-w-[680px] text-balance xl:max-w-none text-ink">I design for the moments when people need to get it right.</h1>
-        <!-- Hand-drawn mark, exported from Figma -->
-        <svg viewBox="0 0 340 14" class="h-[14px] w-[260px] md:w-[340px]" fill="none" aria-hidden="true">
-          <path d="M2.42871 8.75001C40.4763 1.75001 76.9049 13.125 121.429 7.00001C165.953 0.875008 202.381 2.62501 242.857 7.87501C283.333 13.125 307.619 12.25 337.572 4.37501" stroke="var(--color-mark)" stroke-width="3.3665" stroke-linecap="round" />
-        </svg>
+        <!-- The hand-drawn mark, exported from Figma, sits under "get it right." -->
+        <h1 class="t-h1 pb-4 max-w-[680px] text-balance xl:max-w-none text-ink">I design for the moments when people need to <span class="headline-mark">get it right.<svg viewBox="0 0 340 14" fill="none" aria-hidden="true"><path d="M2.42871 8.75001C40.4763 1.75001 76.9049 13.125 121.429 7.00001C165.953 0.875008 202.381 2.62501 242.857 7.87501C283.333 13.125 307.619 12.25 337.572 4.37501" stroke="var(--color-mark)" stroke-width="3.3665" stroke-linecap="round" /></svg></span></h1>
         <p class="t-lead max-w-[680px] text-pretty text-ink xl:max-w-[740px]">
           I come from a public health background and spent the last 9 years designing digital products and services that help people. Most recently at Niche.com, where about 200 partner schools used the AI features I designed.
         </p>
@@ -79,28 +69,12 @@ const method = [
   <!-- About me -->
   <section id="about" class="mx-auto w-full max-w-page px-5 py-16 md:px-8 md:py-24 xl:px-0">
     <div class="flex flex-col gap-12 lg:flex-row lg:gap-20">
-      <div class="flex flex-1 flex-col gap-4">
+      <div class="flex max-w-[680px] flex-1 flex-col gap-4">
         <SectionHeading>I learned research in clinics, coalitions, and community rooms.</SectionHeading>
         <p class="t-case-prose text-ink">
           I worked in health equity and organizing with LGBTQ and BIPOC communities, including public health work in Oregon and Multnomah County. I co-owned a worker-owned design cooperative and have brought that practice to Boeing, Niche, and the City of Seattle.
         </p>
         <ArrowLink href="/about/" class="self-start">More about me</ArrowLink>
-      </div>
-      <div class="flex flex-col lg:w-[440px] lg:shrink-0">
-        <p class="pb-2 t-label text-muted">My method</p>
-        <ol class="md:max-lg:grid md:max-lg:grid-cols-2 md:max-lg:gap-x-6">
-          {method.map((m) => (
-            <li class="flex gap-[18px] border-t border-rule py-3.5">
-              <span class="t-result w-5 shrink-0 text-accent [font-variant-numeric:lining-nums_tabular-nums]">{m.n}</span>
-              <div class="flex flex-col gap-0.5">
-                <p class="t-body text-ink">{m.title}</p>
-                <p class="t-small text-ink-2">{m.body}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
-        <p class="t-small text-muted">Adapted from Abby Covert’s sensemaking process.</p>
-        <ArrowLink href="#work" class="mt-2">See the method in the case studies</ArrowLink>
       </div>
     </div>
   </section>

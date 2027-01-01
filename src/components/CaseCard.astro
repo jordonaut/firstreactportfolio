@@ -43,7 +43,7 @@ const title = c.title.replace(/-/g, "-\u2060");
   .case-card { display: flex; flex-direction: column; }
   .case-card__shot { display: flex; flex-shrink: 0; align-items: center; justify-content: center; overflow: hidden; height: 236px; padding-inline: 20px; background: var(--color-paper); --s: 0.78; }
   .case-card__text { display: flex; flex: 1; flex-direction: column; gap: 12px; padding: 24px 20px 22px; }
-  .case-card__result { margin-block: 4px; font-weight: 600; font-variant-numeric: lining-nums; }
+  .case-card__result { margin-block: 4px; font-weight: 300; font-variant-numeric: lining-nums; }
 
   /* Taller devices scale down so the whole device shows. The monitor stands on the edge. */
   .case-card__shot--tablet { --s: 0.66; }
@@ -59,7 +59,7 @@ const title = c.title.replace(/-/g, "-\u2060");
     .case-card__shot--tablet { --s: 0.67; }
     .case-card__shot--computer { --s: 0.72; }
     .case-card--feature { display: grid; grid-template-columns: 344px minmax(0, 1fr); }
-    .case-card--feature .case-card__shot { height: auto; padding-block: 28px; }
+    .case-card--feature .case-card__shot { height: auto; align-items: center; padding-block: 28px; }
     .case-card--feature .case-card__text { padding: 32px 28px 26px; }
   }
   @media (min-width: 1024px) {

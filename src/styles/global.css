@@ -246,6 +246,10 @@ html:not(.js) .needs-js { display: none; }
      (Jordan, Dec 31, 2026). */
   .callout { padding: 12px 16px; background: var(--color-mint); border-bottom: 1px solid var(--color-rule); }
 
+  /* Home headline: the hand-drawn mark stays under its words at every size. */
+  .headline-mark { position: relative; display: inline-block; white-space: nowrap; }
+  .headline-mark svg { position: absolute; top: 100%; left: 0; width: 100%; height: auto; }
+
   /* Pill buttons in the header: a small press, so a click feels real. */
   .press { transition: transform 150ms ease-out; }
   .press:active { transform: scale(0.97); }

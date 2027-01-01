@@ -1,7 +1,7 @@
 ---
 // Figma: "Section heading". One heading. An optional label starts the
-// same line in semibold ink ("Problem: ..."). The part after the colon is
-// light and green (Jordan, Dec 31, 2026).
+// same line in ink ("Problem: ..."). The part after the colon is
+// green. Both parts are semibold (Jordan, Dec 31, 2026).
 interface Props {
   label?: string;
   id?: string;
@@ -11,4 +11,4 @@ interface Props {
 }
 const { label, id, as: Heading = "h2", size = "case", class: className } = Astro.props;
 ---
-<Heading id={id} class:list={[size === "case" ? "t-case-h2" : "t-h2", "text-balance text-ink", className]}>{label ? <Fragment>{label}: <span class="font-light text-accent"><slot /></span></Fragment> : <slot />}</Heading>
+<Heading id={id} class:list={[size === "case" ? "t-case-h2" : "t-h2", "text-balance text-ink", className]}>{label ? <Fragment>{label}: <span class="text-accent"><slot /></span></Fragment> : <slot />}</Heading>
