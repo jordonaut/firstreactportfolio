@@ -12,17 +12,17 @@ short:
 preview: "/link-previews/niche-rankings-insights.png"
 hero:
   device: desktop
-  image: ../../assets/projects/niche-rankings-insights/report-card.png
-  alt: "Rankings and Insights Report home page with an overall grade, top badges, and a report card of rankings"
-  caption: "We started designs for K-8 because they were less complex than colleges; however, priorities shifted and the college profiles had to come first."
+  image: ../../assets/projects/niche-rankings-insights/report-card-sample.png
+  alt: "Rankings and Insights Report home page with an overall grade, top badges, and a report card of grades by category"
+  caption: "Sample data. We started with K-8, then priorities shifted and colleges came first. I filled in this early screen with college categories for this page."
 card:
   color: yellow
   device: desktop
-  image: ../../assets/projects/niche-rankings-insights/report-card.png
+  image: ../../assets/projects/niche-rankings-insights/report-card-sample.png
   eyebrow: "Product design / Data / Niche"
   title: "Rankings and Insights Report"
   role: "Product designer, Niche"
-  summary: "How I took a rankings report from zero to one, so partner schools could read and build it themselves."
+  summary: "How I co-owned the roadmap for a zero-to-one rankings report that partner schools build themselves."
   result: "Launched in August 2026 to every college partner account, about 200."
   linkLabel: "See how the report came together"
 order: 2
@@ -36,10 +36,12 @@ import pdfCard from "../../assets/projects/niche-rankings-insights/pdf-report-ca
 import wire from "../../assets/projects/niche-rankings-insights/wireframe-first-pass.png";
 import structure from "../../assets/projects/niche-rankings-insights/wireframe-structure.png";
 import pie from "../../assets/projects/niche-rankings-insights/factors-pie.png";
-import treemap from "../../assets/projects/niche-rankings-insights/factors-treemap.png";
+import treemap from "../../assets/projects/niche-rankings-insights/factors-treemap-sample.png";
 import peers from "../../assets/projects/niche-rankings-insights/peer-comparison.png";
 
-I took this product from zero to one and co-owned its roadmap with the product manager. Could one report make sense to a school and still start a conversation?
+I owned the design outcomes for the Data Driven Products team, took this product from zero to one, and co-owned its roadmap with the product manager. I helped write the PRDs, defined click-through metrics from Google Analytics and Snowflake data (all new baselines), and presented the work to the Design and Product directors.
+
+Could one report make sense to a school and still start a conversation?
 
 ## Working with AI: From days, to hours, to self-serve
 
@@ -68,7 +70,7 @@ The plan was for the model to add data and copy to components we had designed, s
 
 We started with no product. Launch took an AI prototype, wireframes, and five sessions. The external customer was the partner school. The internal one was the account manager who built each report by hand.
 
-With such rich data, high fidelity screens gave us too much to focus on. So I took it down to basic black and white wireframes to figure out information hierarchy and typography. I also looked at our other product pages to get a sense of what users see on platform.
+With such rich data, high fidelity screens gave us too much to focus on. So I went down to black and white wireframes to work out hierarchy and typography, and checked what users see on our other product pages.
 
 <Figure images={[
   { src: wire, alt: "Black and white wireframe with a message from the account manager, a large B minus grade, two rankings, ranking factors, and a box that calls peer comparison a premium feature", caption: "Early wireframe: one page tried to hold everything, including a message from the account manager." },
@@ -95,7 +97,7 @@ The product manager and I first thought a pie chart with five factors would be e
 
 <Figure images={[
   { src: pie, alt: "Draft pie chart with five placeholder factors, from 3.3 to 36.7 percent", caption: "Draft: a pie chart with five factors." },
-  { src: treemap, alt: "Treemap of nine ranking factors sized by weight, from Academics at 40 percent to Safety at 2.5 percent", caption: "Approved: a treemap with nine factors and their weights." },
+  { src: treemap, alt: "Treemap of nine ranking factors sized by weight, from Academics at 40 percent to Safety at 2.5 percent", caption: "Approved: a treemap with nine factors and their weights. Sample school name." },
 ]} />
 
 **The trade-off:** areas are hard to compare by eye, and a 2.5% factor gets a very small tile. We planned an interactive treemap as a fast follow. I would add a sorted list beside the map.
@@ -134,17 +136,9 @@ Reviews from students and families needed their own format: one row with a star 
 
 ## Outcome: Self-serve replaced manual PDFs
 
-The product was built to WCAG 2.2, for desktop.
+The product was built to WCAG 2.2, for desktop. I groomed my own backlog and ran QA reviews with our QA engineer.
 
-Initial adoption reached 98% of college partner accounts. I left Niche that month, before longer-term metrics came in.
-
-<GoDeeper title="my work beyond the screens">
-
-I helped write the PRDs, groomed my own backlog, ran QA reviews with our QA engineer, and presented the work to the Design and Product directors.
-
-I defined the click-through metrics from Google Analytics and Snowflake data, and all of them were new baselines.
-
-</GoDeeper>
+Initial adoption reached 98% of college partner accounts, counted by accounts that logged in. I left Niche that month, before longer-term metrics came in.
 
 ## Reflections: Better for both customers
 

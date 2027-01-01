@@ -18,42 +18,58 @@ card:
   eyebrow: "Design systems / Governance / Boeing"
   title: "One design system for five Boeing training products"
   role: "Product designer and design systems lead, Boeing"
-  summary: "Why we deleted a column from the student pilots’ lesson table, and how dozens of table versions became one pattern."
-  result: "Development time fell 15% across five products."
+  summary: "An audit of more than 60 components, a weekly meeting, and one table pattern in place of dozens."
+  result: "Development time fell 15% across five products, according to our lead engineer."
   change: "Start with the people, and ship faster."
   linkLabel: "See how the system came together"
-order: 3
+order: 4
 ---
 import Figure from "../../components/Figure.astro";
 import GoDeeper from "../../components/GoDeeper.astro";
-import tablesInFigma from "../../assets/projects/design-systems/tables-before-after.png";
+import tablesInFigma from "../../assets/projects/design-systems/tables-before-after-sample.png";
 import chipInventory from "../../assets/projects/design-systems/chip-inventory.png";
 import chipsBefore from "../../assets/projects/design-systems/status-chips-before.png";
 import chipsAfter from "../../assets/projects/design-systems/status-chips-after.png";
-import darkMode from "../../assets/projects/design-systems/dark-mode-tokens.png";
+import darkMode from "../../assets/projects/design-systems/dark-mode-tokens-sample.png";
 import chipSets from "../../assets/projects/design-systems/chip-sets-by-product.png";
 import componentAudit from "../../assets/projects/design-systems/component-audit-table.png";
 import lessonBefore from "../../assets/projects/design-systems/lesson-table-before.png";
-import lessonAfter from "../../assets/projects/design-systems/lesson-table-after.png";
+import lessonAfter from "../../assets/projects/design-systems/lesson-table-after-sample.png";
 
-I led the design system for Boeing training products. Virtual Airplane, Lesson Builder, VPT, AVT, and MST ended up sharing one table pattern, built from the cell up for as many as nine columns. We also made one status chip for seven statuses.
+I led the design system for Boeing training products. Virtual Airplane, Lesson Builder, VPT, AVT, and MST ended up sharing one table pattern, built from the cell up for as many as nine columns. We also made one status chip for seven statuses. So what did these products need to share?
 
-Before that, tables came in dozens of versions, and status chips differed by product. So what did these products need to share?
+## Problem: Everyone agreed, and nobody had time
+
+By 2023, my main feature was stable, and I kept seeing the same parts drawn in different ways. I asked my manager to let me take on the design system, which served about 20 designers and engineers. I talked with engineers, designers, and product managers across the teams. They all wanted consistency, but nobody had time to coordinate it.
+
+<Figure images={[
+  { src: chipSets, alt: "Two sets of status chips. Lesson Builder has Draft, Published, and Unpublished. The student app has Not Started, Completed, and Attempted.", caption: "Before: each app had its own status chips." },
+]} />
+
+## Audit: Some parts served only one app
+
+To find what to share, I led an audit of more than 60 components. For each one, I listed its properties, values, and nested parts. That showed which parts belonged in the shared library and which served a single app. We took the single-app versions out of the core library.
+
+**The trade-off:** each product kept some parts to maintain alone.
+
+<Figure wide images={[
+  { src: componentAudit, alt: "Part of the component audit: a table of component names, properties, values, and nested parts, with each property in its own color", caption: "The audit. Matching properties share a color, so repeats are easy to find." },
+]} />
 
 ## Tables: Cells make rows, rows make tables
 
-I designed the structure in Figma. Data sits in a cell, cells make a row, and rows make a table. I defined which cells stay fixed and which ones flex. Over about three weeks, the team worked dozens of versions into one pattern.
+For tables, I designed the structure in Figma. Data sits in a cell, cells make a row, and rows make a table. I defined which cells stay fixed and which ones flex. Over about three weeks, the team worked dozens of versions into one pattern.
 
 <Figure wide images={[
-  { src: tablesInFigma, alt: "The student lesson table in Figma before and after the redesign, with an arrow between them", caption: "The student lesson table in Figma, before and after." },
+  { src: tablesInFigma, alt: "The student lesson table in Figma before and after the redesign, with an arrow between them", caption: "Before and after, in Figma. Lesson names are sample text." },
 ]} />
 
 ## Chips: A small dot carries the color
 
-The old chips filled the whole shape with color. Student pilots and instructors scan long lists, so we wanted each list to take less effort to read. The new chip has a quiet background, a dark label, and one small colored dot. We made this change for accessibility.
+Chips were the other shared part. The old ones filled the whole shape with color. Student pilots and instructors scan long lists, so we wanted less effort to read them. The new chip has a quiet background, a dark label, and one small colored dot. We made this change for accessibility.
 
 <Figure wide images={[
-  { src: chipInventory, alt: "Rows of chips in every state, filled on the left and outlined on the right. The bottom row shows Due Soon, Overdue, Published, In Progress, Not Started, Completed, and Attempted.", caption: "The chip inventory, where we began. The bottom row holds the seven statuses." },
+  { src: chipInventory, alt: "Rows of chips in every state, filled on the left and outlined on the right. The bottom row shows Due Soon, Overdue, Published, In Progress, Not Started, Completed, and Attempted.", caption: "The chip inventory. The bottom row holds the seven statuses." },
 ]} />
 
 <Figure images={[
@@ -63,10 +79,10 @@ The old chips filled the whole shape with color. Student pilots and instructors 
 
 <GoDeeper title="keeping design and code in step">
 
-We named colors by role where we could, such as "link color" and "table background." That let us support dark mode before any product needed it. I met with our lead engineer every week to link the Figma tokens to the Storybook repo.
+Where we could, we named colors by role, such as "link color" and "table background." That let us support dark mode before any product needed it. I met with our lead engineer every week to link the Figma tokens to the Storybook repo.
 
 <Figure images={[
-  { src: darkMode, alt: "A dark mode downloads table, with labels that point to each color and name its job or palette value", caption: "Dark mode color map. Most labels name a job, then the color that fills it." },
+  { src: darkMode, alt: "A dark mode downloads table, with labels naming each color’s job or palette value", caption: "Dark mode color map. Most labels name a job, then the color that fills it. Lesson names are sample text." },
 ]} />
 
 </GoDeeper>
@@ -77,29 +93,11 @@ I designed to WCAG 2.0 AA. In Lesson Builder, we checked contrast, focus states,
 
 </GoDeeper>
 
-## Problem: Everyone agreed, and nobody had time
-
-By 2023, my main feature was stable, and I kept seeing the same parts drawn in different ways. I asked my manager to let me take on the design system, which served about 20 designers and engineers. Then I talked with engineers, designers, and product managers across the teams. They all wanted consistency, but nobody had time to coordinate it.
-
-<Figure images={[
-  { src: chipSets, alt: "Two sets of status chips from the component inventory. Lesson Builder has Draft, Published, and Unpublished. The student app has Not Started, Completed, and Attempted.", caption: "Before: Lesson Builder and the student app each had their own status chips." },
-]} />
-
 ## Sync: It started inside a product meeting
 
 The Design System Sync began as part of a regular product meeting. Then it spun off into its own 30-minute weekly meeting. We reviewed the work coming up and looked for shared patterns. We wrote our decisions into the Figma components, where people would see them while they worked.
 
 So our meeting about sharing parts began by sharing another meeting.
-
-## Audit: Some parts served only one app
-
-I led an audit of more than 60 components. For each one, I listed its properties, values, and nested parts. That showed which parts belonged in the shared library and which served a single app. We took the single-app versions out of the core library.
-
-**The trade-off:** each product kept some parts to maintain alone.
-
-<Figure wide images={[
-  { src: componentAudit, alt: "Part of the component audit: a table of component names, properties, values, and nested parts, with each property in its own color", caption: "The audit. Matching properties share a color, so repeats are easy to find." },
-]} />
 
 ## Column: We cut Time to Complete
 
@@ -109,20 +107,20 @@ The student lesson table told student pilots how long to expect each lesson to t
 
 <Figure images={[
   { src: lessonBefore, alt: "The student lesson table with columns for lesson name, approximate time to complete, and status", caption: "Before: a time estimate for each lesson." },
-  { src: lessonAfter, alt: "The redesigned student lesson table with two columns, lesson name and status", caption: "After: lesson name and status." },
+  { src: lessonAfter, alt: "The redesigned student lesson table with two columns, lesson name and status", caption: "After: name and status. Lesson names are sample text." },
 ]} />
 
 ## Outcome: Development time fell 15%
 
-Across the five products, development time fell 15%. Our lead engineer measured it.
+Across the five products, development time fell 15%, according to our lead engineer.
 
-I reviewed the tables with our offshore developers, saw them in demos and releases, and worked with QA. We also updated older screens with the new tables.
+I reviewed the tables with offshore developers, followed them through demos and releases, and worked with QA. We also updated older screens.
 
 <GoDeeper title="a second number, and other teams">
 
 Our lead engineer estimated that Figma component development time fell about 50%. That was an estimate, and we never tracked it.
 
-I presented at the monthly Boeing Global Services design meeting, where other teams asked about our process. I also joined a team that traveled to another site to help build its design system from scratch.
+I presented at the monthly Boeing Global Services design meeting, where other teams asked about our process. I also traveled with a team to help another site build its design system from scratch.
 
 </GoDeeper>
 

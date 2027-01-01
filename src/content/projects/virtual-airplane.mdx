@@ -1,6 +1,6 @@
 ---
 title: "Redesigning the Lesson Panel"
-subtitle: "From a small MVP to the main control for a 3D flight deck"
+subtitle: "One disagreement about height, settled on an iPad"
 role: "Product designer, Boeing"
 tools: "Figma"
 timeline: "MVP to release 6"
@@ -19,7 +19,7 @@ card:
   eyebrow: "Product design / Training / Boeing"
   title: "Redesigning the Lesson Panel"
   role: "Product designer, Boeing"
-  summary: "How I led the Lesson Panel from a small MVP to the main control for a 3D flight deck."
+  summary: "The head designer wanted the whole left side. The team lead wanted it small. Testing on an iPad settled it at half the screen."
   result: "Two other Boeing training products adopted the design."
   linkLabel: "See the panel in the flight deck"
 order: 5
@@ -28,8 +28,6 @@ import AllLightsOn from "../../components/AllLightsOn.astro";
 import Figure from "../../components/Figure.astro";
 import GoDeeper from "../../components/GoDeeper.astro";
 import PanelHeights from "../../components/PanelHeights.astro";
-import original from "../../assets/projects/virtual-airplane/redesign-original.png";
-import full from "../../assets/projects/virtual-airplane/redesign-after-full.png";
 import upcoming from "../../assets/projects/virtual-airplane/redesign-state-upcoming.png";
 import active from "../../assets/projects/virtual-airplane/redesign-state-active.png";
 import completed from "../../assets/projects/virtual-airplane/redesign-state-completed.png";
@@ -44,14 +42,32 @@ import docBehavior from "../../assets/projects/virtual-airplane/redesign-doc-beh
 import pause from "../../assets/projects/virtual-airplane/redesign-pause.png";
 import chair from "../../assets/projects/virtual-airplane/chair-flying-example.jpg";
 
-I led the redesign of the Lesson Panel, which guides student pilots through a procedure on a 3D flight deck. By release 6, it filled half the height of an iPad, reserved blue for interaction, and held the simulation controls in one row.
+I led the redesign of the Lesson Panel, which guides student pilots through a procedure on a 3D flight deck. It fills half the height of an iPad, and we did not start in agreement. People kept scrolling to finish a step. The head designer wanted the panel to cover the entire left side. The team lead wanted it small, at least until we could test on an iPad. Testing settled it, and half the screen shipped in release 6.
 
-The MVP had a few lines of instruction, a text size button, and Next. It needed to do more, but the panel covers what it teaches. So how much of the flight deck should it take?
+The panel covers what it teaches. So how much of the flight deck should it take?
+
+## Height: One entire step, half the screen
+
+The original panel had two lines of a step, a text size button, and Next. It needed to do more, and both sizes had a point. A bigger panel could hold a whole step. A smaller one left more flight deck in view, and we had only tested on computers, while the product ran on an iPad.
+
+At first, I held to the product design team's decision. After working with the head designer, I began to question our rationale, and testing was the way to answer it.
+
+<PanelHeights />
+
+About five people tested my Figma prototypes on an iPad: instructors, and designers who were not on the team. The height of an iPad is not trivial. I designed a compromise of half the screen.
+
+**The trade-off:** a fixed height covers more of the flight deck, even for a short step.
 
 <Figure images={[
-  { src: original, alt: "The original Lesson Panel: two lines of a step, a text size button, and Next", caption: "Before: the original panel, at the same scale." },
-  { src: full, alt: "The redesigned Lesson Panel with a full step, a caution, the next step, four controls, and three notices above it: sound, simulation paused, and an error message", caption: "After: the redesigned panel, with every control and notice showing." },
+  { src: before, alt: "The full iPad screen with the small panel in the lower left corner", caption: "Before: the small panel, through release 5.1." },
+  { src: after, alt: "The full iPad screen with the panel at half the height", caption: "After: half the screen, in release 6." },
 ]} />
+
+<GoDeeper title="how we tested">
+
+Pilot training is highly regulated, so we could not test often. In 2023 I ran four sessions on a computer, with participants who already knew the procedures. So the team lead wanted to wait for an iPad before we changed the size.
+
+</GoDeeper>
 
 ## Color: Blue means you can act
 
@@ -69,7 +85,7 @@ I changed the mark to dark gray and reserved blue for interaction. Later I saw f
 
 <GoDeeper title="finding the attachments">
 
-In testing, a participant scrolled through the panel and saw no sign that the lesson had attachments. They were in the menu. I added a blue dot to the menu icon, so it appears only when a lesson has something to open.
+In testing, a participant saw no sign in the panel that the lesson had attachments, which were in the menu. I added a blue dot to the menu icon, so it appears only when a lesson has something to open.
 
 </GoDeeper>
 
@@ -89,7 +105,7 @@ I facilitated a workshop in November 2023, and notes became a step of their own.
 
 ## Lights: Press and hold became a tap
 
-People could not read the flight deck labels, so I proposed an All Lights On button. The panel was an overlay on a streaming service, which made press and hold difficult to build, so we chose a toggle. The lights responded slowly, so the icon had to indicate their state. I negotiated its spacing from 16 pixels to 24, to protect the touch area.
+The flight deck had its own problem: people could not read its labels. I proposed an All Lights On button. The panel overlaid a streaming service, which made press and hold difficult to build, so we chose a toggle. The lights responded slowly, so the icon had to indicate their state. I negotiated its spacing from 16 pixels to 24, to protect the touch area.
 
 **The trade-off:** a toggle can stay on, and the lights disabled the control highlights. It took six weeks to design a light switch.
 
@@ -97,34 +113,13 @@ People could not read the flight deck labels, so I proposed an All Lights On but
 
 ## Placement: Keep the flight deck clear
 
-Student pilots got lost in the 3D view, so I proposed a button to refocus the camera. I explored moving the controls onto the flight deck, but reviewers questioned the placement. So the controls returned to the panel, which now needed more room.
+Student pilots got lost in the 3D view, so I proposed a button to refocus the camera. I explored moving the controls onto the flight deck, but reviewers questioned the placement. So the controls returned to the panel, in one row.
 
 <Figure wide images={[
   { src: placement, alt: "An explored design with labeled buttons for Lights On, Re-focus, EFIS Control, and Panel Lighting in the lower right corner of the flight deck", caption: "Explored, not shipped: labeled controls on the flight deck." },
 ]} />
 
 **The trade-off:** we removed the labels to save space, because pilots already knew the icons. Text size moved to the settings menu, because testing showed that pilots did not use it.
-
-## Height: One entire step, half the screen
-
-People kept scrolling to finish a step. The head designer wanted to cover the entire left side. The team lead wanted it small, at least until we could test on an iPad. At first, I held to the product design team's decision. After working with the head designer, I began to question our rationale, and testing was the way to answer it.
-
-<PanelHeights />
-
-Then about five people tested my Figma prototypes on an iPad: instructors, and designers who were not on the team. The height of an iPad is not trivial. I designed a compromise of half the screen.
-
-**The trade-off:** a fixed height covers more of the flight deck, even for a short step.
-
-<Figure images={[
-  { src: before, alt: "The full iPad screen with the small panel in the lower left corner", caption: "Before: the small panel, through release 5.1." },
-  { src: after, alt: "The full iPad screen with the panel at half the height", caption: "After: half the screen, in release 6." },
-]} />
-
-<GoDeeper title="how we tested">
-
-Pilot training is highly regulated, so we could not test often. In 2023 I ran four sessions, with participants who already knew the procedures. Every session was on a computer, so the team lead wanted to wait for an iPad before we changed the size.
-
-</GoDeeper>
 
 ## Pause: Explain what stopped
 
@@ -138,7 +133,7 @@ Instructors wanted to stop and talk, but the simulation kept running, so I propo
 
 ## Documentation: The same numbers for every team
 
-Several engineering teams built parts of the panel, including our offshore engineers. I wrote one specification for its height, spacing, and behavior, so every team worked from the same numbers.
+Several engineering teams, including our offshore engineers, built parts of the panel. I wrote one specification for its height, spacing, and behavior, so every team worked from the same numbers.
 
 <Figure wide images={[
   { src: docHeight, alt: "A page from the specification. Labels say the panel is half the viewport, the transparency is 90 percent, and the gutter is 8 pixels", caption: "The height is half the viewport, with an 8 pixel gutter." },

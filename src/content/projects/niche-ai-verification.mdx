@@ -8,13 +8,13 @@ outcome: "The N became Niche's mark for AI"
 preview: "/link-previews/niche-ai-verification.png"
 hero:
   device: desktop
-  image: ../../assets/projects/niche-ai-verification/confirm-fields.png
+  image: ../../assets/projects/niche-ai-verification/confirm-fields-sample.png
   alt: "Niche partner portal profile page with AI-sourced fields highlighted in royal, each with Confirm and Edit links"
   caption: "Sample data. These are not the University of Pittsburgh's real records."
 card:
   color: sky
   device: desktop
-  image: ../../assets/projects/niche-ai-verification/confirm-fields.png
+  image: ../../assets/projects/niche-ai-verification/confirm-fields-sample.png
   eyebrow: "Product design / AI / Niche"
   title: "Verifying AI-sourced school data"
   role: "Product designer, Niche"
@@ -35,11 +35,30 @@ import panel from "../../assets/projects/niche-ai-verification/edit-panel-sample
 
 I designed how partner schools verify the information that AI collects for their Niche profiles. Each AI value is highlighted in royal, an indigo-like color, and marked with the Niche N in a circle. The school confirms or edits each individual value, and no AI update publishes without its permission.
 
-The original version used a green sparkle. The green did not stand out, and it made information that nobody had checked look complete. So how do you build trust with AI?
+I owned the design outcomes for the Data Driven Products team, working with a product manager, a QA engineer, three data engineers, and software engineers.
+
+So how do you build trust with AI?
+
+## Flow: The school has the last word
+
+Partners needed to locate unverified items quickly. A royal dot in the section menu indicates where to look. Each individual row then offers two actions: Confirm or Edit.
+
+After a partner confirms, the highlight, the N, and the Confirm link disappear. The information now reads as the partner's own. The note at the top of the section was designed to stay. It still reads "This information was sourced with AI assistance. Please confirm its accuracy." That asks for a confirmation that already happened. I would change the wording once a section is confirmed.
+
+<Figure images={[
+  { src: confirmed, alt: "Profile section after confirmation: the royal AI note stays at the top, and every row has plain type and only an Edit link", caption: "Confirmed: the row marks are gone, but the note still asks. Sample data, not the University of Pittsburgh's real records." },
+  { src: panel, alt: "Edit panel for a virtual tour web address, with a note that names the AI source and the date it was verified", caption: "The edit panel keeps the AI source and the date. Sample data." },
+]} />
+
+<GoDeeper title="every state in the flow">
+
+The menu dot stays until every field in that section is confirmed. A partner who confirms by mistake can change the value in the edit panel. There is no reject button.
+
+</GoDeeper>
 
 ## Critique: The team questioned the sparkle
 
-The team questioned the sparkle first on Slack, and then at a design critique in May, along with the green. A sparkle is an industry standard for AI, but maybe not for this job. The team said to look at the action a partner has to take.
+The original version used a green sparkle. The green did not stand out, and it made information that nobody had checked look complete. The team questioned the sparkle first on Slack, and then at a design critique in May, along with the green. A sparkle is an industry standard for AI, but maybe not for this job. The team said to look at the action a partner has to take.
 
 I proposed royal and the Niche N, which connects AI information to Niche's own data. The design team was not fully satisfied with the N. We went ahead because it was better than the sparkle, and nobody had another symbol.
 
@@ -72,23 +91,6 @@ I checked the approved design against WCAG 2.2 AA. All the text passes. The roya
 
 </GoDeeper>
 
-## Flow: The school has the last word
-
-Partners needed to locate unverified items quickly. A royal dot in the section menu indicates where to look. Each individual row then offers two actions: Confirm or Edit.
-
-After a partner confirms, the highlight, the N, and the Confirm link disappear. The information now reads as the partner's own. The note at the top of the section stays, by design, and still explains that AI helped.
-
-<Figure images={[
-  { src: confirmed, alt: "Profile section after confirmation: the royal AI note stays at the top, and every row has plain type and only an Edit link", caption: "Confirmed: the row marks are gone, and the note remains. Sample data, not the University of Pittsburgh's real records." },
-  { src: panel, alt: "Edit panel for a virtual tour web address, with a note that names the AI source and the date it was verified", caption: "The edit panel keeps the AI source and the date. Sample data." },
-]} />
-
-<GoDeeper title="every state in the flow">
-
-The note at the top of the section says the information was sourced with AI assistance and asks the partner to confirm it. The menu dot stays until every field in that section is confirmed. If a partner confirms by mistake, they can open the edit panel and change the value. There is no reject button.
-
-</GoDeeper>
-
 ## Outcome: The N became the mark for AI
 
 The N went into Niche's design system, with guidelines, as the mark for AI. About 200 partner schools used the features that carried it.
@@ -98,12 +100,6 @@ I left without partner feedback on trust or clarity, so I cannot say the design 
 <GoDeeper title="what we knew about partners">
 
 We did not test this flow with partners. I shadowed the product manager in partner interviews for another product and asked my own questions. I also gave the product manager questions to ask in other sessions.
-
-</GoDeeper>
-
-<GoDeeper title="my role">
-
-I owned the design outcomes for the Data Driven Products team. I worked with a product manager, a QA engineer, three data engineers, and software engineers.
 
 </GoDeeper>
 
